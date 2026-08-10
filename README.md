@@ -1,6 +1,6 @@
 # Option Lab — 用 QQQ 学期权
 
-一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成基础设施与第 1–13 章，包括 LEAPS 比较与多腿期限结构教学。
+一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成全部 14 章、组合风险整合与结业考核。
 
 ## 本地运行
 
@@ -29,6 +29,10 @@ python3 -m http.server 8080
 - `chapters/11-covered-call-wheel/`：Covered Call、CSP、资本义务与 Wheel 失败路径
 - `chapters/12-leaps/`：LEAPS 三基准比较、提前行权经济性与滚仓
 - `chapters/13-multi-leg/`：假设驱动多腿构建、日期切片与盈亏图反推
+- `chapters/14-trading-system/`：组合压力测试、交易系统、capstone 与综合题组
+- `shared/components/timezone.js`：统一 ET/SGT 双时区与夏令时提示
+
+时区组件按真实绝对时间场景接入：首页显示当前 ET/SGT，第 8 章在标的与期权链快照旁显示双时区，第 14 章在结业事件快照旁显示双时区；其他章节只使用 DTE、经过天数或未指定日期的概念事件，因此不机械添加时钟。
 - `scripts/validate-quiz.mjs`：题库结构、错误标签与配比校验
 
 题库 taxonomy 采用跨章节单文件约定：`data/taxonomy/concepts.json` 与 `misconceptions.json` 的 `chapterIds` 声明当前覆盖章节，ID 在全课程范围唯一；校验脚本会自动发现并检查所有 `chapters/*/quiz.json`。
