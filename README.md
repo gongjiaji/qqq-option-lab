@@ -1,6 +1,6 @@
 # Option Lab — 用 QQQ 学期权
 
-一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成基础设施与第 1–3 章：合约生命周期、四种头寸盈亏、价值拆分、参数化题组、纠错变式和掌握检查。
+一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成基础设施与第 1–5 章：合约生命周期、盈亏、价值拆分、Delta、Theta、参数化题组、纠错变式和掌握检查。
 
 ## 本地运行
 
@@ -19,6 +19,8 @@ python3 -m http.server 8080
 - `chapters/01-contract-basics/`：第 1 章完整学习闭环
 - `chapters/02-profit-and-loss/`：四种头寸、三种盈亏视图、交易成本与平仓/行权比较
 - `chapters/03-time-value/`：内在/外在价值、IV 最小定义、提前行权经济性与 parity 直觉
+- `chapters/04-delta/`：Delta 局部近似、符号、约当股数、组合净敞口和重定价误差
+- `chapters/05-theta/`：Theta 局部敏感度、非匀速衰减、风险交换和 Greeks 一日归因
 - `scripts/validate-quiz.mjs`：题库结构、错误标签与配比校验
 
 题库 taxonomy 采用跨章节单文件约定：`data/taxonomy/concepts.json` 与 `misconceptions.json` 的 `chapterIds` 声明当前覆盖章节，ID 在全课程范围唯一；校验脚本会自动发现并检查所有 `chapters/*/quiz.json`。
