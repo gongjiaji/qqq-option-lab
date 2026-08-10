@@ -43,7 +43,7 @@ export function interpolate(template, values) {
 
 export function materializeQuestion(question, seed) {
   const generated = generateParameters(question.parameters, seed);
-  return { ...question, prompt: interpolate(question.prompt, generated.values), choices: question.choices.map((choice) => ({ ...choice, text: interpolate(choice.text, generated.values), feedback: interpolate(choice.feedback, generated.values) })), parameterValues: generated.values, seed, variantId: `${question.id}-${generated.variantId}` };
+  return { ...question, prompt: interpolate(question.prompt, generated.values), choices: question.choices.map((choice) => ({ ...choice, text: interpolate(choice.text, generated.values), feedback: interpolate(choice.feedback, generated.values) })), explanation: Object.fromEntries(Object.entries(question.explanation).map(([key, value]) => [key, interpolate(value, generated.values)])), parameterValues: generated.values, seed, variantId: `${question.id}-${generated.variantId}` };
 }
 
 function hashValues(values) {
