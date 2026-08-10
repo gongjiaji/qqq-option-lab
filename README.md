@@ -1,6 +1,6 @@
 # Option Lab — 用 QQQ 学期权
 
-一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成基础设施与第 1–9 章，包括期权链安全阅读与基于交易假设的 Long Call/Put 合约选择。
+一个纯前端、中文界面的 QQQ 互动期权学习网站。当前完成基础设施与第 1–11 章，包括期权链、Long Call/Put、Vertical Spread 与 Wheel 风险教学。
 
 ## 本地运行
 
@@ -25,6 +25,8 @@ python3 -m http.server 8080
 - `chapters/07-iv-and-vega/`：IV/Vega、surface、隐含移动及事件前后 IV Crush
 - `chapters/08-option-chain/`：模拟脏数据期权链、订单动作、时间戳与交易前安全门
 - `chapters/09-long-call-and-put/`：交易四问、风险预算、退出规则与多维合约选择器
+- `chapters/10-vertical-spreads/`：四种 Vertical、含成本盈亏边界与生命周期事件
+- `chapters/11-covered-call-wheel/`：Covered Call、CSP、资本义务与 Wheel 失败路径
 - `scripts/validate-quiz.mjs`：题库结构、错误标签与配比校验
 
 题库 taxonomy 采用跨章节单文件约定：`data/taxonomy/concepts.json` 与 `misconceptions.json` 的 `chapterIds` 声明当前覆盖章节，ID 在全课程范围唯一；校验脚本会自动发现并检查所有 `chapters/*/quiz.json`。
