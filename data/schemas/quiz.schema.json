@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qqq-option-lab.example/schemas/quiz.schema.json",
+  "title": "QQQ Option Lab question bank",
+  "type": "object",
+  "required": ["schemaVersion", "chapterId", "questionBankVersion", "criticalConcepts", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "chapterId": {"type": "string", "pattern": "^[0-9]{2}$"},
+    "questionBankVersion": {"type": "string", "minLength": 1},
+    "criticalConcepts": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "questions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/question"}}
+  },
+  "$defs": {
+    "question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "difficulty", "format", "prompt", "concepts", "misconceptionsTested", "choices", "explanation", "remediation"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ch[0-9]{2}-[a-z0-9-]+$"},
+        "type": {"enum": ["concept", "calculation", "decision", "misconception"]},
+        "difficulty": {"enum": ["L1", "L2", "L3"]},
+        "format": {"enum": ["single-choice", "multiple-choice", "numeric", "ordering", "matching", "payoff-graph", "option-chain-selection", "scenario-decision", "short-rationale"]},
+        "prompt": {"type": "string", "minLength": 1},
+        "concepts": {"type": "array", "minItems": 1, "items": {"type": "string"}, "uniqueItems": true},
+        "misconceptionsTested": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "parameters": {"$ref": "#/$defs/parameters"},
+        "choices": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/choice"}},
+        "explanation": {"$ref": "#/$defs/explanation"},
+        "remediation": {"$ref": "#/$defs/remediation"}
+      }
+    },
+    "parameters": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "fields", "constraints"],
+      "properties": {
+        "mode": {"enum": ["static", "template"]},
+        "fields": {"type": "object", "additionalProperties": {"type": "object", "minProperties": 1, "properties": {"values": {"type": "array", "minItems": 1}, "min": {"type": "number"}, "max": {"type": "number"}, "step": {"type": "number", "exclusiveMinimum": 0}, "derive": {"type": "string"}}, "additionalProperties": false}},
+        "constraints": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "choice": {
+      "type": "object", "additionalProperties": false, "required": ["id", "text", "correct", "feedback"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "text": {"type": "string", "minLength": 1}, "correct": {"type": "boolean"}, "feedback": {"type": "string", "minLength": 1}, "errorTags": {"type": "array", "minItems": 1, "maxItems": 2, "items": {"type": "string"}, "uniqueItems": true}}
+    },
+    "explanation": {"type": "object", "additionalProperties": false, "required": ["summary", "rule", "whyItMatters"], "properties": {"summary": {"type": "string", "minLength": 1}, "rule": {"type": "string", "minLength": 1}, "whyItMatters": {"type": "string", "minLength": 1}}},
+    "remediation": {"type": "object", "additionalProperties": false, "required": ["variantGroup", "lessonAnchor", "requiredVariantCorrect"], "properties": {"variantGroup": {"type": "string", "minLength": 1}, "lessonAnchor": {"type": "string", "minLength": 1}, "requiredVariantCorrect": {"type": "boolean"}}}
+  }
+}
