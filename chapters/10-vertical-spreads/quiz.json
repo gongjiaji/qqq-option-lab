@@ -1,0 +1,811 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "10",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "spread.structure",
+    "spread.payoff",
+    "spread.early-assignment",
+    "spread.pin-risk",
+    "spread.leg-risk",
+    "spread.close-plan"
+  ],
+  "questions": [
+    {
+      "id": "ch10-concept-bull-call",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "QQQ看涨，买$495 Call并卖同到期$505 Call，是什么结构？",
+      "concepts": [
+        "spread.structure"
+      ],
+      "misconceptionsTested": [
+        "spread.structure-sign"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bull Call debit spread",
+          "correct": true,
+          "feedback": "正确。低strike Call为long、高strike Call为short，形成看涨debit结构。"
+        },
+        {
+          "id": "b",
+          "text": "Bear Call credit spread",
+          "correct": false,
+          "feedback": "Bear Call会卖低strike Call并买高strike Call，腿方向与题目相反。",
+          "errorTags": [
+            "spread.structure-sign"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "买$495 Call与卖$505 Call会抵消方向，所以是中性结构",
+          "correct": false,
+          "feedback": "两腿Delta不会完全抵消；低strike long Call通常Delta更高，组合仍是正Delta看涨。",
+          "errorTags": [
+            "spread.structure-sign"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$495 long Call与$505 short Call把上涨收益封顶在宽度内。",
+        "rule": "Bull Call=买低Call、卖高Call。",
+        "whyItMatters": "腿反转会把看涨有限风险变成看跌credit暴露。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-structure",
+        "lessonAnchor": "four-spreads",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-concept-credit",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "卖$500 Put、买同到期$490 Put并收净权利金，属于？",
+      "concepts": [
+        "spread.structure"
+      ],
+      "misconceptionsTested": [
+        "spread.structure-sign"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Bull Put credit spread",
+          "correct": true,
+          "feedback": "正确。short高strike Put、long低strike Put表达有限风险看涨观点。"
+        },
+        {
+          "id": "b",
+          "text": "Bear Put debit spread",
+          "correct": false,
+          "feedback": "Bear Put应买高strike Put、卖低strike Put，现金流和腿方向均相反。",
+          "errorTags": [
+            "spread.structure-sign"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "因为收到credit，所以无论Put腿顺序都叫Bull Put",
+          "correct": false,
+          "feedback": "Credit只描述现金流；若卖低strike、买高strike会改变方向与风险，必须同时识别腿顺序。",
+          "errorTags": [
+            "spread.structure-sign"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$500 short Put承担主要接货义务，$490 long Put限定完整组合下侧宽度。",
+        "rule": "Bull Put=卖高Put、买低Put并通常收credit。",
+        "whyItMatters": "不能只凭都是Put判断方向。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-structure",
+        "lessonAnchor": "four-spreads",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-concept-assignment",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "哪项准确区分提前指派与到期处理？",
+      "concepts": [
+        "spread.early-assignment"
+      ],
+      "misconceptionsTested": [
+        "spread.early-vs-expiry"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "提前指派发生在到期前；到期时是到期行权/指派流程",
+          "correct": true,
+          "feedback": "正确。两者触发时间和处理流程不同，不能称“到期时提前指派”。"
+        },
+        {
+          "id": "b",
+          "text": "卖腿只会在到期时被提前指派",
+          "correct": false,
+          "feedback": "“到期时提前”自相矛盾；美式short腿可能在任何到期前交易日被指派。",
+          "errorTags": [
+            "spread.early-vs-expiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "提前指派是券商在到期日收盘前几分钟自动执行的流程",
+          "correct": false,
+          "feedback": "提前指派源于short腿持有人在到期前行权，并非券商到期日自动处理的别名。",
+          "errorTags": [
+            "spread.early-vs-expiry"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "模拟器的early按钮描述到期前事件，pin按钮描述到期边界。",
+        "rule": "先按时间拆分机制，再核对股票与现金后果。",
+        "whyItMatters": "错误术语会导致错误的资金与处理时间表。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-lifecycle",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-concept-limited",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“Spread最大亏损有限”成立的关键前提？",
+      "concepts": [
+        "spread.leg-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.max-loss-guaranteed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "两腿保持配对并被完整处理，且计入净权利金与成本",
+          "correct": true,
+          "feedback": "正确。理论边界描述完整组合，不覆盖单腿成交、错误行权或强平路径。"
+        },
+        {
+          "id": "b",
+          "text": "只要下单时选择两腿，任何后续情况都保证有限",
+          "correct": false,
+          "feedback": "一腿未成交或被单独关闭后，保护关系可能消失，风险不再等于构建器数值。",
+          "errorTags": [
+            "spread.max-loss-guaranteed",
+            "spread.one-leg-safe"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要long保护腿曾经买入过，即使已卖掉也继续限制short腿风险",
+          "correct": false,
+          "feedback": "保护边界取决于当前仍持有long腿；卖掉后只剩short option，不能沿用原最大亏损。",
+          "errorTags": [
+            "spread.one-leg-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "组合边界是有条件的生命周期结论。",
+        "rule": "每次状态变化后重新确认两腿、股数、现金与订单。",
+        "whyItMatters": "“有限”不能替代订单和到期管理。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-safety",
+        "lessonAnchor": "close-rule",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-calc-debit-loss",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "$10宽Bull Call净debit $3.20，忽略费用，一张最大亏损？",
+      "concepts": [
+        "spread.payoff"
+      ],
+      "misconceptionsTested": [
+        "spread.premium-net"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$320",
+          "correct": true,
+          "feedback": "正确。debit spread最大亏损为$3.20×100=$320。"
+        },
+        {
+          "id": "b",
+          "text": "$3.20",
+          "correct": false,
+          "feedback": "$3.20是每股净debit；一张需乘100。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$680，因为最大亏损等于$10宽度减$3.20 debit",
+          "correct": false,
+          "feedback": "$680是该Bull Call忽略费用的最大收益；debit $320才是两腿均OTM时的最大亏损。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Bull Call最差到期两腿均无价值，损失初始$320 debit。",
+        "rule": "Debit spread最大亏损=净debit×100+成本。",
+        "whyItMatters": "每股报价会低估账户风险100倍。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-payoff",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-calc-credit-loss",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "$10宽Bull Put收$2.40 credit，忽略费用，一张最大亏损？",
+      "concepts": [
+        "spread.payoff",
+        "spread.width"
+      ],
+      "misconceptionsTested": [
+        "spread.premium-net"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$760",
+          "correct": true,
+          "feedback": "正确。($10−$2.40)×100=$760。"
+        },
+        {
+          "id": "b",
+          "text": "$240",
+          "correct": false,
+          "feedback": "$240是最大credit收益，不是两腿都ITM时的净损失。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$1,000，因为保护腿不影响最大亏损",
+          "correct": false,
+          "feedback": "$10宽度是毛交割差额；已收$240 credit会把净最大亏损降至$760。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "保护Put把$1,000宽度义务减去$240已收credit。",
+        "rule": "Credit spread最大亏损=(宽度−credit)×100+成本。",
+        "whyItMatters": "收款金额不是最坏情形。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-payoff",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-calc-breakeven",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Bull Call买$495/卖$505，净debit $3.25，到期breakeven？",
+      "concepts": [
+        "spread.payoff"
+      ],
+      "misconceptionsTested": [
+        "spread.premium-net"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$498.25",
+          "correct": true,
+          "feedback": "正确。低strike $495加净debit $3.25。"
+        },
+        {
+          "id": "b",
+          "text": "$508.25",
+          "correct": false,
+          "feedback": "不能在高strike上再加debit；$505是收益封顶腿。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$501.75，因为应从高strike $505减去$3.25",
+          "correct": false,
+          "feedback": "高strike用于收益封顶；Bull Call零盈亏从$495 long腿开始累积，应加debit得到$498.25。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "QQQ到$498.25时long Call的$3.25内在价值收回debit。",
+        "rule": "Bull Call breakeven=低strike+净debit。",
+        "whyItMatters": "breakeven必须对应结构的起始获利腿。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-payoff",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-calc-costs",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Bear Call理论最大亏损$700，四次腿成交总手续费$2.60，含费用最大亏损？",
+      "concepts": [
+        "spread.payoff"
+      ],
+      "misconceptionsTested": [
+        "spread.costs"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$702.60",
+          "correct": true,
+          "feedback": "正确。开平两腿共$2.60使损失边界从$700增至$702.60。"
+        },
+        {
+          "id": "b",
+          "text": "$697.40",
+          "correct": false,
+          "feedback": "手续费是额外成本，不会降低Bear Call最大亏损。",
+          "errorTags": [
+            "spread.costs"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$700，因为手续费只影响当前盈亏，不影响最大亏损",
+          "correct": false,
+          "feedback": "最大净亏损也必须包含必付交易成本；四次成交的$2.60不能从风险预算中删掉。",
+          "errorTags": [
+            "spread.costs"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "构建器把每腿开平仓费用加入风险边界。",
+        "rule": "净盈亏=期权结构盈亏−全部交易成本。",
+        "whyItMatters": "多腿策略的小额费用会重复发生。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-payoff",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-decision-early",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "模拟器显示short Put提前被指派，账户出现按$500买入100股，long $490 Put仍在。先做什么？",
+      "concepts": [
+        "spread.early-assignment",
+        "spread.leg-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.early-vs-expiry"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "核对100股、现金和long Put外在价值，再用股票/long腿恢复计划风险",
+          "correct": true,
+          "feedback": "正确。先识别实际仓位，避免机械行权long Put丢失外在价值。"
+        },
+        {
+          "id": "b",
+          "text": "忽略到到期，因为最大亏损数字不会改变",
+          "correct": false,
+          "feedback": "指派已产生$50,000股票购买，资金与隔夜风险现在就存在。",
+          "errorTags": [
+            "spread.max-loss-guaranteed",
+            "spread.early-vs-expiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "立即行权$490 Put，以确保按理论最大亏损结束",
+          "correct": false,
+          "feedback": "机械行权可能放弃long Put外在价值；应先比较卖出Put、处理100股及融资成本。",
+          "errorTags": [
+            "spread.max-loss-guaranteed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "提前指派把期权组合变成股票加long Put。",
+        "rule": "指派后以真实持仓重算，而非沿用原组合标签。",
+        "whyItMatters": "股票资金需求可能先于到期出现。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-lifecycle",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-decision-pin",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "到期日QQQ在short $500 strike附近、账户无法承受100股。最佳默认处理？",
+      "concepts": [
+        "spread.pin-risk",
+        "spread.close-plan"
+      ],
+      "misconceptionsTested": [
+        "spread.pin-safe",
+        "spread.auto-expiry"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "在流动性尚可时组合限价主动平仓，并确认两腿成交",
+          "correct": true,
+          "feedback": "正确。资金不足时不应赌最终行权决定或券商自动处理。"
+        },
+        {
+          "id": "b",
+          "text": "让它自动到期，收盘价会保证两腿同步",
+          "correct": false,
+          "feedback": "接近strike存在pin不确定性，且两腿可能产生不同到期结果。",
+          "errorTags": [
+            "spread.pin-safe",
+            "spread.auto-expiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只平掉long保护腿，保留short腿等待归零以节省平仓费",
+          "correct": false,
+          "feedback": "在$500附近先移除保护腿会留下short option和100股指派不确定性，正好破坏有限风险前提。",
+          "errorTags": [
+            "spread.one-leg-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$500附近的小幅变化可决定是否出现100股。",
+        "rule": "不能承担交割时，在到期截止前消除仓位。",
+        "whyItMatters": "理论小风险可变成周末股票风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-expiry",
+        "lessonAnchor": "close-rule",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-decision-after",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "收盘QQQ $499.90，short $500 Call看似OTM；盘后涨到$501.20。应如何判断？",
+      "concepts": [
+        "spread.pin-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.after-hours"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "持有人仍可能行权，周末后可能出现−100股；需按券商截止和真实状态处理",
+          "correct": true,
+          "feedback": "正确。盘后信息可能改变持有人决定，收盘OTM不是失效保证。"
+        },
+        {
+          "id": "b",
+          "text": "收盘低于$500，所以short Call必然失效",
+          "correct": false,
+          "feedback": "忽略盘后穿越与行权指示窗口，可能漏掉100股交付义务。",
+          "errorTags": [
+            "spread.after-hours"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要long $510 Call仍在，short $500 Call盘后指派就不产生任何股票状态",
+          "correct": false,
+          "feedback": "两腿可有不同到期结果；short腿可能指派而long腿未行权，账户仍可能出现−100股。",
+          "errorTags": [
+            "spread.after-hours"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$499.90到$501.20的盘后穿越正是模拟器事件。",
+        "rule": "到期风险延伸到行权指示与最终分配完成。",
+        "whyItMatters": "周一仓位可能与周五收盘观察不同。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-expiry",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-decision-one-leg",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Bear Call组合单只成交short $500 Call，long $510 Call未成交。当前风险？",
+      "concepts": [
+        "spread.leg-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.one-leg-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "暂时是裸short Call，理论上涨风险无上限且有100股交付义务",
+          "correct": true,
+          "feedback": "正确。未成交保护腿意味着$10宽度尚未建立。"
+        },
+        {
+          "id": "b",
+          "text": "仍自动保持$10宽最大亏损",
+          "correct": false,
+          "feedback": "只有订单意图没有long $510 Call持仓，无法限制short Call上涨损失。",
+          "errorTags": [
+            "spread.one-leg-safe",
+            "spread.max-loss-guaranteed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "风险等于已收short Call权利金，因为未成交腿不会计入组合",
+          "correct": false,
+          "feedback": "Short $500 Call的收益限于权利金，但QQQ上涨损失理论无上限；未成交long腿无法提供封顶。",
+          "errorTags": [
+            "spread.max-loss-guaranteed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "单腿成交使构建器的有限边界暂时失效。",
+        "rule": "风险以已成交持仓为准，不以订单名称为准。",
+        "whyItMatters": "多腿执行质量属于风险管理本身。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-safety",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-misconception-width",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“把Bull Call宽度从$5增至$15，收益变大且风险不变。”错在哪？",
+      "concepts": [
+        "spread.width"
+      ],
+      "misconceptionsTested": [
+        "spread.premium-net"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "宽度会同时改变净debit、最大收益和最大亏损，必须重新报价",
+          "correct": true,
+          "feedback": "正确。更宽保护距离不是免费增加收益。"
+        },
+        {
+          "id": "b",
+          "text": "错在宽度只改变breakeven，绝不改变风险",
+          "correct": false,
+          "feedback": "long与short strike距离改变了封顶区间及通常的净debit。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "风险不变仅在两种宽度的净debit恰好相同时成立",
+          "correct": false,
+          "feedback": "即使debit相同，宽度从$5到$15也改变最大收益；且市场报价通常会使debit一起变化。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "宽度与市场权利金共同决定风险回报。",
+        "rule": "每次改strike都重算net、边界和成本。",
+        "whyItMatters": "不能用单一宽度规则替代实时组合报价。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-width",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-misconception-assignment",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“Bull Put卖腿在到期时被提前指派”为什么不准确？",
+      "concepts": [
+        "spread.early-assignment"
+      ],
+      "misconceptionsTested": [
+        "spread.early-vs-expiry"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "提前指派定义上发生在到期前；到期时应称到期行权/指派",
+          "correct": true,
+          "feedback": "正确。这一区分决定何时会提前出现100股和现金义务。"
+        },
+        {
+          "id": "b",
+          "text": "因为任何short Put都不可能被指派",
+          "correct": false,
+          "feedback": "short Put无论提前还是到期都可能产生按strike买100股的义务。",
+          "errorTags": [
+            "spread.early-vs-expiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "不准确之处只是Bull Put使用Put，因此应称提前行权而非指派",
+          "correct": false,
+          "feedback": "买方做的是行权，short Put持有人收到的是指派；原句核心错误仍是把“提前”放在到期时。",
+          "errorTags": [
+            "spread.early-vs-expiry"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "术语错误掩盖了两条不同生命周期路径。",
+        "rule": "到期前=提前指派；到期处理=到期行权/指派。",
+        "whyItMatters": "风险日历必须使用准确时间点。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-lifecycle",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-misconception-pin",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“收盘正好$500，所以$500腿结果确定。”错在哪？",
+      "concepts": [
+        "spread.pin-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.pin-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "接近strike时行权决定、盘后价格和券商截止使结果不确定",
+          "correct": true,
+          "feedback": "正确。收盘截图不能告诉你最终是否收到指派。"
+        },
+        {
+          "id": "b",
+          "text": "错在所有$500腿都会自动行权",
+          "correct": false,
+          "feedback": "题目的关键正是不能从单一收盘价推出所有持有人的处理。",
+          "errorTags": [
+            "spread.pin-safe"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "ATM合约会按50%比例行权，所以只需准备50股",
+          "correct": false,
+          "feedback": "一张合约的结果通常是0或100股，不会因接近strike自动折半成50股；结果本身不确定。",
+          "errorTags": [
+            "spread.pin-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Pin risk是边界附近的状态不确定性。",
+        "rule": "无法承受任一结果时，截止前主动关闭。",
+        "whyItMatters": "小价格差可对应100股仓位差。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-expiry",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch10-misconception-auto",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“我买的是有限风险spread，所以没必要制定到期前平仓规则。”最完整反驳？",
+      "concepts": [
+        "spread.close-plan",
+        "spread.leg-risk",
+        "spread.pin-risk"
+      ],
+      "misconceptionsTested": [
+        "spread.auto-expiry",
+        "spread.max-loss-guaranteed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "理论边界不处理pin、盘后穿越、单腿状态及资金不足；初学者应预设组合平仓",
+          "correct": true,
+          "feedback": "正确。策略名称不能代替到期执行和资金计划。"
+        },
+        {
+          "id": "b",
+          "text": "只要理论盈利，券商必然按最有利方式处理",
+          "correct": false,
+          "feedback": "券商可按规则处置风险，但不保证为你实现理论最优或同步两腿。",
+          "errorTags": [
+            "spread.auto-expiry",
+            "spread.max-loss-guaranteed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只需在到期日收盘后决定是否平仓，两腿仍可正常交易",
+          "correct": false,
+          "feedback": "常规期权市场收盘后通常无法再平仓，而行权指示与盘后QQQ仍可能变化；计划必须更早执行。",
+          "errorTags": [
+            "spread.after-hours"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "主动平仓规则把无法承担的尾部状态在到期前消除。",
+        "rule": "入场即写最迟平仓时间、价格方式和异常处理。",
+        "whyItMatters": "生命周期失误可能比方向判断更昂贵。"
+      },
+      "remediation": {
+        "variantGroup": "ch10-safety",
+        "lessonAnchor": "close-rule",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
