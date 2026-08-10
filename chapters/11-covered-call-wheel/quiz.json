@@ -1,0 +1,812 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "11",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "wheel.covered-call",
+    "wheel.csp",
+    "capital.cash-vs-margin",
+    "wheel.early-assignment",
+    "wheel.failure-paths",
+    "wheel.not-income",
+    "capital.liquidation"
+  ],
+  "questions": [
+    {
+      "id": "ch11-concept-covered",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Covered Call的主要下跌风险来自哪里？",
+      "concepts": [
+        "wheel.covered-call"
+      ],
+      "misconceptionsTested": [
+        "wheel.covered-protected"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "持有的100股QQQ；Call权利金只提供有限缓冲",
+          "correct": true,
+          "feedback": "正确。QQQ大跌时股票损失可远超过收到的Call权利金。"
+        },
+        {
+          "id": "b",
+          "text": "没有下跌风险，因为Call已经covered",
+          "correct": false,
+          "feedback": "Covered只说明交付义务有100股覆盖，不表示股票价格受到保护。",
+          "errorTags": [
+            "wheel.covered-protected"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "风险主要来自short Call上涨，因为100股会把股票下跌完全抵消",
+          "correct": false,
+          "feedback": "100股不是对冲下跌，而是下跌暴露本身；short Call只贡献有限权利金并封顶上涨。",
+          "errorTags": [
+            "wheel.covered-protected"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Covered描述short Call的交付来源，不描述组合下行保险。",
+        "rule": "Covered Call下行≈股票损失−有限权利金。",
+        "whyItMatters": "“covered”最容易被误读成“protected”。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-covered",
+        "lessonAnchor": "structures",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-concept-csp",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "卖一张$490 Cash-Secured Put前必须接受什么？",
+      "concepts": [
+        "wheel.csp"
+      ],
+      "misconceptionsTested": [
+        "wheel.csp-no-stock-risk"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "可能按$490买入100股，即使QQQ已远低于$490",
+          "correct": true,
+          "feedback": "正确。接货义务名义现金为$49,000，市场下跌不会自动降低strike。"
+        },
+        {
+          "id": "b",
+          "text": "最坏只是少收一次权利金，不会得到股票",
+          "correct": false,
+          "feedback": "short Put被指派会产生100股购买义务，不只是收入落空。",
+          "errorTags": [
+            "wheel.csp-no-stock-risk"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要净成本$484低于当前$500，就无需愿意长期持股",
+          "correct": false,
+          "feedback": "折价成本不消除股票继续下跌；是否愿意持有100股必须在卖Put前独立判断。",
+          "errorTags": [
+            "wheel.csp-no-stock-risk"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "CSP把权利金交换为按strike接100股的义务。",
+        "rule": "只在愿意且有能力持有100股时考虑出售。",
+        "whyItMatters": "接货价可能显著高于当时市价。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-csp",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-concept-capital",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Cash-secured Put与margin short Put的关键区别？",
+      "concepts": [
+        "capital.cash-vs-margin"
+      ],
+      "misconceptionsTested": [
+        "capital.cash-margin-same"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "前者预留全部接货现金；后者保证金动态且可能上调或强平",
+          "correct": true,
+          "feedback": "正确。两者都有short Put义务，但融资与强平路径不同。"
+        },
+        {
+          "id": "b",
+          "text": "只是券商页面名称不同，资金风险完全相同",
+          "correct": false,
+          "feedback": "margin模式未锁定全部$49,000，冲击时要求可变化并触发被动处置。",
+          "errorTags": [
+            "capital.cash-margin-same",
+            "capital.margin-static"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Cash-secured保证不会亏损，margin模式才有市场风险",
+          "correct": false,
+          "feedback": "预留$49,000只降低融资/强平风险，QQQ跌破净基础时两种模式都有经济损失。",
+          "errorTags": [
+            "capital.cash-margin-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Cash-secured限制融资依赖，margin short Put引入动态资本风险。",
+        "rule": "教学与记录中必须明确资金模式。",
+        "whyItMatters": "低初始保证金不等于低最大义务。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-capital",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-concept-naked",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "为什么本章只把naked short Call作为反例？",
+      "concepts": [
+        "wheel.naked-call-counterexample"
+      ],
+      "misconceptionsTested": [
+        "wheel.naked-call-covered"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "没有100股覆盖时上涨亏损理论无上限，并可能保证金急升",
+          "correct": true,
+          "feedback": "正确。它用来说明100股覆盖的意义，不作为初学者实操策略。"
+        },
+        {
+          "id": "b",
+          "text": "它与Covered Call相同，只是名称不同",
+          "correct": false,
+          "feedback": "Covered Call已有100股可交付；naked short Call没有，尾部风险结构完全不同。",
+          "errorTags": [
+            "wheel.naked-call-covered"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "因为naked Call最大亏损等于strike×100，虽大但固定",
+          "correct": false,
+          "feedback": "QQQ上涨没有理论上限，裸Call损失也没有固定的strike×100上限。",
+          "errorTags": [
+            "wheel.naked-call-covered"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Naked Call反例划清covered的交付边界。",
+        "rule": "不提供无覆盖卖Call操作入口。",
+        "whyItMatters": "无限风险结构不应被“收权利金”语言淡化。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-covered",
+        "lessonAnchor": "structures",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-calc-cash",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "一张$490 CSP需要预留多少接货现金？",
+      "concepts": [
+        "wheel.csp"
+      ],
+      "misconceptionsTested": [
+        "capital.assignment-unfunded"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$49,000",
+          "correct": true,
+          "feedback": "正确。$490×100股=$49,000。"
+        },
+        {
+          "id": "b",
+          "text": "$490",
+          "correct": false,
+          "feedback": "忽略一张期权对应100股，少算了100倍。",
+          "errorTags": [
+            "capital.assignment-unfunded"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$48,400，因为可以先扣除收到的$6权利金再称为cash-secured",
+          "correct": false,
+          "feedback": "$48,400是净成本基础；合同交割仍需按$490支付$49,000，现金担保口径应覆盖该金额。",
+          "errorTags": [
+            "capital.assignment-unfunded"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "模拟器先展示$49,000义务再展示权利金。",
+        "rule": "接货现金=strike×100×张数。",
+        "whyItMatters": "权利金报价不能代表资本需求。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-capital",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-calc-basis",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "$490 CSP收$6权利金，被指派后忽略费用的净成本基础？",
+      "concepts": [
+        "wheel.csp"
+      ],
+      "misconceptionsTested": [
+        "wheel.csp-no-stock-risk"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "每股$484，共$48,400",
+          "correct": true,
+          "feedback": "正确。($490−$6)×100=$48,400。"
+        },
+        {
+          "id": "b",
+          "text": "每股$6，共$600",
+          "correct": false,
+          "feedback": "$600只是收到权利金；接货仍支付$49,000。",
+          "errorTags": [
+            "wheel.csp-no-stock-risk"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "每股$496，共$49,600，因为应把权利金加到strike",
+          "correct": false,
+          "feedback": "收到的$6降低而非提高接货基础；$490−$6=$484。",
+          "errorTags": [
+            "wheel.csp-no-stock-risk"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "权利金把成本基础从$490降至$484，并未消除股票风险。",
+        "rule": "净基础=strike−premium，再乘100求总额。",
+        "whyItMatters": "QQQ若跌到$430仍有显著亏损。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-csp",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-calc-decline",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "按净基础$484接100股后QQQ跌到$430，未计后续Call，股票浮亏？",
+      "concepts": [
+        "wheel.failure-paths"
+      ],
+      "misconceptionsTested": [
+        "wheel.premium-covers-decline"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$5,400",
+          "correct": true,
+          "feedback": "正确。($484−$430)×100=$5,400。"
+        },
+        {
+          "id": "b",
+          "text": "$600，因为Put权利金限制了损失",
+          "correct": false,
+          "feedback": "$600只降低基础，不能为$54每股跌幅设置损失上限。",
+          "errorTags": [
+            "wheel.premium-covers-decline"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$4,800，因为应从$484基础中再扣一次$6 Put权利金",
+          "correct": false,
+          "feedback": "$484已经是扣过权利金的净基础，再减$6会重复计算；跌至$430差额为$54。",
+          "errorTags": [
+            "wheel.premium-covers-decline"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "模拟器连续下跌路径显示权利金缓冲远小于股票亏损。",
+        "rule": "接货后按股票市值与净基础计算风险。",
+        "whyItMatters": "Wheel可转化为长期水下股票仓位。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-failure",
+        "lessonAnchor": "failure",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-calc-upside",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "持股基础$484，卖$510 Call收$5；到期QQQ $550并被指派，忽略其他费用每股组合收益？",
+      "concepts": [
+        "wheel.covered-call"
+      ],
+      "misconceptionsTested": [
+        "wheel.upside-free"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$31（$510−$484+$5）",
+          "correct": true,
+          "feedback": "正确。股票按$510交付，$510以上的$40上涨不再属于该仓位。"
+        },
+        {
+          "id": "b",
+          "text": "$71（$550−$484+$5）",
+          "correct": false,
+          "feedback": "short $510 Call被指派后不能按$550计算股票卖出价。",
+          "errorTags": [
+            "wheel.upside-free"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$26，因为Call权利金已包含在$484股票基础中",
+          "correct": false,
+          "feedback": "$484来自Put接货基础，$5 Call权利金是后续独立现金流，应加到$510−$484。",
+          "errorTags": [
+            "wheel.upside-free"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Covered Call用$5权利金交换了$510以上上涨。",
+        "rule": "被指派收益上限=strike−股票基础+Call premium。",
+        "whyItMatters": "反弹时Wheel可能显著落后于直接持股。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-covered",
+        "lessonAnchor": "failure",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-decision-unfunded",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "模拟器显示$490 CSP需$49,000，但账户可用现金$20,000。最佳决策？",
+      "concepts": [
+        "wheel.csp",
+        "capital.cash-vs-margin"
+      ],
+      "misconceptionsTested": [
+        "capital.assignment-unfunded"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不卖；先缩小义务或选择不交易，不能依赖到时滚动",
+          "correct": true,
+          "feedback": "正确。当前资金无法兑现100股接货承诺。"
+        },
+        {
+          "id": "b",
+          "text": "先卖再说，通常可在到期前补钱或滚动",
+          "correct": false,
+          "feedback": "补资和滚动都不保证可用，券商可能在你行动前处置仓位。",
+          "errorTags": [
+            "capital.assignment-unfunded",
+            "wheel.roll-always"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "改用margin short Put即可，因为$20,000超过常见初始保证金",
+          "correct": false,
+          "feedback": "切换margin不改变$49,000接货义务，还引入动态保证金与强平风险，不能把资金缺口变成合格CSP。",
+          "errorTags": [
+            "capital.cash-margin-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$29,000资金缺口使“不卖”成为完整风险决策。",
+        "rule": "卖出前就覆盖最坏合同义务。",
+        "whyItMatters": "未来操作意图不能替代当前资本。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-capital",
+        "lessonAnchor": "simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-decision-dividend",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "除息日前deep ITM short Call外在价值很小。应重点准备什么？",
+      "concepts": [
+        "wheel.early-assignment"
+      ],
+      "misconceptionsTested": [
+        "wheel.call-no-early-assignment"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "可能提前交付100股并失去股息，需在截止前评估平仓/滚动与税务",
+          "correct": true,
+          "feedback": "正确。股息利益超过剩余外在价值时，提前行权动机可能增强。"
+        },
+        {
+          "id": "b",
+          "text": "Call只有到期才可能指派，所以无需处理",
+          "correct": false,
+          "feedback": "美式QQQ Call可在到期前行权，除息日前是重要风险窗口。",
+          "errorTags": [
+            "wheel.call-no-early-assignment"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "提前买回100股以避免Call指派，从而保留Covered状态",
+          "correct": false,
+          "feedback": "先卖掉或移除100股会让short Call失去覆盖；应整体评估Call与股票，而非制造裸仓。",
+          "errorTags": [
+            "wheel.call-no-early-assignment"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "模拟器的除息事件发生在到期前。",
+        "rule": "比较剩余外在价值、股息及持有成本，并预案100股交付。",
+        "whyItMatters": "股票可能早于计划离开账户。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-assignment",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-decision-iv",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "QQQ未穿strike但IV暴涨，short Put回购价和保证金上升。如何解读？",
+      "concepts": [
+        "capital.liquidation",
+        "wheel.failure-paths"
+      ],
+      "misconceptionsTested": [
+        "capital.margin-static"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "正Theta不保证盈利；需按新保证金、流动性和接货能力重做压力测试",
+          "correct": true,
+          "feedback": "正确。IV和资本要求可在方向尚未失败时先恶化。"
+        },
+        {
+          "id": "b",
+          "text": "只要每天有Theta，保证金和回购价不会造成损失",
+          "correct": false,
+          "feedback": "Theta只是局部时间敏感度，无法抵消IV冲击或券商上调要求。",
+          "errorTags": [
+            "capital.margin-static",
+            "wheel.rent-income"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "继续持有，因为QQQ没穿strike说明保证金上调只是暂时显示错误",
+          "correct": false,
+          "feedback": "保证金按风险动态调整，不要求先穿strike；IV暴涨和流动性恶化本身就能提高资本需求。",
+          "errorTags": [
+            "capital.margin-static"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Wheel的路径依赖包含波动率与融资，不只看strike。",
+        "rule": "short option冲击同时重估价格、spread与资本。",
+        "whyItMatters": "强平可能在到期结论出现前发生。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-failure",
+        "lessonAnchor": "simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-decision-rally",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "接货后QQQ急涨穿越Call strike，但原持股上涨假设更强。最合格的判断？",
+      "concepts": [
+        "wheel.covered-call",
+        "wheel.failure-paths"
+      ],
+      "misconceptionsTested": [
+        "wheel.upside-free",
+        "wheel.roll-always"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "承认上涨被封顶；比较按计划交付、付成本平仓/滚动与继续持股假设",
+          "correct": true,
+          "feedback": "正确。滚动不是免费撤销义务，必须展示新debit、期限和风险。"
+        },
+        {
+          "id": "b",
+          "text": "无限滚动一定能保留股票且持续收credit",
+          "correct": false,
+          "feedback": "深度ITM Call可能滚动需付费并延长义务，无法保证保股或净收款。",
+          "errorTags": [
+            "wheel.roll-always",
+            "wheel.upside-free"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "提前行权自己卖出的Call，就能按$510买回股票并保留全部上涨",
+          "correct": false,
+          "feedback": "Short方不能选择行权自己的卖出合约；只能回购、滚动或接受潜在指派，各自都有成本。",
+          "errorTags": [
+            "wheel.roll-always"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "急涨是Wheel失败路径之一，而非纯粹好消息。",
+        "rule": "每个调整都按新交易计算，不把“滚”当结果。",
+        "whyItMatters": "追逐保股可能扩大期限与机会成本。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-failure",
+        "lessonAnchor": "failure",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-misconception-income",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“Wheel每周收权利金，所以是被动收入。”错在哪？",
+      "concepts": [
+        "wheel.not-income"
+      ],
+      "misconceptionsTested": [
+        "wheel.rent-income"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "权利金补偿接货、下跌、上涨封顶、IV和执行风险，需要持续决策",
+          "correct": true,
+          "feedback": "正确。现金流为正不代表经济利润稳定或管理被动。"
+        },
+        {
+          "id": "b",
+          "text": "只错在Wheel不能每周交易",
+          "correct": false,
+          "feedback": "频率不是核心；即使每周成交也承担股票和合同义务。",
+          "errorTags": [
+            "wheel.rent-income"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要把收到的每笔credit立即提现，就能把它与组合亏损隔离",
+          "correct": false,
+          "feedback": "提现不改变账户经济损益；股票下跌、回购和指派成本仍应与credit合并计算。",
+          "errorTags": [
+            "wheel.rent-income"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "收入叙事遗漏了对价与尾部路径。",
+        "rule": "评价总回报、风险和基准，不只累计credit。",
+        "whyItMatters": "连续小收款可被一次大幅下跌覆盖。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-income",
+        "lessonAnchor": "failure",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-misconception-covered",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“Covered Call保护QQQ跌到零。”最准确反驳？",
+      "concepts": [
+        "wheel.covered-call"
+      ],
+      "misconceptionsTested": [
+        "wheel.covered-protected"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Call premium只小幅降低基础，100股仍承担接近全部下跌",
+          "correct": true,
+          "feedback": "正确。若股票基础$500、收$5，跌到零仍约损失$49,500。"
+        },
+        {
+          "id": "b",
+          "text": "只要Call OTM，股票就不会下跌",
+          "correct": false,
+          "feedback": "Call状态不能约束QQQ价格，OTM反而可能伴随股票下跌。",
+          "errorTags": [
+            "wheel.covered-protected"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "保护只持续到Call到期，期间内QQQ下跌由short Call全额补偿",
+          "correct": false,
+          "feedback": "Short Call最多贡献已收权利金，不会随QQQ每跌$1就补偿$1；期间同样承担股票下跌。",
+          "errorTags": [
+            "wheel.covered-protected"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$5权利金不是$500股票的保护Put。",
+        "rule": "将下跌压力测试做到零或预设灾难价格。",
+        "whyItMatters": "策略名称不能隐藏持股集中风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-covered",
+        "lessonAnchor": "structures",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-misconception-margin",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“初始保证金只要$8,000，所以$490 short Put最大义务也是$8,000。”错在哪？",
+      "concepts": [
+        "capital.cash-vs-margin",
+        "capital.liquidation"
+      ],
+      "misconceptionsTested": [
+        "capital.margin-static"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "保证金是动态抵押要求，不把按$490接100股的合同义务降到$8,000",
+          "correct": true,
+          "feedback": "正确。行情恶化时要求可能上调，且仍可能出现$49,000购买义务。"
+        },
+        {
+          "id": "b",
+          "text": "错在保证金永远不会改变",
+          "correct": false,
+          "feedback": "保证金恰恰可能变化；把它当固定上限是本题误区。",
+          "errorTags": [
+            "capital.margin-static"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$8,000是券商承诺的强平后最大损失，因此无需准备接货现金",
+          "correct": false,
+          "feedback": "初始保证金既非损失上限也非强平成交保证；跳空时损失和义务都可显著超过$8,000。",
+          "errorTags": [
+            "capital.margin-static"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "初始资本占用与最大经济暴露不是同一数字。",
+        "rule": "同时记录合同义务、现金担保与动态保证金。",
+        "whyItMatters": "低占用可能放大杠杆和强平风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-capital",
+        "lessonAnchor": "capital",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch11-misconception-roll",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“Wheel遇到持续下跌只要不断滚Put，就永远不会亏。”错在哪？",
+      "concepts": [
+        "wheel.failure-paths",
+        "wheel.not-income"
+      ],
+      "misconceptionsTested": [
+        "wheel.roll-always",
+        "wheel.premium-covers-decline"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "滚动是平旧开新，可能付debit、延长期限且不能消除累计标的跌幅和指派风险",
+          "correct": true,
+          "feedback": "正确。每次滚动都应作为新交易记录价格、期限、义务和退出条件。"
+        },
+        {
+          "id": "b",
+          "text": "只要能收到新credit，旧亏损会在会计上自动消失",
+          "correct": false,
+          "feedback": "旧腿平仓损益已经实现，新credit只是新义务的对价。",
+          "errorTags": [
+            "wheel.roll-always",
+            "wheel.premium-covers-decline"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要每次滚动选择更低strike，就能同时减少义务且不实现旧亏损",
+          "correct": false,
+          "feedback": "平旧腿时损益已经实现；降低strike可能需要debit或延长很久，不能保证两项目标同时成立。",
+          "errorTags": [
+            "wheel.roll-always"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "滚动改变风险时间表，不会魔法般清除经济损失。",
+        "rule": "拆分close与open两笔现金流，累计全周期总回报。",
+        "whyItMatters": "把滚动当逃生按钮会掩盖长期套牢。"
+      },
+      "remediation": {
+        "variantGroup": "ch11-failure",
+        "lessonAnchor": "failure",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
