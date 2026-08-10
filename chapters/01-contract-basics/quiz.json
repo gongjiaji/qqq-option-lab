@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "01",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "contract.multiplier",
+    "position.open-close",
+    "rights-obligations.buyer-seller",
+    "exercise-assignment.lifecycle",
+    "exercise-assignment.auto-exercise"
+  ],
+  "questions": [
+    {
+      "id": "ch01-fields-symbol",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "一张期权合约最少由哪组字段明确识别？",
+      "concepts": [
+        "contract.fields"
+      ],
+      "misconceptionsTested": [
+        "contract.strike",
+        "contract.expiration"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "标的、类型、行权价、到期日",
+          "correct": true,
+          "feedback": "正确。标的、Call/Put 类型、行权价和到期日共同指向具体合约；权利金只是会变化的市场报价。"
+        },
+        {
+          "id": "b",
+          "text": "只写 QQQ 和权利金",
+          "correct": false,
+          "feedback": "QQQ 只说明标的，权利金只是报价；缺少 Call/Put、行权价和到期日，无法确定是哪一张合约。",
+          "errorTags": [
+            "contract.strike"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只写方向和到期日",
+          "correct": false,
+          "feedback": "方向和到期日仍不完整：还必须知道标的、Call/Put 类型和行权价；同一天到期会有许多不同合约。",
+          "errorTags": [
+            "contract.expiration"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "合约身份由稳定字段确定，权利金是该合约随市场变化的价格，不是身份字段。",
+        "rule": "识别一张期权至少要核对标的、Call/Put、行权价和到期日；实际下单还应核对合约乘数。",
+        "whyItMatters": "只看 QQQ 或报价可能选错类型、执行价或到期日，交易到完全不同的合约。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-fields",
+        "lessonAnchor": "contract-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-rights-call",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "QQQ Call 买方拥有什么？",
+      "concepts": [
+        "rights-obligations.buyer-seller"
+      ],
+      "misconceptionsTested": [
+        "rights-obligations.buyer-right",
+        "rights-obligations.call-delivery"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "按行权价买入 100 股 QQQ 的权利",
+          "correct": true,
+          "feedback": "正确。Call 买方支付权利金，换取按行权价买入 100 股 QQQ 的选择权。"
+        },
+        {
+          "id": "b",
+          "text": "必须按行权价买入 100 股",
+          "correct": false,
+          "feedback": "Call 买方拥有买入权利，不承担必须买入的义务；可以平仓，也可能让合约失效。",
+          "errorTags": [
+            "rights-obligations.buyer-right"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "要求卖方按行权价买走 100 股",
+          "correct": false,
+          "feedback": "Call 的交割方向是买方按行权价买入、被指派的卖方卖出；要求对方买走股票是 Put 的方向。",
+          "errorTags": [
+            "rights-obligations.call-delivery"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Long Call 的核心是买入股票的权利，而不是买入义务。",
+        "rule": "一张标准 QQQ Call 的买方通常有权按行权价买入 100 股；卖方被指派时承担卖出义务。",
+        "whyItMatters": "把权利当义务会误判买方的到期选择和可能产生的股票仓位。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-rights",
+        "lessonAnchor": "rights-and-obligations",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-positions-long-put",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“买入开仓一张 Put”形成什么头寸？",
+      "concepts": [
+        "position.four-basics"
+      ],
+      "misconceptionsTested": [
+        "position.long-short"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Long Put",
+          "correct": true,
+          "feedback": "正确。买入开仓建立 Long，所买的是 Put，因此头寸是 Long Put。"
+        },
+        {
+          "id": "b",
+          "text": "Short Put",
+          "correct": false,
+          "feedback": "“买入开仓”建立多头而不是空头；Short Put 要由卖出开仓（STO）建立。",
+          "errorTags": [
+            "position.long-short"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Long Call",
+          "correct": false,
+          "feedback": "Long 判断对了，但题目明确买的是 Put，不是 Call；类型与多空方向要分别识别。",
+          "errorTags": [
+            "position.long-short"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "头寸名称同时包含交易方向 Long/Short 和合约类型 Call/Put。",
+        "rule": "Buy to Open 建立 Long；Sell to Open 建立 Short。题目中的合约类型仍需单独核对。",
+        "whyItMatters": "把 Long Put 看成 Short Put 会把有限的权利金风险误判成卖方的接股义务。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-positions",
+        "lessonAnchor": "four-positions",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-orders-stc",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "已有 Long Call，要在到期前结束它，通常使用哪个动作？",
+      "concepts": [
+        "position.open-close"
+      ],
+      "misconceptionsTested": [
+        "position.opening-closing"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "卖出平仓（STC）",
+          "correct": true,
+          "feedback": "正确。已有 Long Call 时，卖出平仓（STC）用相反的 closing order 结束该头寸。"
+        },
+        {
+          "id": "b",
+          "text": "卖出开仓（STO）",
+          "correct": false,
+          "feedback": "STO 是卖出开仓，会建立新的 Short Call；它不是关闭已有 Long Call 的订单动作。",
+          "errorTags": [
+            "position.opening-closing"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "买入开仓（BTO）",
+          "correct": false,
+          "feedback": "BTO 会增加 Long Call 数量，而不是结束现有多头；关闭 Long 需要 STC。",
+          "errorTags": [
+            "position.opening-closing"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "“卖出”可能是平掉多头，也可能是建立空头，必须连同 Open/Close 判断。",
+        "rule": "Long option 通常用 Sell to Close 关闭；Short option 通常用 Buy to Close 关闭。",
+        "whyItMatters": "把 STC 误下成 STO 可能把原本想结束的风险变成新的卖方义务。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-orders",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-cost-multiplier",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "QQQ 期权报价 ${premium} 美元，买 ${contracts} 张的权利金总额是多少？",
+      "concepts": [
+        "contract.multiplier"
+      ],
+      "misconceptionsTested": [
+        "contract.premium-quote",
+        "contract.multiplier"
+      ],
+      "parameters": {
+        "mode": "template",
+        "fields": {
+          "premium": {
+            "values": [
+              2.5,
+              3.2,
+              4.1,
+              5.4
+            ]
+          },
+          "contracts": {
+            "values": [
+              1,
+              2
+            ]
+          },
+          "total": {
+            "derive": "premium * contracts * 100"
+          },
+          "wrongTen": {
+            "derive": "premium * contracts * 10"
+          }
+        },
+        "constraints": [
+          "total === premium * contracts * 100",
+          "total > 0"
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "${total} 美元",
+          "correct": true,
+          "feedback": "正确。实际权利金是每股报价 ${premium} × 100 股/张 × ${contracts} 张，即 ${total} 美元。"
+        },
+        {
+          "id": "b",
+          "text": "${premium} 美元",
+          "correct": false,
+          "feedback": "${premium} 美元是每股报价，不是整笔订单成本；还要乘 100 和 ${contracts} 张。",
+          "errorTags": [
+            "contract.premium-quote"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "${wrongTen} 美元",
+          "correct": false,
+          "feedback": "${wrongTen} 美元只相当于按每张 10 股计算；标准 QQQ 合约通常按 100 股/张计算。",
+          "errorTags": [
+            "contract.multiplier"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "期权链按每股报价，订单现金额要同时乘合约乘数与合约张数。",
+        "rule": "总权利金 = 每股报价 × 100 × 合约张数。",
+        "whyItMatters": "漏乘 100 会把真实成本低估两个数量级，直接破坏仓位和风险预算。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-multiplier",
+        "lessonAnchor": "contract-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-strike-control",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "一张 QQQ ${strike} Call 被行权，${contracts} 张合约对应的买股金额是多少？",
+      "concepts": [
+        "contract.multiplier"
+      ],
+      "misconceptionsTested": [
+        "contract.premium-quote",
+        "capital-margin.multiplier-exposure"
+      ],
+      "parameters": {
+        "mode": "template",
+        "fields": {
+          "strike": {
+            "values": [
+              480,
+              500,
+              520
+            ]
+          },
+          "contracts": {
+            "values": [
+              1,
+              2
+            ]
+          },
+          "shares": {
+            "derive": "contracts * 100"
+          },
+          "cash": {
+            "derive": "strike * shares"
+          }
+        },
+        "constraints": [
+          "cash === strike * contracts * 100"
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "${cash} 美元",
+          "correct": true,
+          "feedback": "正确。${contracts} 张 ${strike} Call 行权要买 ${shares} 股，买股金额为 ${strike} × ${shares} = ${cash} 美元。"
+        },
+        {
+          "id": "b",
+          "text": "${strike} 美元",
+          "correct": false,
+          "feedback": "${strike} 美元只是每股行权价；还要乘每张 100 股和 ${contracts} 张。",
+          "errorTags": [
+            "contract.premium-quote"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "${shares} 美元",
+          "correct": false,
+          "feedback": "${shares} 表示股票数量，不是美元金额；现金需求还要用股数乘 ${strike} 美元/股。",
+          "errorTags": [
+            "capital-margin.multiplier-exposure"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "行权价是每股价格；行权现金额取决于执行价、100 股乘数和合约张数。",
+        "rule": "Call 行权买股金额 = strike × 100 × contracts。",
+        "whyItMatters": "一张高价 QQQ Call 可能产生数万美元买股需求，远高于最初支付的权利金。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-multiplier",
+        "lessonAnchor": "contract-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-put-delivery",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Long Put 行权 ${contracts} 张，对股票数量的影响是什么？",
+      "concepts": [
+        "rights-obligations.buyer-seller"
+      ],
+      "misconceptionsTested": [
+        "rights-obligations.put-delivery",
+        "contract.multiplier"
+      ],
+      "parameters": {
+        "mode": "template",
+        "fields": {
+          "contracts": {
+            "values": [
+              1,
+              2,
+              3
+            ]
+          },
+          "shares": {
+            "derive": "contracts * 100"
+          }
+        },
+        "constraints": [
+          "shares === contracts * 100"
+        ]
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "卖出 ${shares} 股",
+          "correct": true,
+          "feedback": "正确。Long Put 行权是按行权价卖出 QQQ；${contracts} 张通常对应卖出 ${shares} 股。"
+        },
+        {
+          "id": "b",
+          "text": "买入 ${shares} 股",
+          "correct": false,
+          "feedback": "Put 买方拥有卖出股票的权利；买入股票是 Short Put 被指派后的方向。",
+          "errorTags": [
+            "rights-obligations.put-delivery"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "卖出 ${contracts} 股",
+          "correct": false,
+          "feedback": "合约张数不是股数；${contracts} 张标准合约应乘 100，得到 ${shares} 股。",
+          "errorTags": [
+            "contract.multiplier"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Long Put 行权会按执行价卖出股票，股票数量按每张 100 股计算。",
+        "rule": "Long Put 行权股票变化 = −100 × contracts 股。",
+        "whyItMatters": "没有相应股票时，行权 Put 可能形成空头股票或触发券商限制，不能只看期权本身。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-delivery",
+        "lessonAnchor": "rights-and-obligations",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-expiration-date",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "两个 QQQ Call 行权价相同，但到期日不同。它们是否是同一合约？",
+      "concepts": [
+        "contract.fields"
+      ],
+      "misconceptionsTested": [
+        "contract.expiration",
+        "contract.strike"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不是，到期日是合约字段",
+          "correct": true,
+          "feedback": "正确。即使都是 QQQ Call 且 strike 相同，不同到期日仍是不同合约。"
+        },
+        {
+          "id": "b",
+          "text": "是，行权价相同即可",
+          "correct": false,
+          "feedback": "相同行权价不足以确定合约；到期日不同意味着剩余期限和合约身份都不同。",
+          "errorTags": [
+            "contract.expiration"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只有报价相同时才是",
+          "correct": false,
+          "feedback": "报价相同只是某一时刻价格碰巧一致，不会让两个不同到期日的合约变成同一合约。",
+          "errorTags": [
+            "contract.strike"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "到期日是合约身份字段，不是可忽略的附加信息。",
+        "rule": "标的、Call/Put、strike 或 expiration 任一不同，都代表不同合约。",
+        "whyItMatters": "选错到期日会改变时间风险、价格和最后处理时间，即使 strike 完全相同。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-fields",
+        "lessonAnchor": "contract-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-seller-obligation",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "scenario-decision",
+      "prompt": "你卖出开仓一张 Call 后收到指派。最准确的处理理解是？",
+      "concepts": [
+        "rights-obligations.buyer-seller"
+      ],
+      "misconceptionsTested": [
+        "rights-obligations.seller-obligation",
+        "exercise-assignment.assignment"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "必须按合约履约，并按券商规则处理资金与股票",
+          "correct": true,
+          "feedback": "正确。Short Call 收取权利金的同时承担履约义务；一旦被指派，就要按合约和券商流程处理股票交付。"
+        },
+        {
+          "id": "b",
+          "text": "可以拒绝，因为卖方只收权利金",
+          "correct": false,
+          "feedback": "权利金是卖方承担义务的对价，不是拒绝履约的费用；被指派后不能自行选择不执行。",
+          "errorTags": [
+            "rights-obligations.seller-obligation"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "可以把合约留到下周再决定",
+          "correct": false,
+          "feedback": "指派已经发生，股票与现金后果会按流程入账，不能把原合约延期到下周再决定。",
+          "errorTags": [
+            "exercise-assignment.assignment"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "卖方收到指派后必须履行合约，是否愿意履约不再是可选项。",
+        "rule": "Short Call 被指派通常意味着按 strike 卖出 100 股/张，并按券商规则满足股票与资金要求。",
+        "whyItMatters": "误以为可以拒绝指派，会让账户意外出现缺股、空头股票、保证金或强平风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-assignment",
+        "lessonAnchor": "rights-and-obligations",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-close-before-expiry",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "scenario-decision",
+      "prompt": "Long Put 还有外在价值，且你只想结束风险敞口。通常优先考虑？",
+      "concepts": [
+        "position.open-close"
+      ],
+      "misconceptionsTested": [
+        "exercise-assignment.early-exercise",
+        "exercise-assignment.auto-exercise"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "卖出平仓，保留合约市场价值",
+          "correct": true,
+          "feedback": "正确。只想结束 Long Put 且合约仍有外在价值时，卖出平仓通常能把内在与外在价值一起变现。"
+        },
+        {
+          "id": "b",
+          "text": "立即行权，外在价值会自动返还",
+          "correct": false,
+          "feedback": "行权不会自动返还外在价值；提前行权通常会放弃仍包含在合约市场价格中的那部分价值。",
+          "errorTags": [
+            "exercise-assignment.early-exercise"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "什么都不做，等系统保证获利",
+          "correct": false,
+          "feedback": "等待不会保证获利，也没有立即结束风险；价格、时间和券商到期处理仍可能改变结果。",
+          "errorTags": [
+            "exercise-assignment.auto-exercise"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "结束 Long Put 不等于必须行权；有外在价值时应先比较市场平仓价值。",
+        "rule": "只想退出期权风险时通常考虑 Sell to Close；行权会产生股票交割，并可能放弃外在价值。",
+        "whyItMatters": "错误地提前行权可能少收外在价值，还可能产生并不想要的股票仓位。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-orders",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-auto-exercise",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "scenario-decision",
+      "prompt": "到期时 Call 略微价内，但账户无足够资金。最安全的表述是？",
+      "concepts": [
+        "exercise-assignment.auto-exercise"
+      ],
+      "misconceptionsTested": [
+        "exercise-assignment.auto-exercise",
+        "exercise-assignment.assignment"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "自动行权规则有例外，应提前确认券商规则并处理",
+          "correct": true,
+          "feedback": "正确。略微价内不代表无条件自动行权；资金不足时应在截止时间前确认券商规则并主动处理。"
+        },
+        {
+          "id": "b",
+          "text": "价内就无条件自动行权，不必计划",
+          "correct": false,
+          "feedback": "自动行权有阈值、截止时间和券商风控例外；账户无足够资金时更不能把结果视为保证。",
+          "errorTags": [
+            "exercise-assignment.auto-exercise"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "系统一定替你以最佳价平仓",
+          "correct": false,
+          "feedback": "券商不保证替你按最佳价平仓，可能限制行权、主动处置或采取其他风控动作，具体规则各异。",
+          "errorTags": [
+            "exercise-assignment.assignment"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "价内状态只是到期处理的重要输入，不是券商必然按某种方式处理的承诺。",
+        "rule": "临近到期要核对自动行权阈值、账户资金、券商截止时间，并在需要时主动平仓或提交指示。",
+        "whyItMatters": "一张 Call 行权通常要买 100 股 QQQ；资金不足可能触发限制或非预期处置。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-auto",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-short-put-assignment",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "scenario-decision",
+      "prompt": "Short Put 被指派 1 张，通常产生什么股票义务？",
+      "concepts": [
+        "exercise-assignment.lifecycle"
+      ],
+      "misconceptionsTested": [
+        "rights-obligations.put-delivery",
+        "contract.multiplier"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "按行权价买入 100 股 QQQ",
+          "correct": true,
+          "feedback": "正确。Short Put 被指派后，卖方通常必须按 strike 买入 100 股 QQQ。"
+        },
+        {
+          "id": "b",
+          "text": "按行权价卖出 100 股 QQQ",
+          "correct": false,
+          "feedback": "卖出股票是 Long Put 行权的方向；Short Put 被指派承担的是按行权价买入股票的义务。",
+          "errorTags": [
+            "rights-obligations.put-delivery"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只退回收到的权利金",
+          "correct": false,
+          "feedback": "退回权利金不能解除已经发生的指派；一张标准 Put 对应的是 100 股买入义务。",
+          "errorTags": [
+            "contract.multiplier"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Short Put 的指派结果是按 strike 接收股票，而不是交付股票或退还权利金。",
+        "rule": "一张标准 Short Put 被指派通常产生 +100 股 QQQ，并支付 strike × 100 的买股现金。",
+        "whyItMatters": "忽略 100 股接货义务会严重低估现金占用和 QQQ 下跌后的持股风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-assignment",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-buyer-not-obligated",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“买方付了权利金，所以到期必须行权。”这句话哪里错？",
+      "concepts": [
+        "rights-obligations.buyer-seller"
+      ],
+      "misconceptionsTested": [
+        "rights-obligations.buyer-right",
+        "rights-obligations.put-delivery"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "买方拥有权利而非义务，可平仓或让其失效",
+          "correct": true,
+          "feedback": "正确。买方购买的是选择权，可在到期前平仓、按规则行权，或在不行权时让合约失效。"
+        },
+        {
+          "id": "b",
+          "text": "付权利金就等于签了买股义务",
+          "correct": false,
+          "feedback": "支付权利金取得的是权利，不是签下必须买股的义务；必须履约的是被指派的卖方。",
+          "errorTags": [
+            "rights-obligations.buyer-right"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只有 Put 买方可选择不行权",
+          "correct": false,
+          "feedback": "Call 和 Put 买方都拥有选择权；区别是 Call 有权买入，Put 有权卖出。",
+          "errorTags": [
+            "rights-obligations.put-delivery"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "权利金是购买选择权的成本，不会把买方变成必须行权的一方。",
+        "rule": "Call/Put 买方有权但无义务行权；卖方收取权利金并承担潜在履约义务。",
+        "whyItMatters": "把买方当成必须行权，会误判最大风险、退出选择和到期处理。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-rights",
+        "lessonAnchor": "rights-and-obligations",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-short-not-close",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“卖出一张 Call”为什么不足以判断是在开仓？",
+      "concepts": [
+        "position.open-close"
+      ],
+      "misconceptionsTested": [
+        "position.opening-closing",
+        "contract.expiration"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "可能是 STC 关闭 Long Call，也可能是 STO 建立 Short Call",
+          "correct": true,
+          "feedback": "正确。“卖出”必须结合 Close 或 Open：STC 减少 Long Call，STO 才建立 Short Call。"
+        },
+        {
+          "id": "b",
+          "text": "卖出永远代表 Short Call",
+          "correct": false,
+          "feedback": "卖出可能是 Sell to Close，而非必然建立空头；缺少 Open/Close 就无法判断持仓变化。",
+          "errorTags": [
+            "position.opening-closing"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "卖出只可能发生在到期日",
+          "correct": false,
+          "feedback": "期权通常可在到期前交易；卖出动作并不只发生在到期日，且到期本身也不是一笔卖出订单。",
+          "errorTags": [
+            "contract.expiration"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "买/卖描述订单方向，Open/Close 才说明是在建立还是减少头寸。",
+        "rule": "Sell to Close 关闭 Long；Sell to Open 建立 Short，二者的后续义务完全不同。",
+        "whyItMatters": "把所有卖出都当成开空，会误读交易记录，也可能在下单时意外增加卖方风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-orders",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-itm-not-profit",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "scenario-decision",
+      "prompt": "到期前 QQQ Call 已价内。以下哪项是最稳妥的决策？",
+      "concepts": [
+        "exercise-assignment.lifecycle"
+      ],
+      "misconceptionsTested": [
+        "exercise-assignment.early-exercise",
+        "exercise-assignment.auto-exercise"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "结合权利金、外在价值、资金与券商规则，再决定平仓或行权",
+          "correct": true,
+          "feedback": "正确。价内只说明有内在价值；应比较平仓价格、剩余外在价值、行权资金和券商规则。"
+        },
+        {
+          "id": "b",
+          "text": "价内就立刻行权，一定比平仓赚钱",
+          "correct": false,
+          "feedback": "价内不等于立即行权最优；行权可能放弃外在价值，而 Sell to Close 可能把它一起变现。",
+          "errorTags": [
+            "exercise-assignment.early-exercise"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "等待自动行权，因为必定无条件执行",
+          "correct": false,
+          "feedback": "自动行权不是无条件保证，也不替代资金和到期计划；等待还会继续暴露于价格和时间变化。",
+          "errorTags": [
+            "exercise-assignment.auto-exercise"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "“价内”描述内在价值，不直接回答是否盈利，更不直接决定平仓还是行权。",
+        "rule": "到期前应比较可成交平仓价与行权净结果，并检查外在价值、资金、股息和券商规则。",
+        "whyItMatters": "机械行权可能放弃外在价值；机械等待又可能留下无法承受的 100 股仓位。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-auto",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch01-four-endings",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "scenario-decision",
+      "prompt": "Short Call 临近到期且接近行权价。哪项计划最完整？",
+      "concepts": [
+        "exercise-assignment.lifecycle"
+      ],
+      "misconceptionsTested": [
+        "exercise-assignment.assignment",
+        "exercise-assignment.auto-exercise"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "比较主动平仓、可能指派与失效，并提前确认股票和资金后果",
+          "correct": true,
+          "feedback": "正确。接近 strike 时结果不确定，Short Call 应同时计划主动平仓、可能指派和最终失效三条路径。"
+        },
+        {
+          "id": "b",
+          "text": "只考虑失效，因为卖方不能被提前指派",
+          "correct": false,
+          "feedback": "美式期权卖方可能在到期前被指派；临近 strike 也不能只假设合约会失效。",
+          "errorTags": [
+            "exercise-assignment.assignment"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "等到期后再看，券商会消除所有风险",
+          "correct": false,
+          "feedback": "券商不会消除全部风险；到期处理可能留下 100 股交付、空头股票或资金问题，应提前决定。",
+          "errorTags": [
+            "exercise-assignment.auto-exercise"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Short Call 接近 strike 时不能只押注失效，必须为多种生命周期结果做准备。",
+        "rule": "卖方可在到期前主动 Buy to Close；若继续持有，则要准备提前指派、到期指派或失效。",
+        "whyItMatters": "没有到期计划可能让一张 Call 突然转化为 100 股交付义务和隔夜股票风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch01-assignment",
+        "lessonAnchor": "lifecycle",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
