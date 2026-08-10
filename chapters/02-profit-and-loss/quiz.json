@@ -1,0 +1,86 @@
+{
+  "schemaVersion":"1.0","chapterId":"02","questionBankVersion":"2026.1",
+  "criticalConcepts":["payoff.current-vs-expiry","payoff.max-risk","orders.executable-price","costs.transaction","exercise.close-vs-exercise"],
+  "questions":[
+    {
+      "id":"ch02-concept-expiry-vs-current","type":"concept","difficulty":"L1","format":"single-choice","prompt":"QQQ 现为 $505，一张 $500 Call 还有 30 天。图上的“到期盈亏”最准确表示什么？","concepts":["payoff.current-vs-expiry"],"misconceptionsTested":["payoff.current-vs-expiry"],
+      "choices":[{"id":"a","text":"假设到期时 QQQ 为 $505，按内在价值结算后的盈亏","correct":true,"feedback":"正确。到期线把剩余 30 天压缩为 0，只用 $5 内在价值和初始权利金计算。"},{"id":"b","text":"这张 Call 今天必然可按该盈亏平仓","correct":false,"feedback":"今天还有 30 天，合约通常含外在价值；到期线不是今天的市场价格或成交结果。","errorTags":["payoff.current-vs-expiry"]},{"id":"c","text":"QQQ 今天上涨 $5 时账户一定增加 $500","correct":false,"feedback":"期权价格不是股票变动简单乘 100；DTE、IV、Delta 和价差都会影响当前盈亏。","errorTags":["payoff.current-vs-expiry"]}],
+      "explanation":{"summary":"$505 的到期点回答“若到期停在这里”，不回答今天能卖多少钱。","rule":"到期盈亏使用到期内在价值；到期前盈亏使用当时的期权市场价值。","whyItMatters":"把到期线当当前账户盈亏，会误设止盈、止损和盈亏平衡目标。"},"remediation":{"variantGroup":"ch02-view-distinction","lessonAnchor":"three-views","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-concept-model-vs-bid","type":"concept","difficulty":"L1","format":"single-choice","prompt":"理论 Mid 为 $8.00，Bid/Ask 为 $7.80/$8.20。Long Call 此刻平仓的简化可成交估值应优先用哪个？","concepts":["orders.executable-price"],"misconceptionsTested":["orders.bid-ask-side","data-model.model-vs-market"],
+      "choices":[{"id":"a","text":"Bid $7.80","correct":true,"feedback":"正确。Long Call 要卖出平仓，保守简化使用买方愿意出的 Bid $7.80。"},{"id":"b","text":"Mid $8.00，因为理论价保证成交","correct":false,"feedback":"Mid 只是报价中点，理论模型也不提供成交承诺；卖出要面对 Bid。","errorTags":["data-model.model-vs-market"]},{"id":"c","text":"Ask $8.20","correct":false,"feedback":"Ask 是你买入或买回时通常面对的价格，不是卖出 Long Call 的一侧。","errorTags":["orders.bid-ask-side"]}],
+      "explanation":{"summary":"Long 平仓是卖出，因此 $7.80 Bid 比 $8.00 Mid 更接近立即可执行估值。","rule":"卖出看 Bid，买入看 Ask；Mid 只能作为参考。","whyItMatters":"用 Mid 记录收益会系统性高估 Long 的退出价值。"},"remediation":{"variantGroup":"ch02-view-distinction","lessonAnchor":"trading-costs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-concept-max-long-call","type":"concept","difficulty":"L1","format":"single-choice","prompt":"忽略手续费，Long Call 支付 $4.00/股。它的最大亏损和最大收益是什么？","concepts":["payoff.max-risk"],"misconceptionsTested":["payoff.max-loss","payoff.max-profit"],
+      "choices":[{"id":"a","text":"最大亏损 $400；最大收益理论上无上限","correct":true,"feedback":"正确。最差是 Call 到期失效损失 $4×100；QQQ 上涨没有理论价格上限。"},{"id":"b","text":"最大亏损无上限；最大收益 $400","correct":false,"feedback":"这把 Long 与 Short Call 完全反转了；买方已用 $400 权利金限定损失。","errorTags":["payoff.max-loss","position.long-short"]},{"id":"c","text":"最大亏损 $4；最大收益 $400","correct":false,"feedback":"$4 是每股报价，一张标准合约的最大权利金损失是 $400。","errorTags":["contract.multiplier"]}],
+      "explanation":{"summary":"Long Call 用 $400 购买上行权利，损失封顶于投入，收益随 QQQ 上涨扩展。","rule":"Long Call 最大亏损 = premium×100+成本；最大收益理论无上限。","whyItMatters":"把每股报价或卖方风险套到买方，会错估仓位规模。"},"remediation":{"variantGroup":"ch02-max-risk","lessonAnchor":"four-payoffs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-concept-max-short-put","type":"concept","difficulty":"L1","format":"single-choice","prompt":"Short Put 的最大亏损为什么不是“无限”？","concepts":["payoff.max-risk"],"misconceptionsTested":["payoff.max-loss"],
+      "choices":[{"id":"a","text":"QQQ 最低只能跌到 0，但亏损仍可能接近 strike×100","correct":true,"feedback":"正确。标的下限为 0，所以 Short Put 损失有限；但高 strike 的 100 股接货损失仍可极大。"},{"id":"b","text":"因为收到权利金后不会再亏钱","correct":false,"feedback":"权利金只缓冲一小段跌幅；QQQ 跌破盈亏平衡点后 Short Put 会亏损。","errorTags":["payoff.premium-inclusion"]},{"id":"c","text":"因为券商会在亏损前自动取消合约","correct":false,"feedback":"券商不会保证在亏损前取消卖方义务；被指派和强平都可能发生。","errorTags":["payoff.max-loss"]}],
+      "explanation":{"summary":"Short Put 风险有数学上限，但“有限”不等于“小”。","rule":"最大亏损约为 (strike−premium)×100 加成本，发生在 QQQ 跌至 0。","whyItMatters":"把有限风险误读为安全，会严重低估接收 100 股所需现金。"},"remediation":{"variantGroup":"ch02-max-risk","lessonAnchor":"four-payoffs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-calc-long-call-expiry","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"Long $500 Call 支付 ${premium}/股，到期 QQQ 为 ${spot}。忽略费用，一张合约盈亏是多少？","concepts":["payoff.expiry"],"misconceptionsTested":["payoff.premium-inclusion","contract.multiplier"],"parameters":{"mode":"template","fields":{"premium":{"values":[4,6]},"spot":{"values":[510,515]},"intrinsic":{"derive":"spot-500"},"pnl":{"derive":"(intrinsic-premium)*100"},"withoutPremium":{"derive":"intrinsic*100"}},"constraints":["spot>500","pnl>0"]},
+      "choices":[{"id":"a","text":"${pnl}","correct":true,"feedback":"正确。内在价值 ${intrinsic}/股减去权利金 ${premium}/股，再乘 100，得到 ${pnl}。"},{"id":"b","text":"${withoutPremium}","correct":false,"feedback":"${withoutPremium} 只算了行权内在价值，没有扣除最初支付的 ${premium}×100 权利金。","errorTags":["payoff.premium-inclusion"]},{"id":"c","text":"${intrinsic}","correct":false,"feedback":"${intrinsic} 是每股内在价值差额，合约盈亏还要扣权利金并乘 100。","errorTags":["contract.multiplier","payoff.premium-inclusion"]}],
+      "explanation":{"summary":"该 Call 到期有 ${intrinsic}/股内在价值，但净盈亏还要收回 ${premium}/股成本。","rule":"Long Call 到期盈亏 = [max(S−K,0)−premium]×100。","whyItMatters":"只看内在价值会把 ${pnl} 的净利润误报为 ${withoutPremium}。"},"remediation":{"variantGroup":"ch02-expiry-calc","lessonAnchor":"three-views","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-calc-short-put-expiry","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"Short $500 Put 收到 $8/股，到期 QQQ 为 $470。忽略费用，一张合约盈亏是多少？","concepts":["payoff.expiry"],"misconceptionsTested":["payoff.premium-inclusion","position.long-short"],
+      "choices":[{"id":"a","text":"−$2,200","correct":true,"feedback":"正确。Put 内在价值 $30，卖方亏 $30×100，但保留 $800 权利金，净亏 $2,200。"},{"id":"b","text":"−$3,000","correct":false,"feedback":"$3,000 是履约损失，但漏掉了开仓收到的 $800 权利金。","errorTags":["payoff.premium-inclusion"]},{"id":"c","text":"+$2,200","correct":false,"feedback":"QQQ 跌到 $470 对 Short Put 不利；你把卖方盈亏符号反转成了 Long Put。","errorTags":["position.long-short"]}],
+      "explanation":{"summary":"$30/股的接货损失由 $8/股权利金部分抵消，净额为 −$22/股。","rule":"Short Put 到期盈亏 = [premium−max(K−S,0)]×100。","whyItMatters":"卖方收到现金不等于最终盈利；权利金只是亏损缓冲。"},"remediation":{"variantGroup":"ch02-expiry-calc","lessonAnchor":"four-payoffs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-calc-fees-spread","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"Long Call 以 $5.00 买入，现在 Bid 为 $6.20。开仓和平仓手续费各 $0.65/张，一张实际平仓盈亏是多少？","concepts":["costs.transaction","orders.executable-price"],"misconceptionsTested":["costs.fees","contract.multiplier"],
+      "choices":[{"id":"a","text":"+$118.70","correct":true,"feedback":"正确。价差收益 ($6.20−$5.00)×100=$120，再减两次 $0.65，得到 $118.70。"},{"id":"b","text":"+$120.00","correct":false,"feedback":"$120 是未扣费用的毛利润；开仓和平仓共 $1.30 仍要扣除。","errorTags":["costs.fees"]},{"id":"c","text":"+$1.20","correct":false,"feedback":"$1.20 是每股差额；一张标准合约要乘 100，再扣手续费。","errorTags":["contract.multiplier"]}],
+      "explanation":{"summary":"可成交 Bid 决定卖出收入，双边手续费把 $120 毛利润降为 $118.70。","rule":"Long 平仓净盈亏 = (Bid−entry premium)×100−开平仓费用。","whyItMatters":"小额目标交易中，价差与费用可能吞掉很大比例的利润。"},"remediation":{"variantGroup":"ch02-cost-calc","lessonAnchor":"trading-costs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-calc-breakeven","type":"calculation","difficulty":"L2","format":"single-choice","prompt":"忽略费用，Long $490 Put 支付 $7/股。到期盈亏平衡点是多少？","concepts":["payoff.breakeven"],"misconceptionsTested":["payoff.breakeven","payoff.premium-inclusion"],
+      "choices":[{"id":"a","text":"$483","correct":true,"feedback":"正确。Put 到期需要 $7 内在价值收回权利金，所以 $490−$7=$483。"},{"id":"b","text":"$497","correct":false,"feedback":"Long Put 的盈亏平衡点在 strike 下方，不是把权利金加到 $490 上。","errorTags":["payoff.breakeven"]},{"id":"c","text":"$490","correct":false,"feedback":"QQQ 到 $490 时 Put 内在价值为 0，支付的 $700 权利金尚未收回。","errorTags":["payoff.premium-inclusion"]}],
+      "explanation":{"summary":"Long Put 要跌破 strike 足够多，内在价值才覆盖 $7 权利金。","rule":"Long Put 到期 breakeven = strike−premium（再按需要调整费用）。","whyItMatters":"把 strike 当盈亏平衡点会低估方向幅度要求。"},"remediation":{"variantGroup":"ch02-cost-calc","lessonAnchor":"four-payoffs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-decision-long-close","type":"decision","difficulty":"L1","format":"single-choice","prompt":"你持有 Long Put，只想锁定当前期权利润且不想卖出 100 股 QQQ。通常选择什么？","concepts":["exercise.close-vs-exercise"],"misconceptionsTested":["exercise.close-vs-exercise","position.opening-closing"],
+      "choices":[{"id":"a","text":"Sell to Close 该 Put","correct":true,"feedback":"正确。卖出平仓把 Put 市场价值变现，并结束期权敞口，不触发 100 股卖出。"},{"id":"b","text":"立即行权该 Put","correct":false,"feedback":"行权会按 strike 卖出 100 股，正是题目不想产生的股票交易。","errorTags":["exercise.close-vs-exercise"]},{"id":"c","text":"Sell to Open 同一 Put","correct":false,"feedback":"STO 会新增 Short Put，而不是关闭已有 Long Put。","errorTags":["position.opening-closing"]}],
+      "explanation":{"summary":"目标是退出期权并避免股票交割，因此 STC 与目标直接匹配。","rule":"Long option 用 Sell to Close 平仓；行权会转换成股票交易。","whyItMatters":"把获利等同于行权可能产生不需要的 100 股仓位。"},"remediation":{"variantGroup":"ch02-exit-decision","lessonAnchor":"close-vs-exercise","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-decision-short-close","type":"decision","difficulty":"L2","format":"single-choice","prompt":"你 Short Call 收到 $4，当前 Mid $1.00、Bid/Ask $0.90/$1.10。想立即消除指派义务，估值和订单应怎样选？","concepts":["orders.executable-price","exercise.close-vs-exercise"],"misconceptionsTested":["orders.bid-ask-side","position.opening-closing"],
+      "choices":[{"id":"a","text":"按 Ask $1.10 估值，Buy to Close","correct":true,"feedback":"正确。Short Call 必须买回，面对 Ask $1.10；BTC 后指派义务结束。"},{"id":"b","text":"按 Bid $0.90 估值，Sell to Close","correct":false,"feedback":"你不是卖出 Long，而是买回 Short；应面对 Ask 并使用 BTC。","errorTags":["orders.bid-ask-side","position.opening-closing"]},{"id":"c","text":"按 Mid $1.00 等待自动获利","correct":false,"feedback":"Mid 不保证成交，等待也没有立即消除 Short Call 的指派义务。","errorTags":["data-model.model-vs-market"]}],
+      "explanation":{"summary":"Short 平仓需要成为买方，因此成本按 $1.10 Ask 而非 $0.90 Bid。","rule":"Short option 用 Buy to Close；可成交估值看 Ask。","whyItMatters":"用 Bid 估算买回成本会高估卖方利润并低估退出难度。"},"remediation":{"variantGroup":"ch02-exit-decision","lessonAnchor":"trading-costs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-decision-direction-right-loss","type":"decision","difficulty":"L2","format":"single-choice","prompt":"你买入 QQQ Call 后 QQQ 小幅上涨，但 7 天过去且 IV 下跌。Call 报价低于买入价。应如何判断？","concepts":["payoff.current-vs-expiry"],"misconceptionsTested":["payoff.current-vs-expiry"],
+      "choices":[{"id":"a","text":"当前仍是亏损；方向正确不足以保证期权价格上涨","correct":true,"feedback":"正确。账户按当前可平仓价格计价；QQQ 小涨可能不足以覆盖时间和 IV 变化。"},{"id":"b","text":"只要 QQQ 上涨，Call 就必须盈利","correct":false,"feedback":"Call 价格还受剩余期限、IV 和价差影响；方向只是多个驱动之一。","errorTags":["payoff.current-vs-expiry"]},{"id":"c","text":"到期 breakeven 以下时，Call 当前价值必为 0","correct":false,"feedback":"到期盈亏平衡点不决定今天的市场价值；还有 23 天时 Call 可有外在价值。","errorTags":["payoff.breakeven"]}],
+      "explanation":{"summary":"这笔交易方向看对但报价下降，当前未实现盈亏仍为负。","rule":"到期前盈亏由当前期权价格相对入场价格决定，不由标的方向单独决定。","whyItMatters":"把“看对方向”当“交易盈利”会掩盖幅度、时间和波动率假设错误。"},"remediation":{"variantGroup":"ch02-current-decision","lessonAnchor":"three-views","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-decision-wide-spread","type":"decision","difficulty":"L3","format":"single-choice","prompt":"Long Call 理论 Mid 显示盈利 $80，但按 Bid 平仓扣费后亏损 $15。你的计划是现在退出，哪项记录最诚实？","concepts":["orders.executable-price","costs.transaction"],"misconceptionsTested":["data-model.model-vs-market","costs.bid-ask"],
+      "choices":[{"id":"a","text":"记录当前可执行估值约 −$15，并注明 Mid 与 Bid 差距","correct":true,"feedback":"正确。既然计划现在退出，Bid 扣费结果比理论 Mid 更接近可实现结果。"},{"id":"b","text":"记录 +$80，因为模型价格比市场报价更正确","correct":false,"feedback":"模型用于估计，不会替你以 Mid 成交；忽略 Bid 会把不可实现的 $95 当成资产。","errorTags":["data-model.model-vs-market"]},{"id":"c","text":"记录 $0，因为未平仓就没有任何盈亏","correct":false,"feedback":"未平仓仍有经济价值和未实现盈亏；只是它与已实现盈亏不同。","errorTags":["payoff.current-vs-expiry"]}],
+      "explanation":{"summary":"退出决策要以能交易的一侧估值，当前案例是 −$15，而非模型的 +$80。","rule":"理论估值、未实现盈亏和可成交净额应分别记录，不互相替代。","whyItMatters":"宽价差合约可能在模型上盈利、实际退出却亏损。"},"remediation":{"variantGroup":"ch02-current-decision","lessonAnchor":"trading-costs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-misconception-breakeven","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“Long Call 到期 breakeven 是 $510，所以到期前 QQQ 未到 $510 时这张 Call 一定亏钱。”错在哪里？","concepts":["payoff.breakeven","payoff.current-vs-expiry"],"misconceptionsTested":["payoff.breakeven"],
+      "choices":[{"id":"a","text":"$510 只约束到期盈亏；到期前 Call 可能因外在价值而高于成本","correct":true,"feedback":"正确。到期前的市场价格包含剩余期限和 IV，QQQ 未到 $510 也可能实现平仓利润。"},{"id":"b","text":"错在 Call 永远没有盈亏平衡点","correct":false,"feedback":"Call 有到期盈亏平衡点；错误是把它用于所有到期前时刻。","errorTags":["payoff.breakeven"]},{"id":"c","text":"错在 breakeven 应始终等于 strike","correct":false,"feedback":"Long Call 到期 breakeven 还要加初始权利金及适用费用，不只是 strike。","errorTags":["payoff.premium-inclusion"]}],
+      "explanation":{"summary":"$510 是到期切片的零盈亏点，不是交易期间的价格门槛。","rule":"到期 breakeven 不应直接判断到期前能否盈利。","whyItMatters":"误用 breakeven 会让交易者错过合理平仓机会或设错目标。"},"remediation":{"variantGroup":"ch02-myths","lessonAnchor":"three-views","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-misconception-short-premium","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“Short Call 收到 $500 权利金，所以最大亏损也是 $500。”哪项纠正最准确？","concepts":["payoff.max-risk"],"misconceptionsTested":["payoff.max-loss","rights-obligations.call-delivery"],
+      "choices":[{"id":"a","text":"错误；裸 Short Call 随 QQQ 上涨的亏损理论上无上限，$500 只是缓冲","correct":true,"feedback":"正确。收到 $500 限定的是最大收入，不会限定按 strike 交付 100 股的上行亏损。"},{"id":"b","text":"正确；所有期权损失都不超过权利金","correct":false,"feedback":"这只适用于买方的权利金风险，不适用于承担履约义务的裸卖方。","errorTags":["payoff.max-loss"]},{"id":"c","text":"错误；最大亏损固定为 strike×100","correct":false,"feedback":"QQQ 上涨没有理论上限，所以裸 Short Call 亏损也没有固定 strike×100 上限。","errorTags":["rights-obligations.call-delivery"]}],
+      "explanation":{"summary":"$500 是 Short Call 最大毛收益，不是最大亏损。","rule":"裸 Short Call 最大收益为权利金；最大亏损理论无上限。","whyItMatters":"把收取权利金当风险上限可能导致无法承受的卖方仓位。"},"remediation":{"variantGroup":"ch02-myths","lessonAnchor":"four-payoffs","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-misconception-exercise-profit","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“期权获利必须通过行权实现。”为什么错？","concepts":["exercise.close-vs-exercise"],"misconceptionsTested":["exercise.close-vs-exercise"],
+      "choices":[{"id":"a","text":"可以用 closing order 卖出或买回合约，实现期权价格变化的盈亏","correct":true,"feedback":"正确。Long 可 STC、Short 可 BTC；都能在不产生股票交割的情况下实现盈亏。"},{"id":"b","text":"因为盈利期权会自动变成现金，不需要任何订单","correct":false,"feedback":"市场价值不会保证自动按理想价格变现；到期处理也可能产生股票。","errorTags":["exercise.close-vs-exercise"]},{"id":"c","text":"因为只有卖方能行权","correct":false,"feedback":"行权是买方使用权利；卖方面对的是被指派。","errorTags":["rights-obligations.buyer-right"]}],
+      "explanation":{"summary":"期权本身是可交易资产，价格上涨后可以直接平仓获利。","rule":"平仓实现合约价格盈亏；行权实现合约权利并产生股票交易。","whyItMatters":"混淆两者会产生不必要的资金和股票仓位。"},"remediation":{"variantGroup":"ch02-exercise-myth","lessonAnchor":"close-vs-exercise","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch02-misconception-market-order","type":"misconception","difficulty":"L3","format":"single-choice","prompt":"QQQ 期权 Mid 为 $5.00、Bid/Ask 为 $3.80/$6.20。有人说“账户显示 $5.00，所以市价平仓大约就是 $5.00”。最佳回应是？","concepts":["orders.executable-price","costs.transaction"],"misconceptionsTested":["costs.bid-ask","data-model.model-vs-market"],
+      "choices":[{"id":"a","text":"不可靠；宽价差下市价单可能靠近更差一侧成交，应看方向并优先考虑限价","correct":true,"feedback":"正确。Long 卖出面对 $3.80 Bid，Short 买回面对 $6.20 Ask；$5.00 只是中点。"},{"id":"b","text":"可靠；Mid 是交易所保证的公平成交价","correct":false,"feedback":"交易所不保证 Mid 成交，尤其 $2.40 的宽价差显示即时流动性很差。","errorTags":["data-model.model-vs-market"]},{"id":"c","text":"不可靠；任何期权都只能按 Bid 成交","correct":false,"feedback":"卖出通常看 Bid，但买入或买回通常看 Ask；成交方向不能一概而论。","errorTags":["orders.bid-ask-side"]}],
+      "explanation":{"summary":"$3.80/$6.20 的宽价差使 $5.00 Mid 成为脆弱参考，而非交易承诺。","rule":"可成交估值必须结合订单方向和 Bid/Ask；市价单还承担额外滑点。","whyItMatters":"宽价差中把 Mid 当现金，会严重扭曲盈亏和退出计划。"},"remediation":{"variantGroup":"ch02-exercise-myth","lessonAnchor":"trading-costs","requiredVariantCorrect":true}
+    }
+  ]
+}
