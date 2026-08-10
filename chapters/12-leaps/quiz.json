@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "12",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "leaps.definition-risk",
+    "leaps.comparison-basis",
+    "leaps.exercise-economics",
+    "leaps.dividend",
+    "leaps.liquidity",
+    "leaps.roll"
+  ],
+  "questions": [
+    {
+      "id": "ch12-concept-name",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "关于LEAPS，哪项最准确？",
+      "concepts": [
+        "leaps.definition-risk"
+      ],
+      "misconceptionsTested": [
+        "leaps.official-strategy"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "它是长期上市期权的常用称呼，仍需具体类型、strike和期限定义风险",
+          "correct": true,
+          "feedback": "正确。540D Call仍是Call合约，LEAPS标签不会自动决定策略。"
+        },
+        {
+          "id": "b",
+          "text": "它是保证低风险的官方策略类别",
+          "correct": false,
+          "feedback": "期限长不消除全部权利金、Vega和到期风险。",
+          "errorTags": [
+            "leaps.official-strategy"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "它专指Delta固定为1的深度实值Call",
+          "correct": false,
+          "feedback": "深度实值Call的Delta仍会变化，LEAPS也可包含Put。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "LEAPS描述期限而非完整风险结构。",
+        "rule": "先识别合约，再评估价格、Greeks和执行。",
+        "whyItMatters": "名称若被当成策略，会掩盖长期权利金风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-concept",
+        "lessonAnchor": "meaning",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-concept-basis",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "对比器为什么提供同现金、同Delta、同名义100股三种基准？",
+      "concepts": [
+        "leaps.comparison-basis"
+      ],
+      "misconceptionsTested": [
+        "leaps.basis-mixed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "三者回答不同问题，可能产生完全不同的收益与风险结论",
+          "correct": true,
+          "feedback": "正确。同现金改变股票股数，同Delta改变方向基准，同名义固定100股。"
+        },
+        {
+          "id": "b",
+          "text": "三者只是显示格式不同，结果应完全一致",
+          "correct": false,
+          "feedback": "一张LEAPS的现金成本和Delta通常都不同于100股。",
+          "errorTags": [
+            "leaps.basis-mixed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要比较最终收益率，就不需要声明任何基准",
+          "correct": false,
+          "feedback": "收益率分母本身依赖投入与风险口径，不能省略基准。",
+          "errorTags": [
+            "leaps.basis-mixed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "比较结论依赖资本、方向或名义口径。",
+        "rule": "先声明基准，再解释差异。",
+        "whyItMatters": "混用基准会把杠杆差异误作策略优势。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-concept",
+        "lessonAnchor": "comparator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-concept-exercise",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "盈利的deep ITM LEAPS Call是否应立即提前行权？",
+      "concepts": [
+        "leaps.exercise-economics"
+      ],
+      "misconceptionsTested": [
+        "leaps.exercise-profit",
+        "leaps.extrinsic-forgone"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不一定；应比较按Bid卖出与行权净额及放弃的外在价值",
+          "correct": true,
+          "feedback": "正确。盈利状态不等于行权经济性，Bid中的外在价值可通过卖出保留。"
+        },
+        {
+          "id": "b",
+          "text": "应该，盈利说明外在价值已经为零",
+          "correct": false,
+          "feedback": "deep ITM仍可能有外在价值，盈利不能证明其为零。",
+          "errorTags": [
+            "leaps.exercise-profit"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只看Ask高于内在价值就应该行权",
+          "correct": false,
+          "feedback": "持有人卖出面对Bid；Ask不是可获得的退出价。",
+          "errorTags": [
+            "leaps.mid-executable"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "提前行权是一项净结果比较。",
+        "rule": "卖出Bid减行权净额近似反映可放弃价值。",
+        "whyItMatters": "机械行权可能主动丢掉数百美元。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-concept",
+        "lessonAnchor": "exercise",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-concept-rho",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "长期Call的Rho应如何理解？",
+      "concepts": [
+        "leaps.greeks"
+      ],
+      "misconceptionsTested": [
+        "leaps.rho-guarantee"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "利率变化1个百分点附近的模型局部敏感度，不是价格保证",
+          "correct": true,
+          "feedback": "正确。Rho只隔离利率小变化，真实价格还受QQQ、IV、时间和成交影响。"
+        },
+        {
+          "id": "b",
+          "text": "利率上升时Call每天必按Rho金额上涨",
+          "correct": false,
+          "feedback": "Rho不是每日收益，也不能冻结其他输入。",
+          "errorTags": [
+            "leaps.rho-guarantee"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Rho等于一张Call的固定股票股数",
+          "correct": false,
+          "feedback": "股票近似敞口由Delta描述，Rho描述利率敏感度。",
+          "errorTags": [
+            "delta.multiplier"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Rho补充长期合约的利率暴露。",
+        "rule": "所有Greek都是模型局部量。",
+        "whyItMatters": "长期DTE会放大利率影响，但不能将其当确定收益。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-concept",
+        "lessonAnchor": "meaning",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-calc-cash",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "LEAPS理论权利金$108/股；同初始现金基准、QQQ $500时，应比较约多少股QQQ？",
+      "concepts": [
+        "leaps.comparison-basis"
+      ],
+      "misconceptionsTested": [
+        "leaps.basis-mixed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "21.6股",
+          "correct": true,
+          "feedback": "正确。$108×100=$10,800；$10,800÷$500=21.6股。"
+        },
+        {
+          "id": "b",
+          "text": "100股",
+          "correct": false,
+          "feedback": "100股是同名义基准，需要$50,000，并非同$10,800现金。",
+          "errorTags": [
+            "leaps.basis-mixed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "108股",
+          "correct": false,
+          "feedback": "$108是每股期权报价，不能直接当股票股数。",
+          "errorTags": [
+            "contract.premium-quote"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "同现金基准把LEAPS投入换算为股票股数。",
+        "rule": "股票股数=期权总权利金÷QQQ价格。",
+        "whyItMatters": "否则会用$10,800仓位和$50,000仓位比较。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-calc",
+        "lessonAnchor": "comparator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-calc-delta",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "一张Delta 0.82的LEAPS Call，在同Delta基准下比较多少股QQQ？",
+      "concepts": [
+        "leaps.comparison-basis",
+        "leaps.greeks"
+      ],
+      "misconceptionsTested": [
+        "leaps.delta-stock-same"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "约82股",
+          "correct": true,
+          "feedback": "正确。0.82×100约为82股局部方向敞口。"
+        },
+        {
+          "id": "b",
+          "text": "0.82股",
+          "correct": false,
+          "feedback": "遗漏一张合约100股乘数。",
+          "errorTags": [
+            "delta.multiplier"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "100股",
+          "correct": false,
+          "feedback": "100股是名义基准；0.82 Delta不等于固定满额股票敞口。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Delta基准匹配局部方向变化。",
+        "rule": "约当股数=Delta×100×张数。",
+        "whyItMatters": "同名义和同方向并非同一比较。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-calc",
+        "lessonAnchor": "comparator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-calc-extrinsic",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "QQQ $500、Call strike $400、可卖Bid $108，外在价值约多少？",
+      "concepts": [
+        "leaps.exercise-economics"
+      ],
+      "misconceptionsTested": [
+        "leaps.extrinsic-forgone"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$8/股，即一张约$800",
+          "correct": true,
+          "feedback": "正确。内在价值$100，Bid $108减内在值得$8。"
+        },
+        {
+          "id": "b",
+          "text": "$108/股",
+          "correct": false,
+          "feedback": "$108包含$100内在价值，不能全部称外在价值。",
+          "errorTags": [
+            "value.extrinsic"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$100/股",
+          "correct": false,
+          "feedback": "$100是内在价值；提前行权正会放弃额外$8。",
+          "errorTags": [
+            "leaps.extrinsic-forgone"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Bid把可实现合约价值拆成内在与外在。",
+        "rule": "外在价值≈可卖价格−内在价值。",
+        "whyItMatters": "$800可能使卖出优于立即行权。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-calc",
+        "lessonAnchor": "exercise",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-calc-roll",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "旧LEAPS买入$95、以Bid $112平仓；新LEAPS以Ask $125开仓。忽略费用，旧仓实现盈亏和滚仓净现金流？",
+      "concepts": [
+        "leaps.roll"
+      ],
+      "misconceptionsTested": [
+        "leaps.roll-erases-pnl"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "旧仓实现+$1,700；滚仓当下净流出$1,300",
+          "correct": true,
+          "feedback": "正确。($112−$95)×100=$1,700；卖旧$11,200再买新$12,500净流出$1,300。"
+        },
+        {
+          "id": "b",
+          "text": "旧仓盈亏归零；净流出$13,000",
+          "correct": false,
+          "feedback": "滚仓不会抹去旧仓，且净现金需抵扣卖旧收入。",
+          "errorTags": [
+            "leaps.roll-erases-pnl"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "旧仓实现+$3,000；滚仓无现金流",
+          "correct": false,
+          "feedback": "$3,000是新旧当前价格差×100，不是旧仓成本盈亏。",
+          "errorTags": [
+            "leaps.roll-erases-pnl"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "滚仓包含一笔实现损益和一笔新建仓。",
+        "rule": "分别记录close旧腿与open新腿。",
+        "whyItMatters": "合并成一个“roll”会隐藏成本基础和敞口重置。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-calc",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-decision-dividend",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "除息前，deep ITM Call按Bid仍有$1.10外在价值，预计股息$0.70/股，忽略其他因素。初步判断？",
+      "concepts": [
+        "leaps.dividend",
+        "leaps.exercise-economics"
+      ],
+      "misconceptionsTested": [
+        "leaps.dividend-always-exercise"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "仅为获得$0.70股息而行权会放弃约$1.10外在价值，通常不划算",
+          "correct": true,
+          "feedback": "正确。每股先损失$1.10可卖外在价值，只换取约$0.70股息。"
+        },
+        {
+          "id": "b",
+          "text": "有股息就应立即行权，不必比较外在价值",
+          "correct": false,
+          "feedback": "股息小于题设外在价值，机械行权净损失约$0.40/股。",
+          "errorTags": [
+            "leaps.dividend-always-exercise"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "用Ask计算外在价值后，只要Ask更高就行权",
+          "correct": false,
+          "feedback": "退出可得价是Bid；更高Ask反而不支持行权。",
+          "errorTags": [
+            "leaps.mid-executable"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$1.10与$0.70直接展示股息并非免费。",
+        "rule": "股息利益需超过外在价值、融资与费用才可能支持行权。",
+        "whyItMatters": "QQQ除息日只是检查点，不是自动动作。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-decision",
+        "lessonAnchor": "exercise",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-decision-liquidity",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "540D Call Volume为0，但Bid/Ask $107/$113。下一步最合格？",
+      "concepts": [
+        "leaps.liquidity"
+      ],
+      "misconceptionsTested": [
+        "leaps.volume-liquid",
+        "leaps.mid-executable"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不能仅凭Volume下结论；评估$6 spread、OI、时间戳并用限价试探",
+          "correct": true,
+          "feedback": "正确。零当日成交不等于无报价，但$600/张spread是重大摩擦。"
+        },
+        {
+          "id": "b",
+          "text": "直接按Mid $110记录为可成交成本",
+          "correct": false,
+          "feedback": "Mid没有成交保证，宽spread使该假设尤其危险。",
+          "errorTags": [
+            "leaps.mid-executable"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Volume为0证明合约无法买卖，应直接市价单测试",
+          "correct": false,
+          "feedback": "零Volume不能证明无流动性，市价单还会放大宽spread风险。",
+          "errorTags": [
+            "leaps.volume-liquid"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "长期合约流动性需要多字段判断。",
+        "rule": "以Bid/Ask、深度、时间戳和限价响应为核心。",
+        "whyItMatters": "长期持有并不降低进入和滚仓摩擦。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-decision",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-decision-basis",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "报告称LEAPS胜过QQQ，却只说“一张对100股”，没有说明现金和Delta。如何处理？",
+      "concepts": [
+        "leaps.comparison-basis"
+      ],
+      "misconceptionsTested": [
+        "leaps.basis-mixed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "要求分别按同现金、同Delta、同名义重算，当前结论不可泛化",
+          "correct": true,
+          "feedback": "正确。一张对100股只定义名义口径，可能隐含不同资本与Delta。"
+        },
+        {
+          "id": "b",
+          "text": "接受结论，因为一张期权法律上总对应100股",
+          "correct": false,
+          "feedback": "合约乘数只说明名义单位，不保证经济暴露相同。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只把LEAPS收益乘以其Delta，就能同时修正所有基准",
+          "correct": false,
+          "feedback": "Delta不能修正现金投入、Vega、股息和到期差异。",
+          "errorTags": [
+            "leaps.basis-mixed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "缺少基准的替代结论是不完整的。",
+        "rule": "三口径分别报告投入、方向和名义。",
+        "whyItMatters": "单一漂亮结果可能只是杠杆选择。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-decision",
+        "lessonAnchor": "comparator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-decision-roll",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "旧LEAPS盈利但剩90D，拟滚到540D。最佳决策流程？",
+      "concepts": [
+        "leaps.roll",
+        "leaps.liquidity"
+      ],
+      "misconceptionsTested": [
+        "leaps.roll-erases-pnl"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "按Bid关闭旧仓确认实现盈亏，再按Ask评估新仓Delta/Vega、spread和新退出计划",
+          "correct": true,
+          "feedback": "正确。新旧两笔交易分别核算，避免把新期限当旧仓延长。"
+        },
+        {
+          "id": "b",
+          "text": "只看新合约DTE更长就滚，旧盈利会自动进入新成本基础",
+          "correct": false,
+          "feedback": "旧损益在平仓时实现，不会被新合约自动继承。",
+          "errorTags": [
+            "leaps.roll-erases-pnl"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "提前行权旧Call再买新Call，确保不损失任何外在价值",
+          "correct": false,
+          "feedback": "提前行权恰会放弃旧Call剩余外在价值。",
+          "errorTags": [
+            "leaps.extrinsic-forgone"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "滚仓同时改变账务与风险向量。",
+        "rule": "旧仓close、新仓open各自通过安全门。",
+        "whyItMatters": "长期替代仓位也需要可证伪的新假设。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-decision",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-misconception-safe",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“540D比30D安全，因为更久不会亏完。”错在哪？",
+      "concepts": [
+        "leaps.definition-risk"
+      ],
+      "misconceptionsTested": [
+        "leaps.long-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "540D仍可因QQQ下跌、IV下降和spread损失大量权利金，最终也会到期",
+          "correct": true,
+          "feedback": "正确。更多时间改变路径，不提供本金保证。"
+        },
+        {
+          "id": "b",
+          "text": "只错在540D的Theta一定比30D更大",
+          "correct": false,
+          "feedback": "长期合约每日Theta未必更大；核心错误是把期限当风险保证。",
+          "errorTags": [
+            "theta.moneyness-uncontrolled"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "长期Call与股票完全相同，所以不存在权利金归零",
+          "correct": false,
+          "feedback": "Call有到期与非线性，和股票风险结构不同。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "更长DTE不是更低最大损失。",
+        "rule": "风险以权利金、Greeks、期限和成交综合衡量。",
+        "whyItMatters": "“有时间等”会鼓励忽视假设失效。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-misconception",
+        "lessonAnchor": "meaning",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-misconception-delta",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“一张deep ITM LEAPS就是便宜的100股QQQ。”最准确反驳？",
+      "concepts": [
+        "leaps.greeks",
+        "leaps.comparison-basis"
+      ],
+      "misconceptionsTested": [
+        "leaps.delta-stock-same"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "它可能只有约82股局部Delta，且有Vega、外在价值、到期和spread",
+          "correct": true,
+          "feedback": "正确。名义100股不等于固定100股方向敞口。"
+        },
+        {
+          "id": "b",
+          "text": "错误仅在LEAPS不能盈利",
+          "correct": false,
+          "feedback": "LEAPS可以盈利；问题是风险和现金流不等同股票。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要Delta超过0.50，就可忽略期限与IV",
+          "correct": false,
+          "feedback": "0.82 Delta仍不会消除Vega和到期日。",
+          "errorTags": [
+            "leaps.long-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "股票替代必须说明替代哪一种维度。",
+        "rule": "名义、Delta、现金三者不可互换。",
+        "whyItMatters": "PMCC等后续结构会放大这种差异。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-misconception",
+        "lessonAnchor": "comparator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-misconception-exercise",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“Call已经盈利$5,000，行权才能把利润变现。”为什么错？",
+      "concepts": [
+        "leaps.exercise-economics"
+      ],
+      "misconceptionsTested": [
+        "leaps.exercise-profit",
+        "leaps.extrinsic-forgone"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "STC按Bid卖出也能实现利润，并可能保留行权会放弃的外在价值",
+          "correct": true,
+          "feedback": "正确。实现利润不要求先购买100股。"
+        },
+        {
+          "id": "b",
+          "text": "错在任何Call都永远不能提前行权",
+          "correct": false,
+          "feedback": "美式Call可以提前行权，只是需比较经济性。",
+          "errorTags": [
+            "exercise-assignment.early-exercise"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "应按Ask卖出，所以行权通常仍更好",
+          "correct": false,
+          "feedback": "持有人卖出面对Bid，不会收到Ask。",
+          "errorTags": [
+            "leaps.mid-executable"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "平仓与行权是不同结束动作。",
+        "rule": "先比较可成交卖出净额和行权净额。",
+        "whyItMatters": "行权还可能制造$40,000级现金需求。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-misconception",
+        "lessonAnchor": "exercise",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch12-misconception-roll",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“把亏损LEAPS滚到更远期，亏损就未实现且风险变小。”错在哪？",
+      "concepts": [
+        "leaps.roll"
+      ],
+      "misconceptionsTested": [
+        "leaps.roll-erases-pnl"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "卖出旧仓会实现亏损；买入新仓新增权利金、Vega和期限风险",
+          "correct": true,
+          "feedback": "正确。滚仓是两笔交易，不是会计橡皮擦。"
+        },
+        {
+          "id": "b",
+          "text": "只要新Call strike更低，旧亏损会转成股票成本基础",
+          "correct": false,
+          "feedback": "新Call有自己的成本基础，不会把旧亏损变成股票。",
+          "errorTags": [
+            "leaps.roll-erases-pnl"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "滚仓唯一风险是多付一次手续费，Delta和Vega不变",
+          "correct": false,
+          "feedback": "换strike与DTE会改变Delta/Vega，spread也可能是主要成本。",
+          "errorTags": [
+            "leaps.long-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "延长期限不会逆转已发生的经济损失。",
+        "rule": "调整后必须展示实现损益与新敞口。",
+        "whyItMatters": "机械滚仓会把一次错误假设变成长久资本占用。"
+      },
+      "remediation": {
+        "variantGroup": "ch12-misconception",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
