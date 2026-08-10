@@ -1,0 +1,813 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "13",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "multi-leg.hypothesis-family",
+    "multi-leg.payoff-to-legs",
+    "calendar.date-slices",
+    "multi-leg.execution",
+    "adjustment.new-risk",
+    "multi-leg.straddle-move",
+    "multi-leg.iron-condor",
+    "calendar.pmcc"
+  ],
+  "questions": [
+    {
+      "id": "ch13-concept-family",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "预期QQQ实际移动显著超过期权隐含移动，最匹配哪个假设族？",
+      "concepts": [
+        "multi-leg.hypothesis-family",
+        "multi-leg.straddle-move"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.strategy-first"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "买波动，再比较Straddle/Strangle成本与IV",
+          "correct": true,
+          "feedback": "正确。先定义“实际移动大于定价”，再比较买波动结构。"
+        },
+        {
+          "id": "b",
+          "text": "先选Iron Condor，因为四条腿更安全",
+          "correct": false,
+          "feedback": "Iron Condor是卖区间，实际大幅移动会威胁short strikes。",
+          "errorTags": [
+            "multi-leg.strategy-first"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "先买Butterfly，因为任何复杂观点都应选精确结构",
+          "correct": false,
+          "feedback": "Butterfly押注较窄价格区域，不等于广义买波动。",
+          "errorTags": [
+            "butterfly.beginner-default"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "假设族将市场观点映射为风险形状。",
+        "rule": "先写方向/幅度/时间/IV关系，再选腿。",
+        "whyItMatters": "背策略名会让风险与观点相反。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-concept",
+        "lessonAnchor": "families",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-concept-calendar",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "为什么Calendar不能只看一个最终到期payoff图？",
+      "concepts": [
+        "calendar.date-slices"
+      ],
+      "misconceptionsTested": [
+        "calendar.single-expiry-graph",
+        "multi-leg.graph-no-time"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "近腿到期时远腿仍有时间和IV价值，形状随观察日期变化",
+          "correct": true,
+          "feedback": "正确。构建器在近腿到期切片继续给远腿剩余60D定价。"
+        },
+        {
+          "id": "b",
+          "text": "因为Calendar没有任何到期日",
+          "correct": false,
+          "feedback": "Calendar有两个不同到期日，正因如此要标日期。",
+          "errorTags": [
+            "calendar.single-expiry-graph"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只因最终图必须按股票盈亏绘制",
+          "correct": false,
+          "feedback": "问题不是单位，而是两腿时间不同导致单一终点图遗漏中间状态。",
+          "errorTags": [
+            "multi-leg.graph-no-time"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "期限错位让盈亏曲面随时间变化。",
+        "rule": "每张图标明观察日和各腿剩余DTE。",
+        "whyItMatters": "无日期图会给出虚假的确定边界。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-concept",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-concept-adjust",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“调整”在风险上最准确的定义？",
+      "concepts": [
+        "adjustment.new-risk"
+      ],
+      "misconceptionsTested": [
+        "adjustment.must-fix",
+        "adjustment.no-new-capital"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "关闭旧风险和/或新增风险，并产生新成本与资本需求",
+          "correct": true,
+          "feedback": "正确。调整不是修复按钮，而是新的交易组合。"
+        },
+        {
+          "id": "b",
+          "text": "把亏损移动到下个到期日，因此不再属于亏损",
+          "correct": false,
+          "feedback": "滚动会实现旧腿损益，再建立新腿。",
+          "errorTags": [
+            "adjustment.roll-erases"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只改变图表显示，不改变资金与Greeks",
+          "correct": false,
+          "feedback": "新增或关闭腿会改变Delta、Vega、Gamma及资本。",
+          "errorTags": [
+            "adjustment.no-new-capital"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "调整需要重新通过交易安全门。",
+        "rule": "逐腿记录close/open与调整后风险。",
+        "whyItMatters": "“修复”语言会隐藏新增尾部。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-concept",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-concept-pmcc",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "PMCC为何属于Diagonal而非真正Covered Call？",
+      "concepts": [
+        "calendar.pmcc"
+      ],
+      "misconceptionsTested": [
+        "calendar.pmcc-covered"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "长期Call与short近月Call的strike和到期不同，且没有100股现货",
+          "correct": true,
+          "feedback": "正确。长期Call提供动态Delta，不等于可直接交付的100股。"
+        },
+        {
+          "id": "b",
+          "text": "因为PMCC的两条腿必须同strike同到期",
+          "correct": false,
+          "feedback": "同strike同到期会成为vertical或其他同期限组合，不是典型PMCC。",
+          "errorTags": [
+            "calendar.pmcc-covered"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "因为长期Call的Delta永远等于1",
+          "correct": false,
+          "feedback": "Delta会变化，正是PMCC失配风险之一。",
+          "errorTags": [
+            "leaps.delta-stock-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "PMCC用期权替代部分股票敞口。",
+        "rule": "按diagonal日期切片与指派路径管理。",
+        "whyItMatters": "把它叫廉价covered会低估资金和腿失配。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-concept",
+        "lessonAnchor": "pmcc",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-calc-straddle",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Long Straddle总debit $24；到期QQQ从$500涨到$518，忽略费用，组合每股盈亏？",
+      "concepts": [
+        "multi-leg.straddle-move"
+      ],
+      "misconceptionsTested": [
+        "straddle.any-move-profit"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "亏$6",
+          "correct": true,
+          "feedback": "正确。Call内在价值$18、Put为0，减$24 debit后亏$6。"
+        },
+        {
+          "id": "b",
+          "text": "赚$18，因为QQQ上涨",
+          "correct": false,
+          "feedback": "$18只是Call内在价值，未扣两腿总成本$24。",
+          "errorTags": [
+            "straddle.any-move-profit"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "赚$42，因为Call和Put都保留权利金",
+          "correct": false,
+          "feedback": "买方支付而非保留$24权利金，Put到期无价值。",
+          "errorTags": [
+            "payoff.premium-inclusion"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$18实际移动小于$24成本。",
+        "rule": "Straddle到期需移动超过总debit才跨breakeven。",
+        "whyItMatters": "“涨跌都赚钱”遗漏移动幅度。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-calc",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-calc-condor",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Iron Condor两翼各$10宽、净credit $2.40，忽略费用，一张最大风险？",
+      "concepts": [
+        "multi-leg.iron-condor"
+      ],
+      "misconceptionsTested": [
+        "condor.credit-max-risk"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$760",
+          "correct": true,
+          "feedback": "正确。($10−$2.40)×100=$760。"
+        },
+        {
+          "id": "b",
+          "text": "$240",
+          "correct": false,
+          "feedback": "$240是最大credit收益，不是穿越一侧翼后的最大亏损。",
+          "errorTags": [
+            "condor.credit-max-risk"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$2,000",
+          "correct": false,
+          "feedback": "到期只会有一侧价差达到最大损失，不能把两侧$10宽简单相加。",
+          "errorTags": [
+            "spread.premium-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Condor由两个credit spread共享区间。",
+        "rule": "最大风险=(较宽翼宽−credit)×100。",
+        "whyItMatters": "收款金额会低估尾部资本。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-calc",
+        "lessonAnchor": "pmcc",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-calc-partial",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "四腿Condor只成交short $515 Call，QQQ涨$20时该腿Delta近似从−0.25变−0.65；一张Delta敞口变化约多少股？",
+      "concepts": [
+        "multi-leg.execution"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.partial-fill-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "从约−25股变为−65股，空头敞口增加约40股",
+          "correct": true,
+          "feedback": "正确。Delta×100；保护翼未成交时负Delta会随上涨扩大。"
+        },
+        {
+          "id": "b",
+          "text": "始终−25股，因为组合订单锁定初始Delta",
+          "correct": false,
+          "feedback": "未成交其他腿不会锁定风险，short Call Delta会变化。",
+          "errorTags": [
+            "multi-leg.partial-fill-safe"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只变化0.40股，因为Delta无需乘100",
+          "correct": false,
+          "feedback": "一张合约需乘100，0.40对应约40股。",
+          "errorTags": [
+            "delta.multiplier"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "部分成交让单腿Greek直接暴露。",
+        "rule": "风险按实际成交腿和当前Delta计算。",
+        "whyItMatters": "订单名称不会生成保护翼。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-calc",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-calc-calendar",
+      "type": "calculation",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "近月到期切片：short Put价值$0，远月long Put价值$12；初始Calendar debit $7，忽略费用，每张盈亏？",
+      "concepts": [
+        "calendar.date-slices"
+      ],
+      "misconceptionsTested": [
+        "calendar.single-expiry-graph"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "+$500",
+          "correct": true,
+          "feedback": "正确。当前净值$12×100=$1,200，减$700初始debit得+$500。"
+        },
+        {
+          "id": "b",
+          "text": "−$700，因为近月Put到期为0",
+          "correct": false,
+          "feedback": "远月Put仍有剩余期限和$12价值，不能随近腿一起归零。",
+          "errorTags": [
+            "calendar.single-expiry-graph"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "+$1,200，因为远月价值就是全部利润",
+          "correct": false,
+          "feedback": "$1,200是当前组合价值，还需扣$700初始成本。",
+          "errorTags": [
+            "payoff.premium-inclusion"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "日期切片保留远腿外在价值。",
+        "rule": "切片盈亏=(各腿当日价值净额−初始净价)×100。",
+        "whyItMatters": "单一到期折线会漏掉$1,200资产。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-calc",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-decision-no-adjust",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Long Straddle亏损，但实际移动/IV假设未改变，备选调整会增加$900 debit且没有新优势。最佳决策？",
+      "concepts": [
+        "adjustment.new-risk"
+      ],
+      "misconceptionsTested": [
+        "adjustment.must-fix",
+        "adjustment.no-new-capital"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不调整；按原退出规则持有或关闭，不为“修复亏损”新增劣质风险",
+          "correct": true,
+          "feedback": "正确。没有更好新假设时，不调整是完整决策。"
+        },
+        {
+          "id": "b",
+          "text": "必须加腿，把账面图改成当前盈利",
+          "correct": false,
+          "feedback": "图形外观不能创造期望值，新增$900会扩大资本与执行成本。",
+          "errorTags": [
+            "adjustment.must-fix"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "机械滚到更远期，旧亏损就不会实现",
+          "correct": false,
+          "feedback": "滚动会关闭旧腿并实现损益，同时新增期限风险。",
+          "errorTags": [
+            "adjustment.roll-erases"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "调整需要独立正当性。",
+        "rule": "若新交易单独不值得做，就不因旧亏损而做。",
+        "whyItMatters": "强迫调整会把小损失变成复杂暴露。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-decision-no",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-decision-info",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "只看到一张中心峰值盈亏图，但图上没有观察日期，也不知道两腿到期日。能否判断是Butterfly还是Calendar？",
+      "concepts": [
+        "multi-leg.payoff-to-legs",
+        "calendar.date-slices"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.insufficient-data",
+        "multi-leg.graph-no-time"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "信息不足；需观察日期、各腿到期与边缘形状",
+          "correct": true,
+          "feedback": "正确。Calendar近腿到期切片和Butterfly共同到期图都可能呈中心峰值。"
+        },
+        {
+          "id": "b",
+          "text": "一定是Butterfly，因为Calendar不能有峰值",
+          "correct": false,
+          "feedback": "Calendar在近腿到期、远腿仍有价值时常出现中心峰。",
+          "errorTags": [
+            "calendar.single-expiry-graph"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "一定是Calendar，因为Butterfly只有V形",
+          "correct": false,
+          "feedback": "Long Butterfly共同到期通常也有中心峰，而非V形。",
+          "errorTags": [
+            "multi-leg.legs-no-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "形状反推必须结合时间维度。",
+        "rule": "图上至少标观察日、strike转折和远端边界。",
+        "whyItMatters": "强行命名会掩盖完全不同的期限风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-decision",
+        "lessonAnchor": "reverse",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-decision-order",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "四腿Condor市场很快，逐腿市价与组合净价限价之间如何选？",
+      "concepts": [
+        "multi-leg.execution"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.market-order",
+        "multi-leg.partial-fill-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "优先组合净价限价并监控全部腿；逐腿执行会暴露legging和滑点",
+          "correct": true,
+          "feedback": "正确。组合订单把目标定义为总credit/debit，但仍需确认最终成交状态。"
+        },
+        {
+          "id": "b",
+          "text": "逐腿市价最安全，因为每条腿都会立即成交",
+          "correct": false,
+          "feedback": "立即不等于好价格，且成交顺序会暂时留下裸short腿。",
+          "errorTags": [
+            "multi-leg.market-order"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "先市价卖两条short腿，保护翼可收盘后再补",
+          "correct": false,
+          "feedback": "这会制造裸Call/Put尾部与保证金风险，盘后通常也不能正常补腿。",
+          "errorTags": [
+            "multi-leg.partial-fill-safe"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "执行方式决定组合是否真实存在。",
+        "rule": "用净价表达总交易，并以实际持仓复核。",
+        "whyItMatters": "理论有限风险不覆盖legging阶段。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-decision",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-decision-pmcc",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "PMCC的short近月Call提前指派，long LEAPS仍有$9/股外在价值。首要处理？",
+      "concepts": [
+        "calendar.pmcc",
+        "adjustment.new-risk"
+      ],
+      "misconceptionsTested": [
+        "calendar.pmcc-covered",
+        "leaps.extrinsic-forgone"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "核对−100股与long LEAPS，比较卖出LEAPS/股票处理，避免机械行权丢$900外在价值",
+          "correct": true,
+          "feedback": "正确。指派后它是short股票加long Call，不是自动完成的Covered Call。"
+        },
+        {
+          "id": "b",
+          "text": "立即行权LEAPS，因为它名义上覆盖100股且成本最低",
+          "correct": false,
+          "feedback": "行权会放弃题设$900外在价值，需先比较卖出合约等路径。",
+          "errorTags": [
+            "leaps.extrinsic-forgone"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "忽略到远月到期，short股票不会产生资金或股息义务",
+          "correct": false,
+          "feedback": "−100股有上涨、借券和股息风险，不能等数月不处理。",
+          "errorTags": [
+            "calendar.pmcc-covered"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "PMCC指派后风险形状突变。",
+        "rule": "按真实股票与long option仓位重算净结果。",
+        "whyItMatters": "Diagonal不会自动同步两条腿。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-decision",
+        "lessonAnchor": "pmcc",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-misconception-graph",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“看到V形盈亏图就能确定是Long Straddle。”错在哪？",
+      "concepts": [
+        "multi-leg.payoff-to-legs"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.graph-no-time",
+        "multi-leg.insufficient-data"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "还需日期、转折strike和斜率；不同腿与切片可能产生相似局部形状",
+          "correct": true,
+          "feedback": "正确。反推练习把“近月到期日”等时间标签作为证据。"
+        },
+        {
+          "id": "b",
+          "text": "错在Straddle的图一定是倒V形",
+          "correct": false,
+          "feedback": "Long Straddle共同到期通常是正V形；问题是形状不足以唯一识别。",
+          "errorTags": [
+            "multi-leg.legs-no-net"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只需知道当前QQQ价格，不需要任何腿信息",
+          "correct": false,
+          "feedback": "现价不能替代strike、到期与净debit。",
+          "errorTags": [
+            "multi-leg.insufficient-data"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "图形识别不是轮廓猜谜。",
+        "rule": "从斜率、拐点、边界和日期共同反推。",
+        "whyItMatters": "相似截图可能代表不同期限风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-misconception",
+        "lessonAnchor": "reverse",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-misconception-straddle",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“Straddle涨跌都能赚钱，所以FOMC前买入没有方向风险。”最完整反驳？",
+      "concepts": [
+        "multi-leg.straddle-move"
+      ],
+      "misconceptionsTested": [
+        "straddle.any-move-profit"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "实际移动必须覆盖总debit，还受IV Crush、Theta、spread与观察时间影响",
+          "correct": true,
+          "feedback": "正确。方向任一侧可获利不代表任意幅度都获利。"
+        },
+        {
+          "id": "b",
+          "text": "只错在Straddle只能从上涨赚钱",
+          "correct": false,
+          "feedback": "Long Put提供下跌凸性，问题是成本与重定价。",
+          "errorTags": [
+            "straddle.any-move-profit"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要事件前IV高，事件后一定更高并补偿成本",
+          "correct": false,
+          "feedback": "FOMC后IV常可能下降，高IV也不是继续上升保证。",
+          "errorTags": [
+            "iv.crush-direction"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "双向凸性是付费购买的。",
+        "rule": "比较实际移动与隐含移动及全部成本。",
+        "whyItMatters": "方向猜对或发生波动仍可能亏损。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-misconception",
+        "lessonAnchor": "builder",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-misconception-condor",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“对称strike的Iron Condor两翼风险和价格一定对称。”错在哪？",
+      "concepts": [
+        "multi-leg.iron-condor"
+      ],
+      "misconceptionsTested": [
+        "condor.skew-symmetric"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Put/Call skew、流动性与尾部定价可让相同宽度两翼credit和Greeks不同",
+          "correct": true,
+          "feedback": "正确。QQQ downside skew常使Put翼IV与Call翼不同。"
+        },
+        {
+          "id": "b",
+          "text": "对称strike保证两侧同时达到最大亏损",
+          "correct": false,
+          "feedback": "到期单一QQQ价格通常只穿越一侧，且对称不代表同时损失。",
+          "errorTags": [
+            "condor.credit-max-risk"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要总credit相同，就无需查看每条腿报价",
+          "correct": false,
+          "feedback": "相同净credit也可能隐藏极宽单腿spread或偏斜暴露。",
+          "errorTags": [
+            "multi-leg.legs-no-net"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "几何对称不等于市场定价对称。",
+        "rule": "拆解各short strike、翼宽、IV和可执行报价。",
+        "whyItMatters": "净价会隐藏风险来源。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-misconception",
+        "lessonAnchor": "pmcc",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch13-misconception-roll",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“Calendar亏损后向后滚short腿，就修好了原交易。”为什么错？",
+      "concepts": [
+        "adjustment.new-risk",
+        "calendar.date-slices"
+      ],
+      "misconceptionsTested": [
+        "adjustment.roll-erases",
+        "adjustment.must-fix"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "旧short腿平仓损益已实现，新short腿改变期限曲线、资本和指派风险",
+          "correct": true,
+          "feedback": "正确。调整后的Calendar是新风险，不是恢复原状态。"
+        },
+        {
+          "id": "b",
+          "text": "只要新short腿收credit，旧亏损会从总记录删除",
+          "correct": false,
+          "feedback": "新credit是新增义务的对价，不能删除旧close损益。",
+          "errorTags": [
+            "adjustment.roll-erases"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "滚动只改变到期标签，不改变任何Greek",
+          "correct": false,
+          "feedback": "DTE变化会改变Theta、Vega、Gamma与日期切片形状。",
+          "errorTags": [
+            "adjustment.no-new-capital"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Rolling是close旧腿加open新腿。",
+        "rule": "调整前后分别画日期切片并累计成本。",
+        "whyItMatters": "机械滚动可能不断延长错误期限观点。"
+      },
+      "remediation": {
+        "variantGroup": "ch13-misconception",
+        "lessonAnchor": "execution",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
