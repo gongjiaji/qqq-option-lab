@@ -1,0 +1,86 @@
+{
+  "schemaVersion":"1.0","chapterId":"03","questionBankVersion":"2026.1",
+  "criticalConcepts":["value.intrinsic-extrinsic","value.extrinsic-drivers","volatility.iv-definition","exercise-assignment.exercise-economics"],
+  "questions":[
+    {
+      "id":"ch03-concept-call-intrinsic","type":"concept","difficulty":"L1","format":"single-choice","prompt":"QQQ 为 $520，$480 Call 的内在价值是多少？","concepts":["value.intrinsic-extrinsic"],"misconceptionsTested":["value.intrinsic"],
+      "choices":[{"id":"a","text":"$40/股","correct":true,"feedback":"正确。Call 内在价值是 max($520−$480,0)=$40/股。"},{"id":"b","text":"$480/股","correct":false,"feedback":"$480 是行权价，不是 Call 立即行权产生的价差。","errorTags":["value.intrinsic"]},{"id":"c","text":"$0，因为尚未到期","correct":false,"feedback":"内在价值到期前也可以存在；QQQ 已高于 strike $40。","errorTags":["value.intrinsic"]}],
+      "explanation":{"summary":"$480 Call 让买方以 $480 买入价值 $520 的 QQQ，内在差额为 $40/股。","rule":"Call 内在价值 = max(S−K,0)。","whyItMatters":"内在价值是比较卖出与行权、拆分外在价值的基准。"},"remediation":{"variantGroup":"ch03-breakdown","lessonAnchor":"value-breakdown","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-concept-extrinsic-definition","type":"concept","difficulty":"L1","format":"single-choice","prompt":"一张 QQQ Put 市场价格 $14，内在价值 $9。外在价值是多少？","concepts":["value.intrinsic-extrinsic"],"misconceptionsTested":["value.extrinsic"],
+      "choices":[{"id":"a","text":"$5/股","correct":true,"feedback":"正确。外在价值是市场价格 $14 减内在价值 $9，即 $5/股。"},{"id":"b","text":"$23/股","correct":false,"feedback":"内在与外在相加才得到市场价格，不能把 $14 与 $9 再相加。","errorTags":["value.extrinsic"]},{"id":"c","text":"$9/股","correct":false,"feedback":"$9 已经是内在价值；市场超过它的 $5 才是外在部分。","errorTags":["value.extrinsic"]}],
+      "explanation":{"summary":"$14 市场价格中，$9 来自立即行权价差，剩余 $5 是外在价值。","rule":"外在价值 = 期权市场价格−内在价值。","whyItMatters":"拆分错误会直接误判提前行权放弃了多少价值。"},"remediation":{"variantGroup":"ch03-breakdown","lessonAnchor":"value-breakdown","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-concept-iv-minimum","type":"concept","difficulty":"L1","format":"single-choice","prompt":"本课程第 3 章对 IV 的最小定义是什么？","concepts":["volatility.iv-definition"],"misconceptionsTested":["volatility.iv-definition"],
+      "choices":[{"id":"a","text":"由期权市场价格反推的模型波动参数，不直接预测方向","correct":true,"feedback":"正确。IV 把当前期权价格翻译为模型中的波动尺度，既不是涨幅目标也不是看涨信号。"},{"id":"b","text":"QQQ 未来必然上涨的百分比","correct":false,"feedback":"IV 不给出上涨方向，也不是未来收益率承诺。","errorTags":["volatility.iv-definition"]},{"id":"c","text":"QQQ 过去一年真实波动率的固定值","correct":false,"feedback":"历史波动率来自过去价格；IV 则从当前期权价格反推，两者可以不同。","errorTags":["volatility.iv-definition"]}],
+      "explanation":{"summary":"IV 是市场期权价格在模型中的隐含输入，不是方向预测。","rule":"给定其他输入，求使模型价格匹配市场价格的 volatility，即得到 IV。","whyItMatters":"把高 IV 当必涨或必跌会把价格尺度误用成方向信号。"},"remediation":{"variantGroup":"ch03-drivers","lessonAnchor":"extrinsic-drivers","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-concept-extrinsic-drivers","type":"concept","difficulty":"L1","format":"single-choice","prompt":"为什么“外在价值”比“时间价值”更精确？","concepts":["value.extrinsic-drivers"],"misconceptionsTested":["value.extrinsic-drivers"],
+      "choices":[{"id":"a","text":"因为价格超过内在价值的部分还受 IV、利率、股息和报价影响","correct":true,"feedback":"正确。剩余时间是重要驱动，但不是 $外在价值 的唯一来源。"},{"id":"b","text":"因为外在价值只由周末天数决定","correct":false,"feedback":"日历时间只是一个输入；IV、利率、股息和市场报价也会改变外在价值。","errorTags":["value.extrinsic-drivers"]},{"id":"c","text":"因为外在价值等于 Call 的内在价值","correct":false,"feedback":"外在价值恰好是市场价格扣除内在价值后的剩余部分。","errorTags":["value.extrinsic"]}],
+      "explanation":{"summary":"“时间价值”容易让人以为只要看 DTE；外在价值强调它是多个定价输入共同形成的剩余。","rule":"外在价值 = 市场价格−内在价值，受时间、IV、利率、股息及供需影响。","whyItMatters":"只归因于时间会误判事件 IV、股息或利率变化造成的价格变化。"},"remediation":{"variantGroup":"ch03-drivers","lessonAnchor":"extrinsic-drivers","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-calc-call-breakdown","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"QQQ 为 ${spot}，${strike} Call 报价 ${price}/股。其内在价值与外在价值分别是多少？","concepts":["value.intrinsic-extrinsic"],"misconceptionsTested":["value.intrinsic","value.extrinsic"],"parameters":{"mode":"template","fields":{"spot":{"values":[510,520]},"strike":{"values":[480,500]},"price":{"values":[33,44]},"intrinsic":{"derive":"spot-strike"},"extrinsic":{"derive":"price-intrinsic"}},"constraints":["spot>strike","extrinsic>0"]},
+      "choices":[{"id":"a","text":"内在 ${intrinsic}；外在 ${extrinsic}","correct":true,"feedback":"正确。Call 内在是 ${spot}−${strike}=${intrinsic}，报价 ${price} 的剩余 ${extrinsic} 是外在价值。"},{"id":"b","text":"内在 ${price}；外在 0","correct":false,"feedback":"${price} 是总市场价格；其中只有立即行权差额 ${intrinsic} 属于内在价值。","errorTags":["value.intrinsic"]},{"id":"c","text":"内在 ${extrinsic}；外在 ${intrinsic}","correct":false,"feedback":"你把两部分对调了；内在先由 spot 与 strike 决定，不能由总报价倒猜。","errorTags":["value.extrinsic"]}],
+      "explanation":{"summary":"该实值 Call 的 ${price} 报价由 ${intrinsic} 内在与 ${extrinsic} 外在组成。","rule":"先算 max(S−K,0)，再用市场价格减去它得到外在价值。","whyItMatters":"深度实值也可能保留 ${extrinsic}/股，立即行权会放弃这部分。"},"remediation":{"variantGroup":"ch03-value-calc","lessonAnchor":"value-breakdown","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-calc-put-breakdown","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"QQQ 为 $470，$500 Put 报价 $34/股。内在与外在价值是多少？","concepts":["value.intrinsic-extrinsic"],"misconceptionsTested":["value.intrinsic","value.extrinsic"],
+      "choices":[{"id":"a","text":"内在 $30；外在 $4","correct":true,"feedback":"正确。Put 内在为 $500−$470=$30，报价比内在多出的 $4 是外在价值。"},{"id":"b","text":"内在 $34；外在 $30","correct":false,"feedback":"两部分不能都接近总价；内在由 strike 与 spot 的 $30 差额确定。","errorTags":["value.intrinsic","value.extrinsic"]},{"id":"c","text":"内在 $0；外在 $34","correct":false,"feedback":"QQQ 低于 Put strike $30，所以 Put 已实值，不可能内在为 0。","errorTags":["value.intrinsic"]}],
+      "explanation":{"summary":"$34 Put 报价包含 $30 立即卖出价差和 $4 额外市场价值。","rule":"Put 内在价值=max(K−S,0)；外在=市场价−内在。","whyItMatters":"忽略 $4 外在价值会错误支持立即行权。"},"remediation":{"variantGroup":"ch03-value-calc","lessonAnchor":"value-breakdown","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-calc-sell-vs-exercise","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"一张实值 Call 内在价值 $25/股，Bid 为 $27.20。忽略费用，卖出合约比立即行权多保留多少？","concepts":["exercise-assignment.exercise-economics"],"misconceptionsTested":["exercise-assignment.exercise-economics","contract.multiplier"],
+      "choices":[{"id":"a","text":"$220/张","correct":true,"feedback":"正确。Bid 超过内在 $2.20/股，一张合约多保留 $2.20×100=$220。"},{"id":"b","text":"$2.20/张","correct":false,"feedback":"$2.20 是每股差额；一张标准合约要乘 100。","errorTags":["contract.multiplier"]},{"id":"c","text":"$2,500/张","correct":false,"feedback":"$2,500 是全部内在价值，不是卖出相对行权多出的外在部分。","errorTags":["exercise-assignment.exercise-economics"]}],
+      "explanation":{"summary":"Sell to Close 可获得 $27.20，行权只实现 $25，差额 $220/张是可保留价值。","rule":"卖出相对行权优势 ≈ (可成交 Bid−内在价值)×100，再调整成本。","whyItMatters":"即使 Call 已深度实值，$220 仍是真实的经济差异。"},"remediation":{"variantGroup":"ch03-exercise-calc","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-calc-parity-intuition","type":"calculation","difficulty":"L2","format":"single-choice","prompt":"忽略利率和股息，同 strike、同到期的 Call=$18、Put=$8，QQQ=$510。Parity 直觉下 strike 约是多少？","concepts":["parity.put-call"],"misconceptionsTested":["parity.put-call"],
+      "choices":[{"id":"a","text":"$500","correct":true,"feedback":"正确。C−P=$10≈S−K，所以 $18−$8=$510−K，得到 K≈$500。"},{"id":"b","text":"$520","correct":false,"feedback":"若 K=$520，则 S−K=−$10，与 Call−Put=+$10 的符号相反。","errorTags":["parity.put-call"]},{"id":"c","text":"$510","correct":false,"feedback":"K=$510 会令 S−K=0，但本题 Call 比 Put 贵 $10。","errorTags":["parity.put-call"]}],
+      "explanation":{"summary":"Call 比 Put 贵 $10，对应股票比执行价高约 $10，因此 strike 约 $500。","rule":"忽略折现与股息时，C−P≈S−K。","whyItMatters":"Parity 让 Call、Put、股票与现金成为一组相互约束的价格，而非孤立报价。"},"remediation":{"variantGroup":"ch03-exercise-calc","lessonAnchor":"put-call-parity","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-decision-deep-itm","type":"decision","difficulty":"L1","format":"single-choice","prompt":"Deep ITM Call 仍有 $1.80/股可成交外在价值，你只想结束期权仓位。通常先比较什么？","concepts":["exercise-assignment.exercise-economics","value.deep-itm-extrinsic"],"misconceptionsTested":["value.deep-itm-extrinsic","exercise-assignment.exercise-economics"],
+      "choices":[{"id":"a","text":"比较 Sell to Close 的 Bid 与行权净结果，避免无故放弃 $1.80","correct":true,"feedback":"正确。深度实值不等于外在价值为零；$1.80/股值得进入退出比较。"},{"id":"b","text":"立即行权，因为 Deep ITM 必然没有外在价值","correct":false,"feedback":"题目已给出 $1.80 可成交外在价值；行权会放弃它。","errorTags":["value.deep-itm-extrinsic"]},{"id":"c","text":"等待到期，因为盈利合约不能提前平仓","correct":false,"feedback":"实值 Call 通常仍可 Sell to Close；盈利状态不会禁止平仓。","errorTags":["exercise.close-vs-exercise"]}],
+      "explanation":{"summary":"题目明确存在 $1.80/股外在价值，所以卖出合约是必须比较的路径。","rule":"是否提前行权取决于净经济性，不取决于“Deep ITM”标签本身。","whyItMatters":"机械行权一张合约可能直接放弃约 $180。"},"remediation":{"variantGroup":"ch03-exercise-decision","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-decision-iv-change","type":"decision","difficulty":"L2","format":"single-choice","prompt":"QQQ 和 DTE 不变，事件前期权价格上升，模型反推 IV 从 20% 升到 30%。最稳妥解释是？","concepts":["volatility.iv-definition","value.extrinsic-drivers"],"misconceptionsTested":["volatility.iv-definition"],
+      "choices":[{"id":"a","text":"市场期权价格对应更高的隐含波动尺度，但未给出涨跌方向","correct":true,"feedback":"正确。20%→30% 描述模型中的波动定价提高，不说明 QQQ 必涨或必跌。"},{"id":"b","text":"市场确定 QQQ 会上涨 30%","correct":false,"feedback":"IV 不是涨幅预测，也不承诺未来实现 30% 收益。","errorTags":["volatility.iv-definition"]},{"id":"c","text":"时间价值增加只能说明剩余天数变多","correct":false,"feedback":"DTE 已明确不变；外在价值可因 IV 定价上升而增加。","errorTags":["value.extrinsic-drivers"]}],
+      "explanation":{"summary":"本场景只有市场价格与反推 IV 上升，能说明波动定价变贵，不能推导方向。","rule":"IV 是价格反推参数；方向判断需要其他信息。","whyItMatters":"事件前把 IV 上升误当看涨信号会混淆波动交易与方向交易。"},"remediation":{"variantGroup":"ch03-driver-decision","lessonAnchor":"extrinsic-drivers","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-decision-bid-below-intrinsic","type":"decision","difficulty":"L2","format":"single-choice","prompt":"实值 Put 内在价值 $12，但屏幕 Bid 只有 $11.40。你考虑卖出或行权，下一步最合理是什么？","concepts":["exercise-assignment.exercise-economics"],"misconceptionsTested":["data-model.model-vs-market","exercise-assignment.exercise-economics"],
+      "choices":[{"id":"a","text":"检查报价是否陈旧/过宽，并比较限价平仓、行权及全部成本","correct":true,"feedback":"正确。Bid 低于内在价值是警讯，不应只凭单个报价机械行权或市价卖出。"},{"id":"b","text":"立即用市价卖出，因为 Bid 永远是公平价值","correct":false,"feedback":"$11.40 低于 $12 内在，宽价差或陈旧报价可能让市价卖出损失价值。","errorTags":["data-model.model-vs-market"]},{"id":"c","text":"立即行权，因为任何 Bid 低于内在时行权都绝对最优","correct":false,"feedback":"还要比较限价改善、股票仓位、费用、融资与券商规则，不能用一个 Bid 得出绝对结论。","errorTags":["exercise-assignment.exercise-economics"]}],
+      "explanation":{"summary":"$11.40 Bid 与 $12 内在不协调，正确动作是核查可执行选择而非机械点击。","rule":"提前行权比较必须使用净结果并检查报价质量。","whyItMatters":"低流动性报价可能让平仓或行权任一路径看起来失真。"},"remediation":{"variantGroup":"ch03-driver-decision","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-decision-dividend","type":"decision","difficulty":"L3","format":"single-choice","prompt":"Deep ITM QQQ Call 临近除息日，外在价值很小。有人建议提前行权以获取股息。最佳判断框架是什么？","concepts":["exercise-assignment.exercise-economics","value.extrinsic-drivers"],"misconceptionsTested":["exercise-assignment.exercise-economics"],
+      "choices":[{"id":"a","text":"比较股息、放弃的外在价值、Put 价格、融资与交易成本后再决定","correct":true,"feedback":"正确。股息是重要输入，但不能单独证明行权；必须比较完整净经济性。"},{"id":"b","text":"只要有股息，所有 Call 都应提前行权","correct":false,"feedback":"若外在价值、融资或其他成本高于股息，提前行权可能更差。","errorTags":["exercise-assignment.exercise-economics"]},{"id":"c","text":"Call 持有人无需持股也会自动收到 QQQ 股息","correct":false,"feedback":"持有 Call 本身通常不获得 ETF 现金分配；行权成为股东后才涉及持股资格。","errorTags":["value.extrinsic-drivers"]}],
+      "explanation":{"summary":"除息使提前行权值得检查，但答案来自多项现金流比较，不是“有股息就行权”。","rule":"提前行权应在股息利益超过放弃外在价值及相关成本时才可能有经济意义。","whyItMatters":"机械规则会在长期 Call 上放弃真实价值或错过关键除息风险。"},"remediation":{"variantGroup":"ch03-exercise-decision","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-misconception-otm-no-value","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“虚值期权没有内在价值，所以市场价格应该为 0。”错在哪里？","concepts":["value.intrinsic-extrinsic"],"misconceptionsTested":["value.extrinsic"],
+      "choices":[{"id":"a","text":"虚值期权可有外在价值，反映到期前变成实值的可能性及市场定价","correct":true,"feedback":"正确。内在为 0 只说明立即行权无价值，不代表剩余期限和 IV 的市场价值为 0。"},{"id":"b","text":"错在虚值期权其实有负内在价值","correct":false,"feedback":"期权内在价值按 max 计算，下限为 0，不会是负数。","errorTags":["value.intrinsic"]},{"id":"c","text":"错在所有虚值期权都至少值 strike 的 1%","correct":false,"feedback":"不存在固定 1% 下限；价格取决于距离、期限、IV 等输入。","errorTags":["value.extrinsic-drivers"]}],
+      "explanation":{"summary":"虚值只把内在价值压到 0，外在价值仍可为正。","rule":"市场价格 = 0 内在 + 可能为正的外在价值。","whyItMatters":"把 OTM 价格视为无意义会忽略其全部成本恰恰都是外在价值。"},"remediation":{"variantGroup":"ch03-value-myths","lessonAnchor":"value-breakdown","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-misconception-time-only","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“只要一天没过去，期权外在价值就不会变化。”为什么错？","concepts":["value.extrinsic-drivers"],"misconceptionsTested":["value.extrinsic-drivers"],
+      "choices":[{"id":"a","text":"即使时间几乎不变，QQQ、IV、利率、股息预期和报价也能改变外在价值","correct":true,"feedback":"正确。外在价值是市场价格减内在价值，不是只由时钟驱动的余额。"},{"id":"b","text":"因为外在价值每天固定减少同一金额","correct":false,"feedback":"衰减通常非匀速，而且其他输入变化可抵消或超过时间影响。","errorTags":["value.extrinsic-drivers"]},{"id":"c","text":"因为外在价值始终等于 IV 数值","correct":false,"feedback":"IV 是模型百分比输入，不是美元外在价值；二者单位和含义不同。","errorTags":["volatility.iv-definition"]}],
+      "explanation":{"summary":"外在价值可以在几分钟内随 IV 或标的变化，即使 DTE 显示仍是同一天。","rule":"外在价值由多个市场与模型输入共同决定。","whyItMatters":"只盯日历会错误归因事件前后的期权价格变化。"},"remediation":{"variantGroup":"ch03-value-myths","lessonAnchor":"extrinsic-drivers","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-misconception-itm-exercise","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“Call 已经实值并且赚钱，所以立即行权一定最佳。”最关键的反例是什么？","concepts":["exercise-assignment.exercise-economics"],"misconceptionsTested":["exercise-assignment.exercise-economics","value.deep-itm-extrinsic"],
+      "choices":[{"id":"a","text":"Call 的可成交价格可能高于内在价值，Sell to Close 能保留剩余外在价值","correct":true,"feedback":"正确。盈利与实值都不消除外在价值；若 Bid 高于内在，行权会放弃差额。"},{"id":"b","text":"实值 Call 永远不能行权","correct":false,"feedback":"QQQ 美式 Call 通常可以提前行权；问题是是否经济合理，不是是否允许。","errorTags":["exercise-assignment.early-exercise"]},{"id":"c","text":"只有亏损期权才能 Sell to Close","correct":false,"feedback":"盈利或亏损的 Long option 都可在有市场时卖出平仓。","errorTags":["exercise.close-vs-exercise"]}],
+      "explanation":{"summary":"最佳动作取决于卖出与行权的净结果，不由“盈利”标签决定。","rule":"先比较 Bid、内在价值和全部现金流，再考虑提前行权。","whyItMatters":"一张合约每放弃 $1 外在价值就是约 $100。"},"remediation":{"variantGroup":"ch03-exercise-myths","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
+    },
+    {
+      "id":"ch03-misconception-parity-arbitrage","type":"misconception","difficulty":"L3","format":"single-choice","prompt":"模拟器显示欧式 parity 两边差 $0.08。有人说可立即无风险套利真实 QQQ 美式期权。最佳回应是？","concepts":["parity.put-call"],"misconceptionsTested":["parity.put-call","data-model.model-vs-market"],
+      "choices":[{"id":"a","text":"不能直接下结论；还要处理美式提前行权、离散股息、Bid/Ask、费用与成交同步","correct":true,"feedback":"正确。$0.08 模型差异很可能小于现实摩擦，且欧式等式不能机械替代美式可执行报价。"},{"id":"b","text":"可以；任何非零模型残差都保证盈利","correct":false,"feedback":"模型残差可能来自近似和报价摩擦，不构成成交与利润保证。","errorTags":["data-model.model-vs-market"]},{"id":"c","text":"不可以；Call 与 Put 之间从来没有定价关系","correct":false,"feedback":"两者确有 parity 约束；错误在于忽略真实产品与执行条件，而不是关系不存在。","errorTags":["parity.put-call"]}],
+      "explanation":{"summary":"Parity 提供相对定价基准，但 $0.08 屏幕残差不是自动可交易利润。","rule":"从理论关系到套利还需可同步成交、覆盖成本，并匹配实际行权与股息规则。","whyItMatters":"把模型精度当市场机会会制造虚假无风险结论。"},"remediation":{"variantGroup":"ch03-exercise-myths","lessonAnchor":"put-call-parity","requiredVariantCorrect":true}
+    }
+  ]
+}
