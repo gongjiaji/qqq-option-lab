@@ -32,6 +32,7 @@ for (const [index, question] of bank.questions.entries()) {
   if (!/^ch\d{2}-[a-z0-9-]+$/.test(question.id)) errors.push(`${at} invalid id`);
   if (!allowedTypes.has(question.type) || !allowedDifficulties.has(question.difficulty) || !allowedFormats.has(question.format)) errors.push(`${at} invalid enum`);
   if (!Array.isArray(question.concepts) || !question.concepts.length) errors.push(`${at} needs concepts`);
+  for (const concept of question.concepts || []) if (!validConcepts.has(concept)) errors.push(`${at} unknown concept ${concept}`);
   if (!Array.isArray(question.misconceptionsTested)) errors.push(`${at} misconceptionsTested must be an array`);
   else {
     const tested = new Set();
@@ -64,7 +65,7 @@ const feedbacks = bank.questions.flatMap((question) => question.choices.map((cho
 if (new Set(feedbacks).size !== feedbacks.length) errors.push(`${bankName}: choice feedback must be question-specific and unique`);
 const explanations = bank.questions.map((question) => JSON.stringify(question.explanation));
 if (new Set(explanations).size !== explanations.length) errors.push(`${bankName}: explanations must be question-specific and unique`);
-if (["01","02","03"].includes(bank.chapterId)) {
+if (["01","02","03","04","05"].includes(bank.chapterId)) {
   const difficultyCounts = Object.fromEntries(["L1","L2","L3"].map((difficulty) => [difficulty, bank.questions.filter((question) => question.difficulty === difficulty).length]));
   if (difficultyCounts.L1 !== 8 || difficultyCounts.L2 !== 6 || difficultyCounts.L3 !== 2) errors.push(`${bankName}: basic chapter difficulty mix must be 8/6/2, got ${JSON.stringify(difficultyCounts)}`);
 }
