@@ -66,7 +66,7 @@ const feedbacks = bank.questions.flatMap((question) => question.choices.map((cho
 if (new Set(feedbacks).size !== feedbacks.length) errors.push(`${bankName}: choice feedback must be question-specific and unique`);
 const explanations = bank.questions.map((question) => JSON.stringify(question.explanation));
 if (new Set(explanations).size !== explanations.length) errors.push(`${bankName}: explanations must be question-specific and unique`);
-if (["01","02","03","04","05","06","07","08","09","10","11","12"].includes(bank.chapterId)) {
+if (["01","02","03","04","05","06","07","08","09","10","11","12","14"].includes(bank.chapterId)) {
   const difficultyCounts = Object.fromEntries(["L1","L2","L3"].map((difficulty) => [difficulty, bank.questions.filter((question) => question.difficulty === difficulty).length]));
   if (difficultyCounts.L1 !== 8 || difficultyCounts.L2 !== 6 || difficultyCounts.L3 !== 2) errors.push(`${bankName}: basic chapter difficulty mix must be 8/6/2, got ${JSON.stringify(difficultyCounts)}`);
 }
