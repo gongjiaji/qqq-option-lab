@@ -47,6 +47,7 @@ for (const [index, question] of bank.questions.entries()) {
     if (question.parameters.mode === "template" && !question.parameters.constraints.length) errors.push(`${at} template needs constraints`);
   }
   const choiceIds = new Set(); let correct = 0;
+  if (!Array.isArray(question.choices) || question.choices.length !== 3) errors.push(`${at} must have exactly 3 choices`);
   for (const choice of question.choices || []) {
     if (choiceIds.has(choice.id)) errors.push(`${at} duplicate choice id`); choiceIds.add(choice.id);
     if (!choice.feedback) errors.push(`${at}.${choice.id} missing feedback`);
@@ -65,7 +66,7 @@ const feedbacks = bank.questions.flatMap((question) => question.choices.map((cho
 if (new Set(feedbacks).size !== feedbacks.length) errors.push(`${bankName}: choice feedback must be question-specific and unique`);
 const explanations = bank.questions.map((question) => JSON.stringify(question.explanation));
 if (new Set(explanations).size !== explanations.length) errors.push(`${bankName}: explanations must be question-specific and unique`);
-if (["01","02","03","04","05","06","07","08","09"].includes(bank.chapterId)) {
+if (["01","02","03","04","05","06","07","08","09","10","11"].includes(bank.chapterId)) {
   const difficultyCounts = Object.fromEntries(["L1","L2","L3"].map((difficulty) => [difficulty, bank.questions.filter((question) => question.difficulty === difficulty).length]));
   if (difficultyCounts.L1 !== 8 || difficultyCounts.L2 !== 6 || difficultyCounts.L3 !== 2) errors.push(`${bankName}: basic chapter difficulty mix must be 8/6/2, got ${JSON.stringify(difficultyCounts)}`);
 }

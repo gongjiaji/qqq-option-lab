@@ -1,18 +1,805 @@
-{"schemaVersion":"1.0","chapterId":"09","questionBankVersion":"2026.1","criticalConcepts":["selection.four-questions","selection.strike-expiry","selection.position-size","selection.exit-rules","selection.stop-order","selection.no-trade"],"questions":[
-{"id":"ch09-concept-four","type":"concept","difficulty":"L1","format":"single-choice","prompt":"选Long Call前的四问是什么？","concepts":["selection.four-questions"],"misconceptionsTested":["selection.skip-four-questions"],"choices":[{"id":"a","text":"方向、幅度、时间、IV/事件","correct":true,"feedback":"正确。四问共同定义需要哪类合约暴露。"},{"id":"b","text":"只问QQQ涨不涨","correct":false,"feedback":"方向不足以决定strike、DTE和事件后重定价。","errorTags":["selection.skip-four-questions"]}],"explanation":{"summary":"四问把观点变成可检验的合约需求。","rule":"假设先于合约筛选。","whyItMatters":"跳过幅度和时间常导致方向对仍亏损。"},"remediation":{"variantGroup":"ch09-four","lessonAnchor":"four-questions","requiredVariantCorrect":true}},
-{"id":"ch09-concept-risk","type":"concept","difficulty":"L1","format":"single-choice","prompt":"BTO一张Ask $8.40 Call，忽略费用最大权利金风险？","concepts":["selection.position-size"],"misconceptionsTested":["risk.position-size"],"choices":[{"id":"a","text":"$840","correct":true,"feedback":"正确。$8.40×100是一张最大权利金投入。"},{"id":"b","text":"$8.40","correct":false,"feedback":"每股报价未乘100，无法用于风险预算。","errorTags":["risk.position-size"]}],"explanation":{"summary":"买方有限风险仍必须用实际美元计算。","rule":"最大权利金风险≈Ask×100×张数。","whyItMatters":"有限不等于适合账户。"},"remediation":{"variantGroup":"ch09-risk","lessonAnchor":"risk-budget","requiredVariantCorrect":true}},
-{"id":"ch09-concept-exits","type":"concept","difficulty":"L1","format":"single-choice","prompt":"“CPI前退出”属于哪类退出规则？","concepts":["selection.exit-rules"],"misconceptionsTested":["risk.exit-plan-missing"],"choices":[{"id":"a","text":"事件退出","correct":true,"feedback":"正确。它明确仓位不跨CPI重定价。"},{"id":"b","text":"价格目标","correct":false,"feedback":"规则由事件时间触发，不由价格水平触发。","errorTags":["risk.exit-plan-missing"]}],"explanation":{"summary":"事件退出处理是否跨催化剂。","rule":"四类退出分别记录价格、时间、失效和事件。","whyItMatters":"混在一起会让执行条件含糊。"},"remediation":{"variantGroup":"ch09-exit","lessonAnchor":"exit-plan","requiredVariantCorrect":true}},
-{"id":"ch09-concept-put-short","type":"concept","difficulty":"L1","format":"single-choice","prompt":"Long Put与做空QQQ最关键风险差异？","concepts":["selection.long-put-vs-short"],"misconceptionsTested":["selection.put-short-same"],"choices":[{"id":"a","text":"Put损失上限为权利金且有到期；做空股票上涨亏损理论无上限","correct":true,"feedback":"正确。两者还在Theta、IV、借券和股息上不同。"},{"id":"b","text":"二者风险和现金流完全相同","correct":false,"feedback":"期权有限期限/有限买方损失与股票空头结构明显不同。","errorTags":["selection.put-short-same"]}],"explanation":{"summary":"相同看跌方向不等于相同工具风险。","rule":"比较方向、期限、成本、尾部和融资。","whyItMatters":"工具互换会改变最坏结果。"},"remediation":{"variantGroup":"ch09-tools","lessonAnchor":"put-vs-short","requiredVariantCorrect":true}},
-{"id":"ch09-calc-size","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"风险预算$2,000，每张Call最大风险$650，最多买几张不超预算？","concepts":["selection.position-size"],"misconceptionsTested":["risk.position-size"],"choices":[{"id":"a","text":"3张","correct":true,"feedback":"正确。3×650=$1,950；4张会到$2,600。"},{"id":"b","text":"4张","correct":false,"feedback":"4张超过$2,000预算$600。","errorTags":["risk.position-size"]}],"explanation":{"summary":"张数向下取整而非按愿望四舍五入。","rule":"张数≤floor(预算/每张最大风险)。","whyItMatters":"预算门槛应在下单前生效。"},"remediation":{"variantGroup":"ch09-risk","lessonAnchor":"risk-budget","requiredVariantCorrect":true}},
-{"id":"ch09-calc-breakeven","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"Long $500 Call权利金$12，到期breakeven？","concepts":["selection.probability-limits"],"misconceptionsTested":["selection.breakeven-current"],"choices":[{"id":"a","text":"$512","correct":true,"feedback":"正确。到期需$12内在价值收回权利金。"},{"id":"b","text":"今天QQQ必须先到$512才能平仓盈利","correct":false,"feedback":"$512只约束到期；到期前外在价值可令合约盈利。","errorTags":["selection.breakeven-current"]}],"explanation":{"summary":"$512是到期切片零盈亏点。","rule":"Long Call到期breakeven=strike+premium。","whyItMatters":"不能把它当交易期间硬门槛。"},"remediation":{"variantGroup":"ch09-prob","lessonAnchor":"probability","requiredVariantCorrect":true}},
-{"id":"ch09-calc-stop","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"止损触发$4.00，跳空后首个Bid $3.20，一张可能比触发价少卖多少？","concepts":["selection.stop-order"],"misconceptionsTested":["risk.stop-guarantee"],"choices":[{"id":"a","text":"$80","correct":true,"feedback":"正确。($4.00−$3.20)×100=$80滑点。"},{"id":"b","text":"$0，触发价保证成交","correct":false,"feedback":"止损触发不保证$4成交，跳空后可能面对$3.20。","errorTags":["risk.stop-guarantee"]}],"explanation":{"summary":"触发条件与执行价格不是同一个保证。","rule":"期权止损需压力测试spread与跳空。","whyItMatters":"实际损失可超过计划值。"},"remediation":{"variantGroup":"ch09-exit","lessonAnchor":"exit-plan","requiredVariantCorrect":true}},
-{"id":"ch09-calc-put-risk","type":"calculation","difficulty":"L2","format":"single-choice","prompt":"两张Put各付$6.50，忽略费用最大权利金损失？","concepts":["selection.position-size"],"misconceptionsTested":["risk.position-size"],"choices":[{"id":"a","text":"$1,300","correct":true,"feedback":"正确。6.50×100×2=$1,300。"},{"id":"b","text":"$650","correct":false,"feedback":"只算一张，遗漏第二张。","errorTags":["risk.position-size"]}],"explanation":{"summary":"张数把有限风险从650放大到1300。","rule":"总风险=每股权利金×100×张数。","whyItMatters":"便宜单张仍可因数量超预算。"},"remediation":{"variantGroup":"ch09-risk","lessonAnchor":"risk-budget","requiredVariantCorrect":true}},
-{"id":"ch09-decision-selector","type":"decision","difficulty":"L1","format":"single-choice","prompt":"假设上涨4%、30天、IV稳定、预算$1,200；选择器B匹配且风险$900、spread紧。下一步？","concepts":["selection.strike-expiry"],"misconceptionsTested":["selection.cheapest-contract"],"choices":[{"id":"a","text":"进一步验证B的限价和退出计划，而非因排名直接下单","correct":true,"feedback":"正确。评分说明匹配度，仍需检查可执行报价与四类退出。"},{"id":"b","text":"改买最便宜C，不看其宽spread和strike","correct":false,"feedback":"最低Ask不能替代假设与流动性匹配。","errorTags":["selection.cheapest-contract"]}],"explanation":{"summary":"推荐是研究入口，不是自动交易命令。","rule":"评分后仍通过报价与退出安全门。","whyItMatters":"模型分数不能保证成交或收益。"},"remediation":{"variantGroup":"ch09-selector","lessonAnchor":"contract-selector","requiredVariantCorrect":true}},
-{"id":"ch09-decision-no-trade","type":"decision","difficulty":"L2","format":"single-choice","prompt":"方向选择“不确定”，但某OTM Call只需$80。最佳决策？","concepts":["selection.no-trade","selection.four-questions"],"misconceptionsTested":["selection.force-trade","selection.cheapest-contract"],"choices":[{"id":"a","text":"不交易；便宜不能替代缺失的方向/幅度假设","correct":true,"feedback":"正确。四问第一项未成立，$80只是可损失金额。"},{"id":"b","text":"买入，因为任何低价合约都值得赌一次","correct":false,"feedback":"这把价格低误作正期望，并强迫场景产生交易。","errorTags":["selection.force-trade","selection.cheapest-contract"]}],"explanation":{"summary":"没有可证伪假设时，不交易是完整答案。","rule":"候选必须服务于先写好的四问。","whyItMatters":"强迫交易会把学习系统变成彩票筛选器。"},"remediation":{"variantGroup":"ch09-selector","lessonAnchor":"contract-selector","requiredVariantCorrect":true}},
-{"id":"ch09-decision-dte","type":"decision","difficulty":"L2","format":"single-choice","prompt":"催化剂预计60天后，14D Call评分很低、70D较高。为何不能机械选“常用30-45D”？","concepts":["selection.strike-expiry"],"misconceptionsTested":["selection.universal-dte-delta"],"choices":[{"id":"a","text":"到期应覆盖假设时间并比较成本/IV/退出，不存在普适DTE","correct":true,"feedback":"正确。14D先到期，固定区间也可能不覆盖60天催化剂。"},{"id":"b","text":"所有观点都应买最近到期","correct":false,"feedback":"最近到期可能在假设发生前失效。","errorTags":["selection.universal-dte-delta"]}],"explanation":{"summary":"时间窗口决定候选期限集合。","rule":"用场景比较DTE，不套固定答案。","whyItMatters":"期限错配会让方向观点没有实现机会。"},"remediation":{"variantGroup":"ch09-four","lessonAnchor":"contract-selector","requiredVariantCorrect":true}},
-{"id":"ch09-decision-exit","type":"decision","difficulty":"L3","format":"single-choice","prompt":"买Call理由是FOMC前突破；到事件前未突破且IV已升。最佳处理？","concepts":["selection.exit-rules"],"misconceptionsTested":["risk.exit-plan-missing"],"choices":[{"id":"a","text":"按预设时间/假设/事件规则退出或不跨事件，而非临时改故事","correct":true,"feedback":"正确。突破未发生，且是否承担事件Crush应由入场计划决定。"},{"id":"b","text":"无限期持有，直到价格证明你正确","correct":false,"feedback":"期权有到期和Theta，延长故事不是退出规则。","errorTags":["risk.exit-plan-missing"]}],"explanation":{"summary":"三类退出同时触发：时间、假设失效和事件边界。","rule":"入场前规则优先于亏损后的叙事。","whyItMatters":"临时修改假设会让风险失控。"},"remediation":{"variantGroup":"ch09-exit","lessonAnchor":"exit-plan","requiredVariantCorrect":true}},
-{"id":"ch09-misconception-cheap","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“最便宜OTM Call收益率最高，所以最好。”错在哪？","concepts":["selection.strike-expiry"],"misconceptionsTested":["selection.cheapest-contract"],"choices":[{"id":"a","text":"它可能Delta低、归零风险高、spread宽且需要更大移动","correct":true,"feedback":"正确。低权利金不等于与假设匹配。"},{"id":"b","text":"错在便宜合约绝不会盈利","correct":false,"feedback":"它可能盈利，但不能由低价推出最佳决策。","errorTags":["selection.cheapest-contract"]}],"explanation":{"summary":"收益率上限不是选择器的唯一维度。","rule":"同时评分假设、流动性、风险、期限与退出。","whyItMatters":"彩票式合约常用高百分比掩盖低质量。"},"remediation":{"variantGroup":"ch09-selector","lessonAnchor":"contract-selector","requiredVariantCorrect":true}},
-{"id":"ch09-misconception-stop","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“设了止损，最大损失就被保证。”为什么错？","concepts":["selection.stop-order"],"misconceptionsTested":["risk.stop-guarantee"],"choices":[{"id":"a","text":"触发后仍可能因跳空、spread和流动性以更差价格成交","correct":true,"feedback":"正确。止损是订单机制，不是保险合同。"},{"id":"b","text":"因为止损永远不会触发","correct":false,"feedback":"它可能触发，问题是执行价不受保证。","errorTags":["risk.stop-guarantee"]}],"explanation":{"summary":"计划损失与真实成交间存在执行风险。","rule":"止损需与仓位预算和限价/人工退出方案配合。","whyItMatters":"保证错觉会导致仓位过大。"},"remediation":{"variantGroup":"ch09-exit","lessonAnchor":"exit-plan","requiredVariantCorrect":true}},
-{"id":"ch09-misconception-pop","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“POP 62.4%说明真实胜率精确为62.4%。”如何纠正？","concepts":["selection.probability-limits"],"misconceptionsTested":["selection.pop-certainty"],"choices":[{"id":"a","text":"它依赖模型、IV、分布和成本，精确小数不等于预测精度","correct":true,"feedback":"正确。输入和现实分布变化会改变该估计。"},{"id":"b","text":"应四舍五入成62%，便成为保证","correct":false,"feedback":"减少小数位不会把模型估计变成事实。","errorTags":["selection.pop-certainty"]}],"explanation":{"summary":"显示精度与统计可靠性不同。","rule":"概率指标是条件估计，不是承诺。","whyItMatters":"伪精确会鼓励过度下注。"},"remediation":{"variantGroup":"ch09-prob","lessonAnchor":"probability","requiredVariantCorrect":true}},
-{"id":"ch09-misconception-force","type":"misconception","difficulty":"L3","format":"single-choice","prompt":"预算只能承受$300，但所有匹配候选至少$700。有人建议买更多便宜周度OTM。最佳反驳？","concepts":["selection.no-trade","selection.position-size"],"misconceptionsTested":["selection.force-trade","risk.position-size"],"choices":[{"id":"a","text":"当前没有符合预算与假设的Long合约，应不交易或重新设计，而非降质量凑单","correct":true,"feedback":"正确。风险门槛否决交易，不应靠更差合约绕过。"},{"id":"b","text":"只要分成多张，每张便宜就不会超过总预算","correct":false,"feedback":"总权利金仍相加，多张还可能让总风险更高。","errorTags":["risk.position-size","selection.force-trade"]}],"explanation":{"summary":"预算约束优先于必须参与市场的冲动。","rule":"没有合格候选时输出不交易。","whyItMatters":"用低质量合约绕预算会增加归零与摩擦风险。"},"remediation":{"variantGroup":"ch09-risk","lessonAnchor":"contract-selector","requiredVariantCorrect":true}}
-]}
+{
+  "schemaVersion": "1.0",
+  "chapterId": "09",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "selection.four-questions",
+    "selection.strike-expiry",
+    "selection.position-size",
+    "selection.exit-rules",
+    "selection.stop-order",
+    "selection.no-trade"
+  ],
+  "questions": [
+    {
+      "id": "ch09-concept-four",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "选Long Call前的四问是什么？",
+      "concepts": [
+        "selection.four-questions"
+      ],
+      "misconceptionsTested": [
+        "selection.skip-four-questions"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "方向、幅度、时间、IV/事件",
+          "correct": true,
+          "feedback": "正确。四问共同定义需要哪类合约暴露。"
+        },
+        {
+          "id": "b",
+          "text": "只问QQQ涨不涨",
+          "correct": false,
+          "feedback": "方向不足以决定strike、DTE和事件后重定价。",
+          "errorTags": [
+            "selection.skip-four-questions"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "方向、止损价、目标收益率、最便宜合约",
+          "correct": false,
+          "feedback": "止损和收益率不能替代幅度、时间及IV/事件；这组答案无法定义合约期限和波动暴露。",
+          "errorTags": [
+            "selection.skip-four-questions"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "四问把观点变成可检验的合约需求。",
+        "rule": "假设先于合约筛选。",
+        "whyItMatters": "跳过幅度和时间常导致方向对仍亏损。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-four",
+        "lessonAnchor": "four-questions",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-concept-risk",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "BTO一张Ask $8.40 Call，忽略费用最大权利金风险？",
+      "concepts": [
+        "selection.position-size"
+      ],
+      "misconceptionsTested": [
+        "risk.position-size"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$840",
+          "correct": true,
+          "feedback": "正确。$8.40×100是一张最大权利金投入。"
+        },
+        {
+          "id": "b",
+          "text": "$8.40",
+          "correct": false,
+          "feedback": "每股报价未乘100，无法用于风险预算。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$1,680，因为Call最多控制200股",
+          "correct": false,
+          "feedback": "题目是一张合约，只对应100股；$8.40×100=$840，不应擅自按两张计算。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "买方有限风险仍必须用实际美元计算。",
+        "rule": "最大权利金风险≈Ask×100×张数。",
+        "whyItMatters": "有限不等于适合账户。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-risk",
+        "lessonAnchor": "risk-budget",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-concept-exits",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“CPI前退出”属于哪类退出规则？",
+      "concepts": [
+        "selection.exit-rules"
+      ],
+      "misconceptionsTested": [
+        "risk.exit-plan-missing"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "事件退出",
+          "correct": true,
+          "feedback": "正确。它明确仓位不跨CPI重定价。"
+        },
+        {
+          "id": "b",
+          "text": "价格目标",
+          "correct": false,
+          "feedback": "规则由事件时间触发，不由价格水平触发。",
+          "errorTags": [
+            "risk.exit-plan-missing"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "假设失效，因为任何预定日期都表示观点错误",
+          "correct": false,
+          "feedback": "“CPI前”按事件日历触发；只有支持观点的事实被否定才属于假设失效。",
+          "errorTags": [
+            "risk.exit-plan-missing"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "事件退出处理是否跨催化剂。",
+        "rule": "四类退出分别记录价格、时间、失效和事件。",
+        "whyItMatters": "混在一起会让执行条件含糊。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-exit",
+        "lessonAnchor": "exit-plan",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-concept-put-short",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Long Put与做空QQQ最关键风险差异？",
+      "concepts": [
+        "selection.long-put-vs-short"
+      ],
+      "misconceptionsTested": [
+        "selection.put-short-same"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "Put损失上限为权利金且有到期；做空股票上涨亏损理论无上限",
+          "correct": true,
+          "feedback": "正确。两者还在Theta、IV、借券和股息上不同。"
+        },
+        {
+          "id": "b",
+          "text": "二者风险和现金流完全相同",
+          "correct": false,
+          "feedback": "期权有限期限/有限买方损失与股票空头结构明显不同。",
+          "errorTags": [
+            "selection.put-short-same"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Long Put与做空都没有期限，只是保证金不同",
+          "correct": false,
+          "feedback": "Put有明确到期日并受Theta/IV影响；做空QQQ没有期权到期，但有借券与股息义务。",
+          "errorTags": [
+            "selection.put-short-same"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "相同看跌方向不等于相同工具风险。",
+        "rule": "比较方向、期限、成本、尾部和融资。",
+        "whyItMatters": "工具互换会改变最坏结果。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-tools",
+        "lessonAnchor": "put-vs-short",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-calc-size",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "风险预算$2,000，每张Call最大风险$650，最多买几张不超预算？",
+      "concepts": [
+        "selection.position-size"
+      ],
+      "misconceptionsTested": [
+        "risk.position-size"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "3张",
+          "correct": true,
+          "feedback": "正确。3×650=$1,950；4张会到$2,600。"
+        },
+        {
+          "id": "b",
+          "text": "4张",
+          "correct": false,
+          "feedback": "4张超过$2,000预算$600。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "2张，因为风险预算必须至少留出一整张的空余",
+          "correct": false,
+          "feedback": "预算规则要求不超过$2,000；3张为$1,950仍合规，不必任意再减一张。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "张数向下取整而非按愿望四舍五入。",
+        "rule": "张数≤floor(预算/每张最大风险)。",
+        "whyItMatters": "预算门槛应在下单前生效。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-risk",
+        "lessonAnchor": "risk-budget",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-calc-breakeven",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Long $500 Call权利金$12，到期breakeven？",
+      "concepts": [
+        "selection.probability-limits"
+      ],
+      "misconceptionsTested": [
+        "selection.breakeven-current"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$512",
+          "correct": true,
+          "feedback": "正确。到期需$12内在价值收回权利金。"
+        },
+        {
+          "id": "b",
+          "text": "今天QQQ必须先到$512才能平仓盈利",
+          "correct": false,
+          "feedback": "$512只约束到期；到期前外在价值可令合约盈利。",
+          "errorTags": [
+            "selection.breakeven-current"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$488，因为应从strike减去Call权利金",
+          "correct": false,
+          "feedback": "Long Call到期需向上覆盖$12权利金，应为$500+$12；减法适用于不同结构而非本题。",
+          "errorTags": [
+            "selection.breakeven-current"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "$512是到期切片零盈亏点。",
+        "rule": "Long Call到期breakeven=strike+premium。",
+        "whyItMatters": "不能把它当交易期间硬门槛。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-prob",
+        "lessonAnchor": "probability",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-calc-stop",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "止损触发$4.00，跳空后首个Bid $3.20，一张可能比触发价少卖多少？",
+      "concepts": [
+        "selection.stop-order"
+      ],
+      "misconceptionsTested": [
+        "risk.stop-guarantee"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$80",
+          "correct": true,
+          "feedback": "正确。($4.00−$3.20)×100=$80滑点。"
+        },
+        {
+          "id": "b",
+          "text": "$0，触发价保证成交",
+          "correct": false,
+          "feedback": "止损触发不保证$4成交，跳空后可能面对$3.20。",
+          "errorTags": [
+            "risk.stop-guarantee"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$800，因为$4.00与$3.20应先乘100再相减一次",
+          "correct": false,
+          "feedback": "价差是每股$0.80，乘100后为$80；$800把小数位又放大了十倍。",
+          "errorTags": [
+            "risk.stop-guarantee"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "触发条件与执行价格不是同一个保证。",
+        "rule": "期权止损需压力测试spread与跳空。",
+        "whyItMatters": "实际损失可超过计划值。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-exit",
+        "lessonAnchor": "exit-plan",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-calc-put-risk",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "两张Put各付$6.50，忽略费用最大权利金损失？",
+      "concepts": [
+        "selection.position-size"
+      ],
+      "misconceptionsTested": [
+        "risk.position-size"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$1,300",
+          "correct": true,
+          "feedback": "正确。6.50×100×2=$1,300。"
+        },
+        {
+          "id": "b",
+          "text": "$650",
+          "correct": false,
+          "feedback": "只算一张，遗漏第二张。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$13，因为两张只需把每股权利金相加",
+          "correct": false,
+          "feedback": "$6.50+$6.50=$13仍是每股报价口径；总风险还需乘100得到$1,300。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "张数把有限风险从650放大到1300。",
+        "rule": "总风险=每股权利金×100×张数。",
+        "whyItMatters": "便宜单张仍可因数量超预算。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-risk",
+        "lessonAnchor": "risk-budget",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-decision-selector",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "假设上涨4%、30天、IV稳定、预算$1,200；选择器B匹配且风险$900、spread紧。下一步？",
+      "concepts": [
+        "selection.strike-expiry"
+      ],
+      "misconceptionsTested": [
+        "selection.cheapest-contract"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "进一步验证B的限价和退出计划，而非因排名直接下单",
+          "correct": true,
+          "feedback": "正确。评分说明匹配度，仍需检查可执行报价与四类退出。"
+        },
+        {
+          "id": "b",
+          "text": "改买最便宜C，不看其宽spread和strike",
+          "correct": false,
+          "feedback": "最低Ask不能替代假设与流动性匹配。",
+          "errorTags": [
+            "selection.cheapest-contract"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "直接买B，因为评分最高已经证明会盈利",
+          "correct": false,
+          "feedback": "B的匹配与$900预算只支持进一步研究；评分不保证方向、IV或实际成交结果。",
+          "errorTags": [
+            "selection.skip-four-questions"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "推荐是研究入口，不是自动交易命令。",
+        "rule": "评分后仍通过报价与退出安全门。",
+        "whyItMatters": "模型分数不能保证成交或收益。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-selector",
+        "lessonAnchor": "contract-selector",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-decision-no-trade",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "方向选择“不确定”，但某OTM Call只需$80。最佳决策？",
+      "concepts": [
+        "selection.no-trade",
+        "selection.four-questions"
+      ],
+      "misconceptionsTested": [
+        "selection.force-trade",
+        "selection.cheapest-contract"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不交易；便宜不能替代缺失的方向/幅度假设",
+          "correct": true,
+          "feedback": "正确。四问第一项未成立，$80只是可损失金额。"
+        },
+        {
+          "id": "b",
+          "text": "买入，因为任何低价合约都值得赌一次",
+          "correct": false,
+          "feedback": "这把价格低误作正期望，并强迫场景产生交易。",
+          "errorTags": [
+            "selection.force-trade",
+            "selection.cheapest-contract"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "改买$80 Put和Call各一张，用双向仓位补足方向不确定",
+          "correct": false,
+          "feedback": "同时买两边仍是主动波动率交易，需要幅度、时间和IV假设；不能用两张便宜合约绕过四问。",
+          "errorTags": [
+            "selection.force-trade"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "没有可证伪假设时，不交易是完整答案。",
+        "rule": "候选必须服务于先写好的四问。",
+        "whyItMatters": "强迫交易会把学习系统变成彩票筛选器。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-selector",
+        "lessonAnchor": "contract-selector",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-decision-dte",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "催化剂预计60天后，14D Call评分很低、70D较高。为何不能机械选“常用30-45D”？",
+      "concepts": [
+        "selection.strike-expiry"
+      ],
+      "misconceptionsTested": [
+        "selection.universal-dte-delta"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "到期应覆盖假设时间并比较成本/IV/退出，不存在普适DTE",
+          "correct": true,
+          "feedback": "正确。14D先到期，固定区间也可能不覆盖60天催化剂。"
+        },
+        {
+          "id": "b",
+          "text": "所有观点都应买最近到期",
+          "correct": false,
+          "feedback": "最近到期可能在假设发生前失效。",
+          "errorTags": [
+            "selection.universal-dte-delta"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "选70D只因为期限越长盈利概率必然越高",
+          "correct": false,
+          "feedback": "70D的优势是覆盖60天催化剂，不代表期限越长必然更盈利；成本、IV和退出仍需比较。",
+          "errorTags": [
+            "selection.universal-dte-delta"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "时间窗口决定候选期限集合。",
+        "rule": "用场景比较DTE，不套固定答案。",
+        "whyItMatters": "期限错配会让方向观点没有实现机会。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-four",
+        "lessonAnchor": "contract-selector",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-decision-exit",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "买Call理由是FOMC前突破；到事件前未突破且IV已升。最佳处理？",
+      "concepts": [
+        "selection.exit-rules"
+      ],
+      "misconceptionsTested": [
+        "risk.exit-plan-missing"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "按预设时间/假设/事件规则退出或不跨事件，而非临时改故事",
+          "correct": true,
+          "feedback": "正确。突破未发生，且是否承担事件Crush应由入场计划决定。"
+        },
+        {
+          "id": "b",
+          "text": "无限期持有，直到价格证明你正确",
+          "correct": false,
+          "feedback": "期权有到期和Theta，延长故事不是退出规则。",
+          "errorTags": [
+            "risk.exit-plan-missing"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "继续持有到FOMC后，因为IV上升已经验证上涨假设",
+          "correct": false,
+          "feedback": "IV上升不等于QQQ突破；题设的方向触发未发生，不能用波动率变化替换原假设。",
+          "errorTags": [
+            "risk.exit-plan-missing"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "三类退出同时触发：时间、假设失效和事件边界。",
+        "rule": "入场前规则优先于亏损后的叙事。",
+        "whyItMatters": "临时修改假设会让风险失控。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-exit",
+        "lessonAnchor": "exit-plan",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-misconception-cheap",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“最便宜OTM Call收益率最高，所以最好。”错在哪？",
+      "concepts": [
+        "selection.strike-expiry"
+      ],
+      "misconceptionsTested": [
+        "selection.cheapest-contract"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "它可能Delta低、归零风险高、spread宽且需要更大移动",
+          "correct": true,
+          "feedback": "正确。低权利金不等于与假设匹配。"
+        },
+        {
+          "id": "b",
+          "text": "错在便宜合约绝不会盈利",
+          "correct": false,
+          "feedback": "它可能盈利，但不能由低价推出最佳决策。",
+          "errorTags": [
+            "selection.cheapest-contract"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "唯一问题是OTM Call的最大亏损没有上限",
+          "correct": false,
+          "feedback": "买方最大损失仍限于权利金；真实误区是把低价格直接推导为最佳匹配和最高质量。",
+          "errorTags": [
+            "selection.cheapest-contract"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "收益率上限不是选择器的唯一维度。",
+        "rule": "同时评分假设、流动性、风险、期限与退出。",
+        "whyItMatters": "彩票式合约常用高百分比掩盖低质量。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-selector",
+        "lessonAnchor": "contract-selector",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-misconception-stop",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“设了止损，最大损失就被保证。”为什么错？",
+      "concepts": [
+        "selection.stop-order"
+      ],
+      "misconceptionsTested": [
+        "risk.stop-guarantee"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "触发后仍可能因跳空、spread和流动性以更差价格成交",
+          "correct": true,
+          "feedback": "正确。止损是订单机制，不是保险合同。"
+        },
+        {
+          "id": "b",
+          "text": "因为止损永远不会触发",
+          "correct": false,
+          "feedback": "它可能触发，问题是执行价不受保证。",
+          "errorTags": [
+            "risk.stop-guarantee"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要把止损改成限价止损，就能同时保证触发和成交",
+          "correct": false,
+          "feedback": "止损限价可能避免过差价格，却可能跳空后完全不成交；无法同时保证价格与执行。",
+          "errorTags": [
+            "risk.stop-guarantee"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "计划损失与真实成交间存在执行风险。",
+        "rule": "止损需与仓位预算和限价/人工退出方案配合。",
+        "whyItMatters": "保证错觉会导致仓位过大。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-exit",
+        "lessonAnchor": "exit-plan",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-misconception-pop",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“POP 62.4%说明真实胜率精确为62.4%。”如何纠正？",
+      "concepts": [
+        "selection.probability-limits"
+      ],
+      "misconceptionsTested": [
+        "selection.pop-certainty"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "它依赖模型、IV、分布和成本，精确小数不等于预测精度",
+          "correct": true,
+          "feedback": "正确。输入和现实分布变化会改变该估计。"
+        },
+        {
+          "id": "b",
+          "text": "应四舍五入成62%，便成为保证",
+          "correct": false,
+          "feedback": "减少小数位不会把模型估计变成事实。",
+          "errorTags": [
+            "selection.pop-certainty"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "62.4%只在到期前恒定，事件后才会变化",
+          "correct": false,
+          "feedback": "POP会随价格、时间、IV和模型输入持续变化，不是直到事件后才更新的常数。",
+          "errorTags": [
+            "selection.pop-certainty"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "显示精度与统计可靠性不同。",
+        "rule": "概率指标是条件估计，不是承诺。",
+        "whyItMatters": "伪精确会鼓励过度下注。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-prob",
+        "lessonAnchor": "probability",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch09-misconception-force",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "预算只能承受$300，但所有匹配候选至少$700。有人建议买更多便宜周度OTM。最佳反驳？",
+      "concepts": [
+        "selection.no-trade",
+        "selection.position-size"
+      ],
+      "misconceptionsTested": [
+        "selection.force-trade",
+        "risk.position-size"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "当前没有符合预算与假设的Long合约，应不交易或重新设计，而非降质量凑单",
+          "correct": true,
+          "feedback": "正确。风险门槛否决交易，不应靠更差合约绕过。"
+        },
+        {
+          "id": "b",
+          "text": "只要分成多张，每张便宜就不会超过总预算",
+          "correct": false,
+          "feedback": "总权利金仍相加，多张还可能让总风险更高。",
+          "errorTags": [
+            "risk.position-size",
+            "selection.force-trade"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "把$700合约分七次买入，每次$100就符合$300风险预算",
+          "correct": false,
+          "feedback": "分批不改变累计最大权利金风险；买满一张仍可能损失$700，超过$300预算。",
+          "errorTags": [
+            "risk.position-size"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "预算约束优先于必须参与市场的冲动。",
+        "rule": "没有合格候选时输出不交易。",
+        "whyItMatters": "用低质量合约绕预算会增加归零与摩擦风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch09-risk",
+        "lessonAnchor": "contract-selector",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}

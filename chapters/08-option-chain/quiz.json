@@ -1,18 +1,803 @@
-{"schemaVersion":"1.0","chapterId":"08","questionBankVersion":"2026.1","criticalConcepts":["chain.quote-fields","chain.volume-oi","chain.timestamps","chain.contract-symbol","chain.liquidity","orders.four-actions","risk.pretrade-gate"],"questions":[
-{"id":"ch08-concept-last","type":"concept","difficulty":"L1","format":"single-choice","prompt":"B行Last 3.75来自42分钟前，当前Bid/Ask 2.10/3.80。应怎样使用Last？","concepts":["chain.quote-fields"],"misconceptionsTested":["chain.last-as-live"],"choices":[{"id":"a","text":"视为陈旧历史成交，当前可执行性应看新报价","correct":true,"feedback":"正确。42分钟前的3.75不能覆盖当前2.10/3.80市场。"},{"id":"b","text":"把3.75当成现在保证成交价","correct":false,"feedback":"Last没有时效和方向保证，当前宽价差更不能这样使用。","errorTags":["chain.last-as-live"]}],"explanation":{"summary":"B的Last与当前报价相隔42分钟，信息已失配。","rule":"Last必须连同成交时间、Bid/Ask和方向读取。","whyItMatters":"陈旧成交会虚构不存在的退出价格。"},"remediation":{"variantGroup":"ch08-quotes","lessonAnchor":"quote-fields","requiredVariantCorrect":true}},
-{"id":"ch08-concept-mid","type":"concept","difficulty":"L1","format":"single-choice","prompt":"Bid 10.10、Ask 10.30时Mid 10.20代表什么？","concepts":["chain.quote-fields"],"misconceptionsTested":["chain.mid-guaranteed"],"choices":[{"id":"a","text":"报价中点参考，不保证10.20成交","correct":true,"feedback":"正确。10.20只是算术中点，限价能否成交取决于市场。"},{"id":"b","text":"交易所必须按10.20执行","correct":false,"feedback":"Bid/Ask之间没有强制Mid成交规则。","errorTags":["chain.mid-guaranteed"]}],"explanation":{"summary":"Mid便于估值，却不是订单承诺。","rule":"买入面对Ask、卖出面对Bid，Mid只作参考。","whyItMatters":"用Mid记账会高估可实现价格。"},"remediation":{"variantGroup":"ch08-quotes","lessonAnchor":"quote-fields","requiredVariantCorrect":true}},
-{"id":"ch08-concept-volume","type":"concept","difficulty":"L1","format":"single-choice","prompt":"D行Volume 4200、OI 35能直接证明市场看多吗？","concepts":["chain.volume-oi"],"misconceptionsTested":["chain.volume-oi-direction"],"choices":[{"id":"a","text":"不能；成交含买卖双方，也不知道开仓/平仓净意图","correct":true,"feedback":"正确。4200成交量与35滞后OI不提供单向情绪结论。"},{"id":"b","text":"能；高Volume必然全部是买入开仓","correct":false,"feedback":"每笔交易都有双方，且订单动作未知。","errorTags":["chain.volume-oi-direction"]}],"explanation":{"summary":"高Volume低OI是统计现象，不是方向标签。","rule":"Volume/OI都不能单独推断多空。","whyItMatters":"方向误读会把流动性数据变成伪信号。"},"remediation":{"variantGroup":"ch08-volume","lessonAnchor":"quote-fields","requiredVariantCorrect":true}},
-{"id":"ch08-concept-orders","type":"concept","difficulty":"L1","format":"single-choice","prompt":"已有Short Call，要关闭义务应使用什么？","concepts":["orders.four-actions"],"misconceptionsTested":["orders.open-close"],"choices":[{"id":"a","text":"BTC 买入平仓","correct":true,"feedback":"正确。买回现有Short Call后，空头合约义务结束。"},{"id":"b","text":"BTO 买入开仓","correct":false,"feedback":"BTO建立新的Long，不是明确关闭Short的动作。","errorTags":["orders.open-close"]}],"explanation":{"summary":"Short用Buy to Close结束。","rule":"BTO/STO建仓，STC/BTC平仓。","whyItMatters":"Open/Close下错会意外增加持仓。"},"remediation":{"variantGroup":"ch08-orders","lessonAnchor":"orders","requiredVariantCorrect":true}},
-{"id":"ch08-calc-spread","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"Bid 2.10、Ask 3.80，spread是多少？","concepts":["chain.quote-fields"],"misconceptionsTested":["costs.bid-ask"],"choices":[{"id":"a","text":"$1.70","correct":true,"feedback":"正确。3.80−2.10=$1.70，且相对Mid比例很大。"},{"id":"b","text":"$5.90","correct":false,"feedback":"这是错误相加；spread使用Ask减Bid。","errorTags":["costs.bid-ask"]}],"explanation":{"summary":"B行绝对价差为$1.70。","rule":"Spread=Ask−Bid。","whyItMatters":"宽价差会显著提高进出成本。"},"remediation":{"variantGroup":"ch08-quotes","lessonAnchor":"chain-simulator","requiredVariantCorrect":true}},
-{"id":"ch08-calc-risk","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"以Ask $10.30 BTO一张Call，忽略费用最大权利金风险？","concepts":["risk.pretrade-gate"],"misconceptionsTested":["contract.multiplier"],"choices":[{"id":"a","text":"$1,030","correct":true,"feedback":"正确。$10.30×100=$1,030。"},{"id":"b","text":"$10.30","correct":false,"feedback":"这是每股报价，漏乘标准合约100。","errorTags":["contract.multiplier"]}],"explanation":{"summary":"一张合约把10.30报价转成1030美元风险。","rule":"Long最大权利金风险≈Ask×100。","whyItMatters":"安全门必须使用实际美元金额。"},"remediation":{"variantGroup":"ch08-risk","lessonAnchor":"safety-gate","requiredVariantCorrect":true}},
-{"id":"ch08-calc-symbol","type":"calculation","difficulty":"L1","format":"single-choice","prompt":"QQQ 260918 C 00500000中的00500000表示什么？","concepts":["chain.contract-symbol"],"misconceptionsTested":["chain.symbol-misread"],"choices":[{"id":"a","text":"$500 strike（按符号编码小数位）","correct":true,"feedback":"正确。该字段编码500.000执行价。"},{"id":"b","text":"期权权利金$500,000","correct":false,"feedback":"它是strike编码，不是市场权利金。","errorTags":["chain.symbol-misread"]}],"explanation":{"summary":"符号尾部编码执行价而非报价。","rule":"解析顺序为标的、日期、C/P、strike。","whyItMatters":"误读会下到错误合约。"},"remediation":{"variantGroup":"ch08-symbol","lessonAnchor":"contract-symbol","requiredVariantCorrect":true}},
-{"id":"ch08-calc-dte","type":"calculation","difficulty":"L2","format":"single-choice","prompt":"同一快照中9月18日为29DTE，9月25日应比它多多少天？","concepts":["chain.expiration-dte"],"misconceptionsTested":["contract.expiration"],"choices":[{"id":"a","text":"7天，即36DTE","correct":true,"feedback":"正确。两个expiry相差一周。"},{"id":"b","text":"仍是29DTE","correct":false,"feedback":"不同到期日不能共用同一DTE。","errorTags":["contract.expiration"]}],"explanation":{"summary":"9月25日相对9月18日晚7天。","rule":"DTE按as-of到完整expiry计算。","whyItMatters":"选错一周会改变Theta和事件覆盖。"},"remediation":{"variantGroup":"ch08-symbol","lessonAnchor":"contract-symbol","requiredVariantCorrect":true}},
-{"id":"ch08-decision-best","type":"decision","difficulty":"L1","format":"single-choice","prompt":"目标买29D $500 Call，A与B中哪张可交易性更好？","concepts":["chain.liquidity"],"misconceptionsTested":["chain.cheap-is-liquid"],"choices":[{"id":"a","text":"A：方向/strike匹配，价差紧、报价新、统计充足","correct":true,"feedback":"正确。A的10.10/10.30与1分钟Last比B更均衡。"},{"id":"b","text":"B：Ask最低所以必然最好","correct":false,"feedback":"B是$520且spread $1.70、Last陈旧，便宜来自不同风险结构。","errorTags":["chain.cheap-is-liquid"]}],"explanation":{"summary":"A在同目标下兼顾合约匹配与退出条件。","rule":"可交易性不能按最低Ask单指标排序。","whyItMatters":"最便宜OTM常隐藏低Delta和高摩擦。"},"remediation":{"variantGroup":"ch08-liquidity","lessonAnchor":"chain-simulator","requiredVariantCorrect":true}},
-{"id":"ch08-decision-zero-volume","type":"decision","difficulty":"L2","format":"single-choice","prompt":"C行Volume 0但Bid/Ask 11.00/11.25、OI 3100。能否仅凭Volume判定不可交易？","concepts":["chain.liquidity"],"misconceptionsTested":["chain.zero-volume"],"choices":[{"id":"a","text":"不能；双边报价仍可评估，需结合尺寸和实际限价反馈","correct":true,"feedback":"正确。零当日成交不抹去当前紧密报价。"},{"id":"b","text":"能；Volume 0必然没有任何买卖方","correct":false,"feedback":"当前Bid/Ask本身就显示有报价方。","errorTags":["chain.zero-volume"]}],"explanation":{"summary":"C说明Volume不是流动性的唯一维度。","rule":"联合查看报价宽度、尺寸、时效、OI与订单反馈。","whyItMatters":"单看Volume会错误淘汰可交易合约。"},"remediation":{"variantGroup":"ch08-volume","lessonAnchor":"chain-simulator","requiredVariantCorrect":true}},
-{"id":"ch08-decision-insufficient","type":"decision","difficulty":"L2","format":"single-choice","prompt":"只给出某合约OI 10,000，能否判断现在可按合理价格买入？","concepts":["chain.liquidity","chain.timestamps"],"misconceptionsTested":["chain.oi-realtime"],"choices":[{"id":"a","text":"信息不足；还需当前Bid/Ask、尺寸、时间戳与延迟状态","correct":true,"feedback":"正确。OI是滞后存量，不能替代当前可执行报价。"},{"id":"b","text":"可以；OI过万保证Mid成交","correct":false,"feedback":"高OI既不保证当前报价，也不保证Mid。","errorTags":["chain.oi-realtime","chain.mid-guaranteed"]}],"explanation":{"summary":"仅有OI无法回答当前成交质量。","rule":"交易判断需要实时性与双边报价证据。","whyItMatters":"这是本章典型“需要更多数据”场景。"},"remediation":{"variantGroup":"ch08-liquidity","lessonAnchor":"chain-simulator","requiredVariantCorrect":true}},
-{"id":"ch08-decision-expiry-plan","type":"decision","difficulty":"L3","format":"single-choice","prompt":"Call临近到期且账户买不起100股，最佳计划？","concepts":["risk.pretrade-gate"],"misconceptionsTested":["risk.no-expiry-plan"],"choices":[{"id":"a","text":"提前确认券商规则并在截止前主动平仓或安排资金","correct":true,"feedback":"正确。资金不足时不能把自动行权当无条件解决方案。"},{"id":"b","text":"不处理，券商必然以最佳价替你平仓","correct":false,"feedback":"券商处置不保证最佳价或固定路径。","errorTags":["risk.no-expiry-plan"]}],"explanation":{"summary":"到期计划必须在资金问题发生前完成。","rule":"安全门要求明确关闭、行权或指派路径。","whyItMatters":"被动等待可能产生意外股票与强平。"},"remediation":{"variantGroup":"ch08-risk","lessonAnchor":"safety-gate","requiredVariantCorrect":true}},
-{"id":"ch08-misconception-hours","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“QQQ股票能盘前盘后，所以所有QQQ期权也能完整交易。”错在哪？","concepts":["chain.market-hours-permissions"],"misconceptionsTested":["chain.hours-guarantee"],"choices":[{"id":"a","text":"期权时段不同，延长安排取决于产品、交易所和券商","correct":true,"feedback":"正确。不能把股票时段直接复制给期权。"},{"id":"b","text":"错在QQQ股票也从不盘前盘后交易","correct":false,"feedback":"问题不是股票，而是两类市场时段不能类推。","errorTags":["chain.hours-guarantee"]}],"explanation":{"summary":"标的可交易不等于其期权同步开放。","rule":"每次核对具体合约和券商时段。","whyItMatters":"错误时段假设会让退出计划失效。"},"remediation":{"variantGroup":"ch08-access","lessonAnchor":"market-access","requiredVariantCorrect":true}},
-{"id":"ch08-misconception-permission","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“所有券商Level 2都允许完全相同策略。”为什么错？","concepts":["chain.market-hours-permissions"],"misconceptionsTested":["chain.permission-level"],"choices":[{"id":"a","text":"权限名称和策略映射由券商定义，不能写死统一等级","correct":true,"feedback":"正确。应理解风险分级原因并核对实际券商。"},{"id":"b","text":"因为期权交易从不需要权限","correct":false,"feedback":"券商通常会按风险与账户条件审批。","errorTags":["chain.permission-level"]}],"explanation":{"summary":"等级数字不是跨券商标准协议。","rule":"讨论风险类别，不把Level名称当统一事实。","whyItMatters":"错误权限假设会阻断执行或掩盖风险。"},"remediation":{"variantGroup":"ch08-access","lessonAnchor":"market-access","requiredVariantCorrect":true}},
-{"id":"ch08-misconception-timestamp","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“页面有会跳动的价格，所以一定实时。”如何纠正？","concepts":["chain.timestamps"],"misconceptionsTested":["chain.timestamp-missing"],"choices":[{"id":"a","text":"动画不证明数据实时，必须看来源、as-of和延迟标识","correct":true,"feedback":"正确。静态模拟也能跳动，真实性来自元数据。"},{"id":"b","text":"只要Last更新过一次就永久实时","correct":false,"feedback":"一次更新不能证明持续时效。","errorTags":["chain.timestamp-missing"]}],"explanation":{"summary":"界面行为与数据时效是两件事。","rule":"任何报价都附来源、时间戳和状态。","whyItMatters":"伪实时会诱导用陈旧价决策。"},"remediation":{"variantGroup":"ch08-data","lessonAnchor":"data-labels","requiredVariantCorrect":true}},
-{"id":"ch08-misconception-cheap","type":"misconception","difficulty":"L3","format":"single-choice","prompt":"“B行Ask $3.80比A $10.30便宜，所以风险回报一定更好。”最佳反驳？","concepts":["chain.liquidity","risk.pretrade-gate"],"misconceptionsTested":["chain.cheap-is-liquid"],"choices":[{"id":"a","text":"B的strike、Delta、spread和时效都不同，价格低不能单独比较质量","correct":true,"feedback":"正确。B是更虚值且摩擦更高，不是A的折价版本。"},{"id":"b","text":"任何更便宜期权都应买更多张","correct":false,"feedback":"多买会放大总权利金风险，且未改善合约匹配。","errorTags":["chain.cheap-is-liquid"]}],"explanation":{"summary":"最低权利金不等于最低风险或最佳可交易性。","rule":"先匹配假设，再评估报价和总美元风险。","whyItMatters":"便宜彩票式选择容易忽略归零概率与滑点。"},"remediation":{"variantGroup":"ch08-data","lessonAnchor":"chain-simulator","requiredVariantCorrect":true}}
-]}
+{
+  "schemaVersion": "1.0",
+  "chapterId": "08",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "chain.quote-fields",
+    "chain.volume-oi",
+    "chain.timestamps",
+    "chain.contract-symbol",
+    "chain.liquidity",
+    "orders.four-actions",
+    "risk.pretrade-gate"
+  ],
+  "questions": [
+    {
+      "id": "ch08-concept-last",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "B行Last 3.75来自42分钟前，当前Bid/Ask 2.10/3.80。应怎样使用Last？",
+      "concepts": [
+        "chain.quote-fields"
+      ],
+      "misconceptionsTested": [
+        "chain.last-as-live"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "视为陈旧历史成交，当前可执行性应看新报价",
+          "correct": true,
+          "feedback": "正确。42分钟前的3.75不能覆盖当前2.10/3.80市场。"
+        },
+        {
+          "id": "b",
+          "text": "把3.75当成现在保证成交价",
+          "correct": false,
+          "feedback": "Last没有时效和方向保证，当前宽价差更不能这样使用。",
+          "errorTags": [
+            "chain.last-as-live"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "把3.75与当前Mid 2.95平均，作为可靠限价",
+          "correct": false,
+          "feedback": "42分钟前的Last不应参与当前Mid计算；当前2.10/3.80已给出不同的可执行区间。",
+          "errorTags": [
+            "chain.last-as-live"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "B的Last与当前报价相隔42分钟，信息已失配。",
+        "rule": "Last必须连同成交时间、Bid/Ask和方向读取。",
+        "whyItMatters": "陈旧成交会虚构不存在的退出价格。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-quotes",
+        "lessonAnchor": "quote-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-concept-mid",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Bid 10.10、Ask 10.30时Mid 10.20代表什么？",
+      "concepts": [
+        "chain.quote-fields"
+      ],
+      "misconceptionsTested": [
+        "chain.mid-guaranteed"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "报价中点参考，不保证10.20成交",
+          "correct": true,
+          "feedback": "正确。10.20只是算术中点，限价能否成交取决于市场。"
+        },
+        {
+          "id": "b",
+          "text": "交易所必须按10.20执行",
+          "correct": false,
+          "feedback": "Bid/Ask之间没有强制Mid成交规则。",
+          "errorTags": [
+            "chain.mid-guaranteed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "买单通常可保证在10.20或更低成交",
+          "correct": false,
+          "feedback": "10.20只是10.10与10.30的算术中点；是否成交取决于卖方和队列，不保证买单价格。",
+          "errorTags": [
+            "chain.mid-guaranteed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Mid便于估值，却不是订单承诺。",
+        "rule": "买入面对Ask、卖出面对Bid，Mid只作参考。",
+        "whyItMatters": "用Mid记账会高估可实现价格。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-quotes",
+        "lessonAnchor": "quote-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-concept-volume",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "D行Volume 4200、OI 35能直接证明市场看多吗？",
+      "concepts": [
+        "chain.volume-oi"
+      ],
+      "misconceptionsTested": [
+        "chain.volume-oi-direction"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不能；成交含买卖双方，也不知道开仓/平仓净意图",
+          "correct": true,
+          "feedback": "正确。4200成交量与35滞后OI不提供单向情绪结论。"
+        },
+        {
+          "id": "b",
+          "text": "能；高Volume必然全部是买入开仓",
+          "correct": false,
+          "feedback": "每笔交易都有双方，且订单动作未知。",
+          "errorTags": [
+            "chain.volume-oi-direction"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "高Volume只证明今天成交活跃，可忽略OI与spread",
+          "correct": false,
+          "feedback": "4200笔当日成交不说明方向，也不能替代OI、spread和报价时间等可交易性检查。",
+          "errorTags": [
+            "chain.volume-oi-direction"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "高Volume低OI是统计现象，不是方向标签。",
+        "rule": "Volume/OI都不能单独推断多空。",
+        "whyItMatters": "方向误读会把流动性数据变成伪信号。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-volume",
+        "lessonAnchor": "quote-fields",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-concept-orders",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "已有Short Call，要关闭义务应使用什么？",
+      "concepts": [
+        "orders.four-actions"
+      ],
+      "misconceptionsTested": [
+        "orders.open-close"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "BTC 买入平仓",
+          "correct": true,
+          "feedback": "正确。买回现有Short Call后，空头合约义务结束。"
+        },
+        {
+          "id": "b",
+          "text": "BTO 买入开仓",
+          "correct": false,
+          "feedback": "BTO建立新的Long，不是明确关闭Short的动作。",
+          "errorTags": [
+            "orders.open-close"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "用STC，因为任何卖出订单都能关闭Short Call",
+          "correct": false,
+          "feedback": "Short Call是卖出开仓形成，关闭必须买回即BTC；STC用于关闭long仓位。",
+          "errorTags": [
+            "orders.open-close"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Short用Buy to Close结束。",
+        "rule": "BTO/STO建仓，STC/BTC平仓。",
+        "whyItMatters": "Open/Close下错会意外增加持仓。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-orders",
+        "lessonAnchor": "orders",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-calc-spread",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Bid 2.10、Ask 3.80，spread是多少？",
+      "concepts": [
+        "chain.quote-fields"
+      ],
+      "misconceptionsTested": [
+        "costs.bid-ask"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$1.70",
+          "correct": true,
+          "feedback": "正确。3.80−2.10=$1.70，且相对Mid比例很大。"
+        },
+        {
+          "id": "b",
+          "text": "$5.90",
+          "correct": false,
+          "feedback": "这是错误相加；spread使用Ask减Bid。",
+          "errorTags": [
+            "costs.bid-ask"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$2.95，因为它是Bid与Ask的平均值",
+          "correct": false,
+          "feedback": "$2.95是Mid；spread必须用$3.80−$2.10，不能把中点当价差。",
+          "errorTags": [
+            "costs.bid-ask"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "B行绝对价差为$1.70。",
+        "rule": "Spread=Ask−Bid。",
+        "whyItMatters": "宽价差会显著提高进出成本。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-quotes",
+        "lessonAnchor": "chain-simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-calc-risk",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "以Ask $10.30 BTO一张Call，忽略费用最大权利金风险？",
+      "concepts": [
+        "risk.pretrade-gate"
+      ],
+      "misconceptionsTested": [
+        "contract.multiplier"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$1,030",
+          "correct": true,
+          "feedback": "正确。$10.30×100=$1,030。"
+        },
+        {
+          "id": "b",
+          "text": "$10.30",
+          "correct": false,
+          "feedback": "这是每股报价，漏乘标准合约100。",
+          "errorTags": [
+            "contract.multiplier"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$1,010，因为买方按Bid计算最大风险",
+          "correct": false,
+          "feedback": "BTO面对Ask $10.30，不能用Bid $10.10低估一张合约的投入。",
+          "errorTags": [
+            "orders.bid-ask-side"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "一张合约把10.30报价转成1030美元风险。",
+        "rule": "Long最大权利金风险≈Ask×100。",
+        "whyItMatters": "安全门必须使用实际美元金额。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-risk",
+        "lessonAnchor": "safety-gate",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-calc-symbol",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "QQQ 260918 C 00500000中的00500000表示什么？",
+      "concepts": [
+        "chain.contract-symbol"
+      ],
+      "misconceptionsTested": [
+        "chain.symbol-misread"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "$500 strike（按符号编码小数位）",
+          "correct": true,
+          "feedback": "正确。该字段编码500.000执行价。"
+        },
+        {
+          "id": "b",
+          "text": "期权权利金$500,000",
+          "correct": false,
+          "feedback": "它是strike编码，不是市场权利金。",
+          "errorTags": [
+            "chain.symbol-misread"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "$50 strike，因为末尾零只是报价精度",
+          "correct": false,
+          "feedback": "标准符号strike字段按千分之一美元编码；00500000对应$500，不是$50。",
+          "errorTags": [
+            "chain.symbol-misread"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "符号尾部编码执行价而非报价。",
+        "rule": "解析顺序为标的、日期、C/P、strike。",
+        "whyItMatters": "误读会下到错误合约。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-symbol",
+        "lessonAnchor": "contract-symbol",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-calc-dte",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "同一快照中9月18日为29DTE，9月25日应比它多多少天？",
+      "concepts": [
+        "chain.expiration-dte"
+      ],
+      "misconceptionsTested": [
+        "contract.expiration"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "7天，即36DTE",
+          "correct": true,
+          "feedback": "正确。两个expiry相差一周。"
+        },
+        {
+          "id": "b",
+          "text": "仍是29DTE",
+          "correct": false,
+          "feedback": "不同到期日不能共用同一DTE。",
+          "errorTags": [
+            "contract.expiration"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "无法比较，因为不同到期日的DTE没有固定关系",
+          "correct": false,
+          "feedback": "同一快照下9月25日确实比9月18日晚7个日历日，DTE差也为7。",
+          "errorTags": [
+            "contract.expiration"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "9月25日相对9月18日晚7天。",
+        "rule": "DTE按as-of到完整expiry计算。",
+        "whyItMatters": "选错一周会改变Theta和事件覆盖。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-symbol",
+        "lessonAnchor": "contract-symbol",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-decision-best",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "目标买29D $500 Call，A与B中哪张可交易性更好？",
+      "concepts": [
+        "chain.liquidity"
+      ],
+      "misconceptionsTested": [
+        "chain.cheap-is-liquid"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "A：方向/strike匹配，价差紧、报价新、统计充足",
+          "correct": true,
+          "feedback": "正确。A的10.10/10.30与1分钟Last比B更均衡。"
+        },
+        {
+          "id": "b",
+          "text": "B：Ask最低所以必然最好",
+          "correct": false,
+          "feedback": "B是$520且spread $1.70、Last陈旧，便宜来自不同风险结构。",
+          "errorTags": [
+            "chain.cheap-is-liquid"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "选B，因为更宽spread代表潜在上涨空间更大",
+          "correct": false,
+          "feedback": "B的2.10/3.80宽spread表示执行摩擦，不是上涨空间；与29D $500目标匹配也需看合约字段。",
+          "errorTags": [
+            "chain.cheap-is-liquid"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "A在同目标下兼顾合约匹配与退出条件。",
+        "rule": "可交易性不能按最低Ask单指标排序。",
+        "whyItMatters": "最便宜OTM常隐藏低Delta和高摩擦。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-liquidity",
+        "lessonAnchor": "chain-simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-decision-zero-volume",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "C行Volume 0但Bid/Ask 11.00/11.25、OI 3100。能否仅凭Volume判定不可交易？",
+      "concepts": [
+        "chain.liquidity"
+      ],
+      "misconceptionsTested": [
+        "chain.zero-volume"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不能；双边报价仍可评估，需结合尺寸和实际限价反馈",
+          "correct": true,
+          "feedback": "正确。零当日成交不抹去当前紧密报价。"
+        },
+        {
+          "id": "b",
+          "text": "能；Volume 0必然没有任何买卖方",
+          "correct": false,
+          "feedback": "当前Bid/Ask本身就显示有报价方。",
+          "errorTags": [
+            "chain.zero-volume"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "可以按Mid 11.125保证成交，因为OI 3100很高",
+          "correct": false,
+          "feedback": "OI 3100和双边报价支持继续研究，但不能把11.125 Mid当保证成交价。",
+          "errorTags": [
+            "chain.mid-guaranteed"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "C说明Volume不是流动性的唯一维度。",
+        "rule": "联合查看报价宽度、尺寸、时效、OI与订单反馈。",
+        "whyItMatters": "单看Volume会错误淘汰可交易合约。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-volume",
+        "lessonAnchor": "chain-simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-decision-insufficient",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "只给出某合约OI 10,000，能否判断现在可按合理价格买入？",
+      "concepts": [
+        "chain.liquidity",
+        "chain.timestamps"
+      ],
+      "misconceptionsTested": [
+        "chain.oi-realtime"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "信息不足；还需当前Bid/Ask、尺寸、时间戳与延迟状态",
+          "correct": true,
+          "feedback": "正确。OI是滞后存量，不能替代当前可执行报价。"
+        },
+        {
+          "id": "b",
+          "text": "可以；OI过万保证Mid成交",
+          "correct": false,
+          "feedback": "高OI既不保证当前报价，也不保证Mid。",
+          "errorTags": [
+            "chain.oi-realtime",
+            "chain.mid-guaranteed"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "可以；OI 10,000足以证明当前spread很窄",
+          "correct": false,
+          "feedback": "OI是滞后存量，不能推出当前Bid/Ask、时间戳或市场深度；仍然信息不足。",
+          "errorTags": [
+            "chain.oi-realtime"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "仅有OI无法回答当前成交质量。",
+        "rule": "交易判断需要实时性与双边报价证据。",
+        "whyItMatters": "这是本章典型“需要更多数据”场景。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-liquidity",
+        "lessonAnchor": "chain-simulator",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-decision-expiry-plan",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "Call临近到期且账户买不起100股，最佳计划？",
+      "concepts": [
+        "risk.pretrade-gate"
+      ],
+      "misconceptionsTested": [
+        "risk.no-expiry-plan"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "提前确认券商规则并在截止前主动平仓或安排资金",
+          "correct": true,
+          "feedback": "正确。资金不足时不能把自动行权当无条件解决方案。"
+        },
+        {
+          "id": "b",
+          "text": "不处理，券商必然以最佳价替你平仓",
+          "correct": false,
+          "feedback": "券商处置不保证最佳价或固定路径。",
+          "errorTags": [
+            "risk.no-expiry-plan"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "等待自动行权后再卖100股，因为Call买方风险有限",
+          "correct": false,
+          "feedback": "账户买不起100股时不能依赖先行权再处理；券商规则、截止和价格跳动都可能先制造资金问题。",
+          "errorTags": [
+            "risk.no-expiry-plan"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "到期计划必须在资金问题发生前完成。",
+        "rule": "安全门要求明确关闭、行权或指派路径。",
+        "whyItMatters": "被动等待可能产生意外股票与强平。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-risk",
+        "lessonAnchor": "safety-gate",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-misconception-hours",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“QQQ股票能盘前盘后，所以所有QQQ期权也能完整交易。”错在哪？",
+      "concepts": [
+        "chain.market-hours-permissions"
+      ],
+      "misconceptionsTested": [
+        "chain.hours-guarantee"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "期权时段不同，延长安排取决于产品、交易所和券商",
+          "correct": true,
+          "feedback": "正确。不能把股票时段直接复制给期权。"
+        },
+        {
+          "id": "b",
+          "text": "错在QQQ股票也从不盘前盘后交易",
+          "correct": false,
+          "feedback": "问题不是股票，而是两类市场时段不能类推。",
+          "errorTags": [
+            "chain.hours-guarantee"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要在美股常规盘前时段使用限价单，期权就一定可成交",
+          "correct": false,
+          "feedback": "限价单不会创造交易时段；多数美股期权没有与股票相同的完整盘前盘后，仍以券商规则为准。",
+          "errorTags": [
+            "chain.hours-guarantee"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "标的可交易不等于其期权同步开放。",
+        "rule": "每次核对具体合约和券商时段。",
+        "whyItMatters": "错误时段假设会让退出计划失效。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-access",
+        "lessonAnchor": "market-access",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-misconception-permission",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“所有券商Level 2都允许完全相同策略。”为什么错？",
+      "concepts": [
+        "chain.market-hours-permissions"
+      ],
+      "misconceptionsTested": [
+        "chain.permission-level"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "权限名称和策略映射由券商定义，不能写死统一等级",
+          "correct": true,
+          "feedback": "正确。应理解风险分级原因并核对实际券商。"
+        },
+        {
+          "id": "b",
+          "text": "因为期权交易从不需要权限",
+          "correct": false,
+          "feedback": "券商通常会按风险与账户条件审批。",
+          "errorTags": [
+            "chain.permission-level"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "Level名称相同就代表资本要求相同，只是可用品种不同",
+          "correct": false,
+          "feedback": "即便都叫Level 2，不同券商对策略、账户类型和资本要求的映射也可能不同。",
+          "errorTags": [
+            "chain.permission-level"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "等级数字不是跨券商标准协议。",
+        "rule": "讨论风险类别，不把Level名称当统一事实。",
+        "whyItMatters": "错误权限假设会阻断执行或掩盖风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-access",
+        "lessonAnchor": "market-access",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-misconception-timestamp",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“页面有会跳动的价格，所以一定实时。”如何纠正？",
+      "concepts": [
+        "chain.timestamps"
+      ],
+      "misconceptionsTested": [
+        "chain.timestamp-missing"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "动画不证明数据实时，必须看来源、as-of和延迟标识",
+          "correct": true,
+          "feedback": "正确。静态模拟也能跳动，真实性来自元数据。"
+        },
+        {
+          "id": "b",
+          "text": "只要Last更新过一次就永久实时",
+          "correct": false,
+          "feedback": "一次更新不能证明持续时效。",
+          "errorTags": [
+            "chain.timestamp-missing"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只核对期权时间戳即可，QQQ标的时间不影响判断",
+          "correct": false,
+          "feedback": "期权与QQQ标的可能来自不同时间；缺任一时间戳都可能把不同步报价误作同一快照。",
+          "errorTags": [
+            "chain.timestamp-missing"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "界面行为与数据时效是两件事。",
+        "rule": "任何报价都附来源、时间戳和状态。",
+        "whyItMatters": "伪实时会诱导用陈旧价决策。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-data",
+        "lessonAnchor": "data-labels",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch08-misconception-cheap",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“B行Ask $3.80比A $10.30便宜，所以风险回报一定更好。”最佳反驳？",
+      "concepts": [
+        "chain.liquidity",
+        "risk.pretrade-gate"
+      ],
+      "misconceptionsTested": [
+        "chain.cheap-is-liquid"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "B的strike、Delta、spread和时效都不同，价格低不能单独比较质量",
+          "correct": true,
+          "feedback": "正确。B是更虚值且摩擦更高，不是A的折价版本。"
+        },
+        {
+          "id": "b",
+          "text": "任何更便宜期权都应买更多张",
+          "correct": false,
+          "feedback": "多买会放大总权利金风险，且未改善合约匹配。",
+          "errorTags": [
+            "chain.cheap-is-liquid"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "B最多只亏$380，所以无需比较它42分钟前的Last和宽spread",
+          "correct": false,
+          "feedback": "$380有限权利金风险不等于高质量成交；B的陈旧Last与$1.70 spread会显著影响进入和退出。",
+          "errorTags": [
+            "chain.cheap-is-liquid"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "最低权利金不等于最低风险或最佳可交易性。",
+        "rule": "先匹配假设，再评估报价和总美元风险。",
+        "whyItMatters": "便宜彩票式选择容易忽略归零概率与滑点。"
+      },
+      "remediation": {
+        "variantGroup": "ch08-data",
+        "lessonAnchor": "chain-simulator",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
