@@ -1,5 +1,5 @@
 {
-  "schemaVersion":"1.0","chapterIds":["01","02","03","04","05","06","07","08","09","10","11","12","13"],
+  "schemaVersion":"1.0","chapterIds":["01","02","03","04","05","06","07","08","09","10","11","12","13","14"],
   "concepts":[
     {"id":"contract.fields","label":"合约字段","critical":false,"anchor":"contract-fields"},{"id":"contract.multiplier","label":"合约乘数 ×100","critical":true,"anchor":"contract-fields"},{"id":"position.four-basics","label":"四种基础头寸","critical":false,"anchor":"four-positions"},{"id":"position.open-close","label":"开仓与平仓动作","critical":true,"anchor":"four-positions"},{"id":"rights-obligations.buyer-seller","label":"买方权利与卖方义务","critical":true,"anchor":"rights-and-obligations"},{"id":"exercise-assignment.lifecycle","label":"行权、指派、平仓与失效","critical":true,"anchor":"lifecycle"},{"id":"exercise-assignment.auto-exercise","label":"自动行权并非无条件","critical":true,"anchor":"lifecycle"},
     {"id":"payoff.expiry","label":"到期收益与到期盈亏","critical":false,"anchor":"three-views"},{"id":"payoff.current-vs-expiry","label":"到期 payoff 与未实现盈亏","critical":true,"anchor":"three-views"},{"id":"payoff.max-risk","label":"最大收益与最大亏损","critical":true,"anchor":"four-payoffs"},{"id":"payoff.breakeven","label":"到期盈亏平衡点","critical":false,"anchor":"four-payoffs"},{"id":"orders.executable-price","label":"可成交平仓估值","critical":true,"anchor":"trading-costs"},{"id":"costs.transaction","label":"价差与手续费","critical":true,"anchor":"trading-costs"},{"id":"exercise.close-vs-exercise","label":"平仓与行权的盈亏比较","critical":true,"anchor":"close-vs-exercise"},
@@ -28,6 +28,17 @@
     {"id":"multi-leg.straddle-move","label":"Straddle隐含移动与实际移动","critical":true,"anchor":"builder"},
     {"id":"multi-leg.iron-condor","label":"Iron Condor区间、翼宽、credit与skew","critical":true,"anchor":"pmcc"},
     {"id":"calendar.pmcc","label":"PMCC作为Diagonal应用","critical":true,"anchor":"pmcc"},
-    {"id":"multi-leg.butterfly-elective","label":"Butterfly精确区间选修","critical":false,"anchor":"families"}
+    {"id":"multi-leg.butterfly-elective","label":"Butterfly精确区间选修","critical":false,"anchor":"families"},
+    {"id":"portfolio.greeks","label":"组合级Greeks与压力测试","critical":true,"anchor":"portfolio"},
+    {"id":"portfolio.assignment-capital","label":"最大指派股数与现金需求","critical":true,"anchor":"portfolio"},
+    {"id":"portfolio.qqq-correlation","label":"QQQ仓位相关性与事件集中","critical":true,"anchor":"portfolio"},
+    {"id":"journal.pretrade-hypothesis","label":"事前假设与失效条件","critical":true,"anchor":"journal"},
+    {"id":"journal.no-trade","label":"没有交易也是合法日志结果","critical":false,"anchor":"journal"},
+    {"id":"system.strategy-benchmark","label":"策略与适当基准比较","critical":true,"anchor":"journal"},
+    {"id":"system.expectancy","label":"期望值、胜率、盈亏比与样本误差","critical":true,"anchor":"journal"},
+    {"id":"system.backtest-literacy","label":"时间戳、walk-forward与数据缺陷","critical":true,"anchor":"backtest"},
+    {"id":"capstone.decision-quality","label":"决策质量与市场结果分离","critical":true,"anchor":"capstone"},
+    {"id":"risk-management.preexpiry","label":"到期前处理与组合安全门","critical":true,"anchor":"portfolio"},
+    {"id":"capital-margin.portfolio","label":"组合现金与保证金压力","critical":true,"anchor":"portfolio"}
   ]
 }
