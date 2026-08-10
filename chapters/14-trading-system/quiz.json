@@ -1,0 +1,813 @@
+{
+  "schemaVersion": "1.0",
+  "chapterId": "14",
+  "questionBankVersion": "2026.1",
+  "criticalConcepts": [
+    "portfolio.greeks",
+    "portfolio.assignment-capital",
+    "portfolio.qqq-correlation",
+    "journal.pretrade-hypothesis",
+    "system.strategy-benchmark",
+    "system.expectancy",
+    "system.backtest-literacy",
+    "capstone.decision-quality",
+    "risk-management.preexpiry",
+    "capital-margin.portfolio"
+  ],
+  "questions": [
+    {
+      "id": "ch14-concept-portfolio",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "三个仓位都是QQQ期权，能否因此视为已分散？",
+      "concepts": [
+        "portfolio.qqq-correlation"
+      ],
+      "misconceptionsTested": [
+        "portfolio.qqq-diversified"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不能；需汇总Delta/Gamma/Vega、期限与事件暴露",
+          "correct": true,
+          "feedback": "正确。策略名称不同仍可能同时做多QQQ、short Gamma或short Vega。"
+        },
+        {
+          "id": "b",
+          "text": "能，只要分别是Call、Put和Spread",
+          "correct": false,
+          "feedback": "腿型不同不保证净Greek或事件方向不同。",
+          "errorTags": [
+            "portfolio.qqq-diversified"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只需张数不同就算分散",
+          "correct": false,
+          "feedback": "张数不包含Delta、乘数、到期与IV敏感度。",
+          "errorTags": [
+            "portfolio.greeks-offset"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "QQQ共同标的会形成方向和事件集中。",
+        "rule": "分散以压力情景下净风险衡量。",
+        "whyItMatters": "多个策略标签可能隐藏同一尾部。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-concept",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-concept-journal",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "高质量交易日志最先记录什么？",
+      "concepts": [
+        "journal.pretrade-hypothesis"
+      ],
+      "misconceptionsTested": [
+        "journal.outcome-only"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "事前四维假设、失效条件和退出规则",
+          "correct": true,
+          "feedback": "正确。这些信息允许事后判断当时决策是否一致。"
+        },
+        {
+          "id": "b",
+          "text": "只记录最终盈亏和截图",
+          "correct": false,
+          "feedback": "结果无法证明事前假设是否可证伪。",
+          "errorTags": [
+            "journal.outcome-only"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "盈利后再补写入场理由",
+          "correct": false,
+          "feedback": "事后理由受结果偏差影响，不是事前证据。",
+          "errorTags": [
+            "capstone.pnl-score"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "日志应冻结决策时可用信息。",
+        "rule": "先记录假设，再记录路径与复盘。",
+        "whyItMatters": "否则盈利会掩盖坏决策。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-concept",
+        "lessonAnchor": "journal",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-concept-benchmark",
+      "type": "concept",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "Covered Call最合适的基础策略基准？",
+      "concepts": [
+        "system.strategy-benchmark"
+      ],
+      "misconceptionsTested": [
+        "system.wrong-benchmark"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "同期间直接持有QQQ，并计入股息和机会成本",
+          "correct": true,
+          "feedback": "正确。Covered Call核心替代对象是100股QQQ。"
+        },
+        {
+          "id": "b",
+          "text": "现金，因为只需判断是否盈利",
+          "correct": false,
+          "feedback": "与现金比会忽略放弃的QQQ上涨。",
+          "errorTags": [
+            "system.wrong-benchmark"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "任意盈利最多的期权策略",
+          "correct": false,
+          "feedback": "事后挑基准会产生选择偏差。",
+          "errorTags": [
+            "system.lookahead"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "基准必须匹配可替代资产与期间。",
+        "rule": "比较总回报、回撤和风险，而非是否为正。",
+        "whyItMatters": "盈利但跑输QQQ仍可能是差替代。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-concept",
+        "lessonAnchor": "journal",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-concept-backtest",
+      "type": "concept",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Walk-forward验证的核心时间顺序？",
+      "concepts": [
+        "system.backtest-literacy"
+      ],
+      "misconceptionsTested": [
+        "system.lookahead"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "只用过去窗口定规则，再在后续未见窗口验证",
+          "correct": true,
+          "feedback": "正确。规则冻结后才进入未来样本。"
+        },
+        {
+          "id": "b",
+          "text": "用全样本找最佳参数，再回到开头报告",
+          "correct": false,
+          "feedback": "全样本优化把未来信息泄漏到过去。",
+          "errorTags": [
+            "system.lookahead"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只保留盈利年份以减少噪声",
+          "correct": false,
+          "feedback": "删去亏损时期制造幸存与选择偏差。",
+          "errorTags": [
+            "system.small-sample"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "Walk-forward模拟信息逐步到达。",
+        "rule": "训练窗口必须先于验证窗口。",
+        "whyItMatters": "时间泄漏会制造虚假优势。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-concept",
+        "lessonAnchor": "backtest",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-calc-assignment",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "组合最多可能有3张short Put被指派，strike均约$500。最大股票与现金义务？",
+      "concepts": [
+        "portfolio.assignment-capital",
+        "capital-margin.portfolio"
+      ],
+      "misconceptionsTested": [
+        "portfolio.assignment-understated"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "买入300股，现金约$150,000",
+          "correct": true,
+          "feedback": "正确。3×100股，$500×300=$150,000。"
+        },
+        {
+          "id": "b",
+          "text": "买入3股，现金$1,500",
+          "correct": false,
+          "feedback": "遗漏每张100股乘数。",
+          "errorTags": [
+            "portfolio.assignment-understated"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "买入100股，现金$50,000",
+          "correct": false,
+          "feedback": "只算一张，未汇总组合三张。",
+          "errorTags": [
+            "capital-margin.aggregate"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "组合安全门按所有潜在指派合计。",
+        "rule": "股数=合约数×100；现金=strike×股数。",
+        "whyItMatters": "单腿可承受不代表组合可承受。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-calc",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-calc-greeks",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "组合Delta +180股、Gamma −12 Delta/$；QQQ下跌$10后，一阶更新Delta约多少？",
+      "concepts": [
+        "portfolio.greeks"
+      ],
+      "misconceptionsTested": [
+        "portfolio.greeks-offset"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "+300股",
+          "correct": true,
+          "feedback": "正确。180+(−12×−10)=+300股。"
+        },
+        {
+          "id": "b",
+          "text": "+60股",
+          "correct": false,
+          "feedback": "这是把Gamma变化方向加反。",
+          "errorTags": [
+            "portfolio.greeks-offset"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "−120股",
+          "correct": false,
+          "feedback": "只算Gamma×移动，遗漏初始+180 Delta。",
+          "errorTags": [
+            "portfolio.greeks-offset"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "负Gamma仓位下跌时Delta会向更正方向变化。",
+        "rule": "新Delta≈旧Delta+Gamma×ΔS。",
+        "whyItMatters": "压力后方向风险可能扩大。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-calc",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-calc-expectancy",
+      "type": "calculation",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "策略胜率70%，平均赢$100、平均亏$300；每笔期望值？",
+      "concepts": [
+        "system.expectancy"
+      ],
+      "misconceptionsTested": [
+        "system.winrate-only"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "−$20",
+          "correct": true,
+          "feedback": "正确。0.7×100−0.3×300=70−90=−20。"
+        },
+        {
+          "id": "b",
+          "text": "+$70，因为胜率70%",
+          "correct": false,
+          "feedback": "只算盈利项，漏掉30%×$300亏损。",
+          "errorTags": [
+            "system.winrate-only"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "+$120，因为胜率高于50%",
+          "correct": false,
+          "feedback": "胜率不能直接转成美元期望值。",
+          "errorTags": [
+            "system.winrate-only"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "高胜率可与负期望并存。",
+        "rule": "EV=p(win)×avg win−p(loss)×avg loss。",
+        "whyItMatters": "卖方小赚大亏策略尤其需要此检查。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-calc",
+        "lessonAnchor": "journal",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-calc-current",
+      "type": "calculation",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "Long Call成本$10；到期payoff图在QQQ $505显示−$500，但当前Bid已$12。一张当前可成交盈亏约？",
+      "concepts": [
+        "capstone.decision-quality"
+      ],
+      "misconceptionsTested": [
+        "payoff.current-vs-expiry"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "+$200，按($12−$10)×100",
+          "correct": true,
+          "feedback": "正确。当前Bid平仓与到期payoff是不同切片。"
+        },
+        {
+          "id": "b",
+          "text": "−$500，图上的到期亏损现在已实现",
+          "correct": false,
+          "feedback": "到期图不能替代当前Bid与外在价值。",
+          "errorTags": [
+            "payoff.current-vs-expiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "+$1,200，因为Bid就是全部利润",
+          "correct": false,
+          "feedback": "需扣除$1,000初始成本。",
+          "errorTags": [
+            "payoff.premium-inclusion"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "当前盈亏由可执行平仓价值决定。",
+        "rule": "不要把到期payoff当未实现盈亏。",
+        "whyItMatters": "错误切片会扭曲退出决策。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-calc",
+        "lessonAnchor": "capstone",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-decision-info",
+      "type": "decision",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "历史回测只有QQQ收盘价和期权Last，没有Bid/Ask时间戳。能否验证限价成交规则？",
+      "concepts": [
+        "system.backtest-literacy"
+      ],
+      "misconceptionsTested": [
+        "system.stale-chain"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "信息不足；缺同步报价、spread和可成交证据",
+          "correct": true,
+          "feedback": "正确。Last可能陈旧，无法重建限价订单是否成交。"
+        },
+        {
+          "id": "b",
+          "text": "能，Last等同当时可成交Mid",
+          "correct": false,
+          "feedback": "Last的时间与方向未知，也不是Mid保证。",
+          "errorTags": [
+            "system.stale-chain"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "能，只需给每笔加固定$1手续费",
+          "correct": false,
+          "feedback": "固定费用不能替代缺失spread和报价时间。",
+          "errorTags": [
+            "chain.last-as-live"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "历史链数据质量限定回测结论。",
+        "rule": "成交规则需要当时同步Bid/Ask及时间戳。",
+        "whyItMatters": "伪成交精度会主导结果。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-decision",
+        "lessonAnchor": "backtest",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-decision-no-trade",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "FOMC案例预期移动1.2%，近月隐含移动2.4%，无方向优势且spread偏宽。最佳行动？",
+      "concepts": [
+        "journal.no-trade",
+        "capstone.decision-quality"
+      ],
+      "misconceptionsTested": [
+        "journal.force-trade"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "不交易，并记录价格已充分反映甚至高于你的波动预期",
+          "correct": true,
+          "feedback": "正确。没有正向假设时，不交易保留资本。"
+        },
+        {
+          "id": "b",
+          "text": "买Straddle，因为FOMC一定会有涨跌",
+          "correct": false,
+          "feedback": "任何移动不等于超过2.4%成本及IV Crush。",
+          "errorTags": [
+            "straddle.any-move-profit"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "买最便宜$530 Call，把损失限制在小额",
+          "correct": false,
+          "feedback": "便宜不创造方向或波动率优势，且题设spread宽。",
+          "errorTags": [
+            "selection.cheapest-contract"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "不交易是可评分的风险决策。",
+        "rule": "策略必须匹配幅度与定价差异。",
+        "whyItMatters": "强迫交易会奖励活动而非质量。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-decision-no",
+        "lessonAnchor": "capstone",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-decision-pin",
+      "type": "decision",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "组合有Vertical临近到期，QQQ靠近short strike且账户无法承受100股。应做什么？",
+      "concepts": [
+        "risk-management.preexpiry",
+        "portfolio.assignment-capital"
+      ],
+      "misconceptionsTested": [
+        "risk-management.no-preexpiry",
+        "exercise-assignment.portfolio"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "在截止前用组合限价主动平仓并确认两腿状态",
+          "correct": true,
+          "feedback": "正确。资金不足时不应赌pin或盘后穿越。"
+        },
+        {
+          "id": "b",
+          "text": "让券商自动处理，因为spread最大亏损有限",
+          "correct": false,
+          "feedback": "有限边界依赖两腿完整处理，不能消除100股路径。",
+          "errorTags": [
+            "risk-management.no-preexpiry"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只卖掉保护腿以节省费用",
+          "correct": false,
+          "feedback": "移除保护腿会留下short option与指派风险。",
+          "errorTags": [
+            "exercise-assignment.portfolio"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "组合级现金限制决定到期计划。",
+        "rule": "不能承担任一交割结果时提前消除仓位。",
+        "whyItMatters": "到期自动化不是风险保证。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-decision",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-decision-partial",
+      "type": "decision",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "四腿Condor只成交两条short腿。最先更新哪项？",
+      "concepts": [
+        "portfolio.greeks",
+        "portfolio.assignment-capital",
+        "risk-management.preexpiry"
+      ],
+      "misconceptionsTested": [
+        "multi-leg.partial-fill-safe"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "按实际两条short腿重算Greeks、保证金、最大股数并处理裸仓",
+          "correct": true,
+          "feedback": "正确。保护翼未成交，原Condor边界不存在。"
+        },
+        {
+          "id": "b",
+          "text": "继续按完整Condor最大亏损记录",
+          "correct": false,
+          "feedback": "订单意图不能替代未成交保护腿。",
+          "errorTags": [
+            "multi-leg.partial-fill-safe"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只记录暂时盈亏，等四腿最终成交再算风险",
+          "correct": false,
+          "feedback": "裸short腿风险即时存在，不能等待。",
+          "errorTags": [
+            "capital-margin.aggregate"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "部分成交改变组合身份。",
+        "rule": "所有组合指标以真实持仓重算。",
+        "whyItMatters": "几秒钟的legging也可能形成巨大尾部。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-decision",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-misconception-pnl",
+      "type": "misconception",
+      "difficulty": "L1",
+      "format": "single-choice",
+      "prompt": "“这笔交易赚钱，所以事前决策一定正确。”错在哪？",
+      "concepts": [
+        "capstone.decision-quality"
+      ],
+      "misconceptionsTested": [
+        "capstone.pnl-score"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "单一路径可奖励坏决策；应按当时信息、规则与执行评分",
+          "correct": true,
+          "feedback": "正确。结业案例明确不把市场盈亏计分。"
+        },
+        {
+          "id": "b",
+          "text": "只错在盈利金额可能计算错误",
+          "correct": false,
+          "feedback": "即使盈亏数字正确，也不能证明决策质量。",
+          "errorTags": [
+            "capstone.pnl-score"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要连续两次盈利就能证明正确",
+          "correct": false,
+          "feedback": "两次仍是小样本且可能来自运气。",
+          "errorTags": [
+            "system.small-sample"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "结果与过程是不同随机变量。",
+        "rule": "复盘先评分可控决策，再分析盈亏路径。",
+        "whyItMatters": "否则系统会训练追逐运气。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-misconception",
+        "lessonAnchor": "journal",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-misconception-winrate",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“策略20笔中赢16笔，80%胜率足以证明有效。”最完整反驳？",
+      "concepts": [
+        "system.expectancy"
+      ],
+      "misconceptionsTested": [
+        "system.winrate-only",
+        "system.small-sample"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "还需平均盈亏、回撤、费用、基准与更大独立样本",
+          "correct": true,
+          "feedback": "正确。16胜可能被4次大亏覆盖，20笔误差也很大。"
+        },
+        {
+          "id": "b",
+          "text": "80%必然意味着正期望，只需再算税",
+          "correct": false,
+          "feedback": "胜率不能决定损失幅度。",
+          "errorTags": [
+            "system.winrate-only"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "20笔足够消除所有统计误差",
+          "correct": false,
+          "feedback": "小样本置信区间宽，且可能集中于单一市场状态。",
+          "errorTags": [
+            "system.small-sample"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "胜率只是分布的一部分。",
+        "rule": "联合报告EV、盈亏比、回撤和样本量。",
+        "whyItMatters": "高胜率叙事常隐藏尾部风险。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-misconception",
+        "lessonAnchor": "journal",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-misconception-iv",
+      "type": "misconception",
+      "difficulty": "L2",
+      "format": "single-choice",
+      "prompt": "“FOMC后QQQ上涨，所以Long Call必然赚钱。”错在哪？",
+      "concepts": [
+        "portfolio.greeks",
+        "capstone.decision-quality"
+      ],
+      "misconceptionsTested": [
+        "iv.crush-direction"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "还取决于上涨幅度、Delta/Gamma、Theta、IV Crush及成交成本",
+          "correct": true,
+          "feedback": "正确。方向只是重定价的一项输入。"
+        },
+        {
+          "id": "b",
+          "text": "错在Call只会从下跌赚钱",
+          "correct": false,
+          "feedback": "Long Call通常受益上涨，但不足以保证净盈利。",
+          "errorTags": [
+            "delta.sign"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "只要IV下降不超过1个百分点就必然盈利",
+          "correct": false,
+          "feedback": "没有期权成本、Greeks和价格移动数据无法得出保证。",
+          "errorTags": [
+            "iv.crush-direction"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "事件后盈亏是多因素联动结果。",
+        "rule": "用完整重定价而非方向口号。",
+        "whyItMatters": "方向正确仍可能低于隐含移动。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-misconception",
+        "lessonAnchor": "portfolio",
+        "requiredVariantCorrect": true
+      }
+    },
+    {
+      "id": "ch14-misconception-backtest",
+      "type": "misconception",
+      "difficulty": "L3",
+      "format": "single-choice",
+      "prompt": "“回测年化30%，因此未来大概率也是30%。”为什么错？",
+      "concepts": [
+        "system.backtest-literacy",
+        "system.expectancy"
+      ],
+      "misconceptionsTested": [
+        "system.lookahead",
+        "system.small-sample"
+      ],
+      "choices": [
+        {
+          "id": "a",
+          "text": "数据缺陷、过拟合、市场状态与样本误差使历史结果不是未来保证",
+          "correct": true,
+          "feedback": "正确。还需walk-forward、成本压力和不同区间验证。"
+        },
+        {
+          "id": "b",
+          "text": "只要代码无bug，历史收益就是无偏未来预测",
+          "correct": false,
+          "feedback": "无bug不能消除look-ahead、选择偏差或结构变化。",
+          "errorTags": [
+            "system.lookahead"
+          ]
+        },
+        {
+          "id": "c",
+          "text": "把收益率四舍五入为整数即可降低误差",
+          "correct": false,
+          "feedback": "显示精度不改变模型和样本不确定性。",
+          "errorTags": [
+            "system.small-sample"
+          ]
+        }
+      ],
+      "explanation": {
+        "summary": "回测是规则证据而非收益承诺。",
+        "rule": "披露数据、时间顺序、成本和外样本表现。",
+        "whyItMatters": "虚假精确会推动过度仓位。"
+      },
+      "remediation": {
+        "variantGroup": "ch14-misconception",
+        "lessonAnchor": "backtest",
+        "requiredVariantCorrect": true
+      }
+    }
+  ]
+}
