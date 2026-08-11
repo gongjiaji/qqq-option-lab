@@ -1,4 +1,4 @@
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { formatMarketTime, mountTimezoneDisplay } from "../../shared/components/timezone.js";
 const byId=id=>document.getElementById(id);
 const rows=[

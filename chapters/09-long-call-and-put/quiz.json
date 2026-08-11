@@ -16,7 +16,7 @@
       "type": "concept",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "选Long Call前的四问是什么？",
+      "prompt": "选Buy Call前的四问是什么？",
       "concepts": [
         "selection.four-questions"
       ],
@@ -163,7 +163,7 @@
       "type": "concept",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "Long Put与做空QQQ最关键风险差异？",
+      "prompt": "Buy Put与做空QQQ最关键风险差异？",
       "concepts": [
         "selection.long-put-vs-short"
       ],
@@ -188,7 +188,7 @@
         },
         {
           "id": "c",
-          "text": "Long Put与做空都没有期限，只是保证金不同",
+          "text": "Buy Put与做空都没有期限，只是保证金不同",
           "correct": false,
           "feedback": "Put有明确到期日并受Theta/IV影响；做空QQQ没有期权到期，但有借券与股息义务。",
           "errorTags": [
@@ -261,7 +261,7 @@
       "type": "calculation",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "Long $500 Call权利金$12，到期breakeven？",
+      "prompt": "Buy $500 Call权利金$12，到期breakeven？",
       "concepts": [
         "selection.probability-limits"
       ],
@@ -288,7 +288,7 @@
           "id": "c",
           "text": "$488，因为应从strike减去Call权利金",
           "correct": false,
-          "feedback": "Long Call到期需向上覆盖$12权利金，应为$500+$12；减法适用于不同结构而非本题。",
+          "feedback": "Buy Call到期需向上覆盖$12权利金，应为$500+$12；减法适用于不同结构而非本题。",
           "errorTags": [
             "selection.breakeven-current"
           ]
@@ -296,7 +296,7 @@
       ],
       "explanation": {
         "summary": "$512是到期切片零盈亏点。",
-        "rule": "Long Call到期breakeven=strike+premium。",
+        "rule": "Buy Call到期breakeven=strike+premium。",
         "whyItMatters": "不能把它当交易期间硬门槛。"
       },
       "remediation": {
@@ -766,7 +766,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "当前没有符合预算与假设的Long合约，应不交易或重新设计，而非降质量凑单",
+          "text": "当前没有符合预算与假设的Buy合约，应不交易或重新设计，而非降质量凑单",
           "correct": true,
           "feedback": "正确。风险门槛否决交易，不应靠更差合约绕过。"
         },

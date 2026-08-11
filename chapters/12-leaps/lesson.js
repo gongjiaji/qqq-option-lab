@@ -1,5 +1,5 @@
 import { priceFromDays, MODEL_DECLARATION } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 const $=id=>document.getElementById(id),fmt=n=>`$${Math.round(n).toLocaleString()}`;
 function option(args){return priceFromDays({...args,optionType:"call",rate:.04,dividendYield:.006})}
 function update(){const spot=+$("spot").value,strike=+$("strike").value,days=+$("dte").value,ivPercent=+$("iv").value,futureSpot=+$("future-spot").value,futureDays=+$("future-dte").value,basis=$("basis").value,now=option({spot,strike,days,ivPercent}),future=option({spot:futureSpot,strike,days:futureDays,ivPercent}),premium=now.price*100,deltaShares=now.delta*100;

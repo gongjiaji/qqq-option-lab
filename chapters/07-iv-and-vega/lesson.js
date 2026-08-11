@@ -1,12 +1,12 @@
 import { MODEL_DECLARATION, priceFromDays } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { CONTRACT_MULTIPLIER } from "../../shared/lifecycle/lifecycle-engine.js";
 const byId=id=>document.getElementById(id),money=v=>`${v>0?"+":v<0?"−":""}$${Math.abs(v).toFixed(2)}`;
 const model=(spot,strike,days,ivPercent,optionType)=>priceFromDays({spot,strike,days,ivPercent,optionType,rate:.04,dividendYield:.006});
 function update(){const spot=+byId("spot").value,strike=+byId("strike").value,days=+byId("days").value,preIv=+byId("pre-iv").value,postIv=+byId("post-iv").value,direction=+byId("direction").value,move=+byId("move").value,elapsed=+byId("elapsed").value,newSpot=spot*(1+direction*move/100),remaining=Math.max(1,days-elapsed),call0=model(spot,strike,days,preIv,"call"),put0=model(spot,strike,days,preIv,"put"),call1=model(newSpot,strike,remaining,postIv,"call"),put1=model(newSpot,strike,remaining,postIv,"put"),before=call0.price+put0.price,after=call1.price+put1.price,pnl=(after-before)*CONTRACT_MULTIPLIER,implied=before/spot*100,ivMove=preIv*Math.sqrt(days/365);
   byId("straddle-before").textContent=`$${before.toFixed(2)}/股`;byId("implied-move").textContent=`±${implied.toFixed(2)}%`;byId("straddle-after").textContent=`$${after.toFixed(2)}/股`;byId("straddle-pnl").textContent=money(pnl);byId("call-vega").textContent=`$${call0.vega.toFixed(3)}/百分点`;byId("put-vega").textContent=`$${put0.vega.toFixed(3)}/百分点`;byId("iv-move").textContent=`±${ivMove.toFixed(2)}%`;
   const correct="方向判断为"+(direction>0?"上涨":"下跌"),size=move<implied?"实际移动小于 straddle 隐含移动近似":"实际移动达到或超过 straddle 隐含移动近似",crush=postIv<preIv?`且 IV 从 ${preIv}% 降到 ${postIv}%（−${(preIv-postIv).toFixed(1)} 个百分点）`:`且 IV 从 ${preIv}% 变到 ${postIv}%`;
-  byId("event-note").innerHTML=`${correct}，QQQ 到 $${newSpot.toFixed(2)}；${size}，${crush}。Long straddle 最终 ${pnl>=0?"盈利":"亏损"} ${money(pnl)}：方向正确不等于移动足够覆盖初始溢价与 IV Crush。`;renderSurface(preIv);}
+  byId("event-note").innerHTML=`${correct}，QQQ 到 $${newSpot.toFixed(2)}；${size}，${crush}。Buy straddle 最终 ${pnl>=0?"盈利":"亏损"} ${money(pnl)}：方向正确不等于移动足够覆盖初始溢价与 IV Crush。`;renderSurface(preIv);}
 function renderSurface(base){const rows=[["事件前 7D",base+4,base,base+1],["事件后 30D",base-5,base-7,base-6],["远月 90D",base-7,base-8,base-7]];byId("surface-rows").innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${Math.max(1,r[1]).toFixed(1)}%</td><td>${Math.max(1,r[2]).toFixed(1)}%</td><td>${Math.max(1,r[3]).toFixed(1)}%</td></tr>`).join("");}
 byId("model-declaration").textContent=`${MODEL_DECLARATION.model}；Vega：${MODEL_DECLARATION.units.vega}；Theta：${MODEL_DECLARATION.units.theta}；数据：${MODEL_DECLARATION.dataStatus}。`;
 byId("event-form").addEventListener("input",update);update();await mountChapterQuiz({chapterId:"07"});

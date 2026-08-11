@@ -42,16 +42,16 @@
         },
         {
           "id": "c",
-          "text": "风险主要来自short Call上涨，因为100股会把股票下跌完全抵消",
+          "text": "风险主要来自Sell Call上涨，因为100股会把股票下跌完全抵消",
           "correct": false,
-          "feedback": "100股不是对冲下跌，而是下跌暴露本身；short Call只贡献有限权利金并封顶上涨。",
+          "feedback": "100股不是对冲下跌，而是下跌暴露本身；Sell Call只贡献有限权利金并封顶上涨。",
           "errorTags": [
             "wheel.covered-protected"
           ]
         }
       ],
       "explanation": {
-        "summary": "Covered描述short Call的交付来源，不描述组合下行保险。",
+        "summary": "Covered描述Sell Call的交付来源，不描述组合下行保险。",
         "rule": "Covered Call下行≈股票损失−有限权利金。",
         "whyItMatters": "“covered”最容易被误读成“protected”。"
       },
@@ -84,7 +84,7 @@
           "id": "b",
           "text": "最坏只是少收一次权利金，不会得到股票",
           "correct": false,
-          "feedback": "short Put被指派会产生100股购买义务，不只是收入落空。",
+          "feedback": "Sell Put被指派会产生100股购买义务，不只是收入落空。",
           "errorTags": [
             "wheel.csp-no-stock-risk"
           ]
@@ -115,7 +115,7 @@
       "type": "concept",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "Cash-secured Put与margin short Put的关键区别？",
+      "prompt": "Cash-secured Put与margin Sell Put的关键区别？",
       "concepts": [
         "capital.cash-vs-margin"
       ],
@@ -127,7 +127,7 @@
           "id": "a",
           "text": "前者预留全部接货现金；后者保证金动态且可能上调或强平",
           "correct": true,
-          "feedback": "正确。两者都有short Put义务，但融资与强平路径不同。"
+          "feedback": "正确。两者都有Sell Put义务，但融资与强平路径不同。"
         },
         {
           "id": "b",
@@ -150,7 +150,7 @@
         }
       ],
       "explanation": {
-        "summary": "Cash-secured限制融资依赖，margin short Put引入动态资本风险。",
+        "summary": "Cash-secured限制融资依赖，margin Sell Put引入动态资本风险。",
         "rule": "教学与记录中必须明确资金模式。",
         "whyItMatters": "低初始保证金不等于低最大义务。"
       },
@@ -165,7 +165,7 @@
       "type": "concept",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "为什么本章只把naked short Call作为反例？",
+      "prompt": "为什么本章只把naked Sell Call作为反例？",
       "concepts": [
         "wheel.naked-call-counterexample"
       ],
@@ -183,7 +183,7 @@
           "id": "b",
           "text": "它与Covered Call相同，只是名称不同",
           "correct": false,
-          "feedback": "Covered Call已有100股可交付；naked short Call没有，尾部风险结构完全不同。",
+          "feedback": "Covered Call已有100股可交付；naked Sell Call没有，尾部风险结构完全不同。",
           "errorTags": [
             "wheel.naked-call-covered"
           ]
@@ -437,7 +437,7 @@
         },
         {
           "id": "c",
-          "text": "改用margin short Put即可，因为$20,000超过常见初始保证金",
+          "text": "改用margin Sell Put即可，因为$20,000超过常见初始保证金",
           "correct": false,
           "feedback": "切换margin不改变$49,000接货义务，还引入动态保证金与强平风险，不能把资金缺口变成合格CSP。",
           "errorTags": [
@@ -461,7 +461,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "除息日前deep ITM short Call外在价值很小。应重点准备什么？",
+      "prompt": "除息日前deep ITM Sell Call外在价值很小。应重点准备什么？",
       "concepts": [
         "wheel.early-assignment"
       ],
@@ -488,7 +488,7 @@
           "id": "c",
           "text": "提前买回100股以避免Call指派，从而保留Covered状态",
           "correct": false,
-          "feedback": "先卖掉或移除100股会让short Call失去覆盖；应整体评估Call与股票，而非制造裸仓。",
+          "feedback": "先卖掉或移除100股会让Sell Call失去覆盖；应整体评估Call与股票，而非制造裸仓。",
           "errorTags": [
             "wheel.call-no-early-assignment"
           ]
@@ -510,7 +510,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "QQQ未穿strike但IV暴涨，short Put回购价和保证金上升。如何解读？",
+      "prompt": "QQQ未穿strike但IV暴涨，Sell Put回购价和保证金上升。如何解读？",
       "concepts": [
         "capital.liquidation",
         "wheel.failure-paths"
@@ -687,9 +687,9 @@
         },
         {
           "id": "c",
-          "text": "保护只持续到Call到期，期间内QQQ下跌由short Call全额补偿",
+          "text": "保护只持续到Call到期，期间内QQQ下跌由Sell Call全额补偿",
           "correct": false,
-          "feedback": "Short Call最多贡献已收权利金，不会随QQQ每跌$1就补偿$1；期间同样承担股票下跌。",
+          "feedback": "Sell Call最多贡献已收权利金，不会随QQQ每跌$1就补偿$1；期间同样承担股票下跌。",
           "errorTags": [
             "wheel.covered-protected"
           ]
@@ -711,7 +711,7 @@
       "type": "misconception",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "“初始保证金只要$8,000，所以$490 short Put最大义务也是$8,000。”错在哪？",
+      "prompt": "“初始保证金只要$8,000，所以$490 Sell Put最大义务也是$8,000。”错在哪？",
       "concepts": [
         "capital.cash-vs-margin",
         "capital.liquidation"

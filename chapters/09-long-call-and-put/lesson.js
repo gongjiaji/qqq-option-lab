@@ -1,5 +1,5 @@
 import { priceFromDays } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { CONTRACT_MULTIPLIER } from "../../shared/lifecycle/lifecycle-engine.js";
 const byId=id=>document.getElementById(id),clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 const specs=[{id:"A",offset:-.02,dte:14,spread:.08,iv:25},{id:"B",offset:0,dte:35,spread:.04,iv:24},{id:"C",offset:.04,dte:35,spread:.18,iv:28},{id:"D",offset:0,dte:70,spread:.06,iv:25}];

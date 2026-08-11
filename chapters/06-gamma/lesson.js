@@ -1,5 +1,5 @@
 import { MODEL_DECLARATION, priceFromDays } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { CONTRACT_MULTIPLIER } from "../../shared/lifecycle/lifecycle-engine.js";
 const byId=id=>document.getElementById(id), signed=(v,d=2)=>`${v>0?"+":v<0?"−":""}${Math.abs(v).toFixed(d)}`, money=v=>`${v>0?"+":v<0?"−":""}$${Math.abs(v).toFixed(2)}`;
 const model=(spot,strike,days,ivPercent,optionType)=>priceFromDays({spot,strike,days,ivPercent,optionType,rate:.04,dividendYield:.006});

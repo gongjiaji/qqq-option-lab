@@ -43,14 +43,14 @@
           "id": "c",
           "text": "买$495 Call与卖$505 Call会抵消方向，所以是中性结构",
           "correct": false,
-          "feedback": "两腿Delta不会完全抵消；低strike long Call通常Delta更高，组合仍是正Delta看涨。",
+          "feedback": "两腿Delta不会完全抵消；低strike Buy Call通常Delta更高，组合仍是正Delta看涨。",
           "errorTags": [
             "spread.structure-sign"
           ]
         }
       ],
       "explanation": {
-        "summary": "$495 long Call与$505 short Call把上涨收益封顶在宽度内。",
+        "summary": "$495 Buy Call与$505 Sell Call把上涨收益封顶在宽度内。",
         "rule": "Bull Call=买低Call、卖高Call。",
         "whyItMatters": "腿反转会把看涨有限风险变成看跌credit暴露。"
       },
@@ -99,7 +99,7 @@
         }
       ],
       "explanation": {
-        "summary": "$500 short Put承担主要接货义务，$490 long Put限定完整组合下侧宽度。",
+        "summary": "$500 Sell Put承担主要接货义务，$490 Buy Put限定完整组合下侧宽度。",
         "rule": "Bull Put=卖高Put、买低Put并通常收credit。",
         "whyItMatters": "不能只凭都是Put判断方向。"
       },
@@ -346,7 +346,7 @@
         }
       ],
       "explanation": {
-        "summary": "QQQ到$498.25时long Call的$3.25内在价值收回debit。",
+        "summary": "QQQ到$498.25时Buy Call的$3.25内在价值收回debit。",
         "rule": "Bull Call breakeven=低strike+净debit。",
         "whyItMatters": "breakeven必须对应结构的起始获利腿。"
       },
@@ -410,7 +410,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "模拟器显示short Put提前被指派，账户出现按$500买入100股，long $490 Put仍在。先做什么？",
+      "prompt": "模拟器显示Sell Put提前被指派，账户出现按$500买入100股，long $490 Put仍在。先做什么？",
       "concepts": [
         "spread.early-assignment",
         "spread.leg-risk"
@@ -421,9 +421,9 @@
       "choices": [
         {
           "id": "a",
-          "text": "核对100股、现金和long Put外在价值，再用股票/long腿恢复计划风险",
+          "text": "核对100股、现金和Buy Put外在价值，再用股票/long腿恢复计划风险",
           "correct": true,
-          "feedback": "正确。先识别实际仓位，避免机械行权long Put丢失外在价值。"
+          "feedback": "正确。先识别实际仓位，避免机械行权Buy Put丢失外在价值。"
         },
         {
           "id": "b",
@@ -439,14 +439,14 @@
           "id": "c",
           "text": "立即行权$490 Put，以确保按理论最大亏损结束",
           "correct": false,
-          "feedback": "机械行权可能放弃long Put外在价值；应先比较卖出Put、处理100股及融资成本。",
+          "feedback": "机械行权可能放弃Buy Put外在价值；应先比较卖出Put、处理100股及融资成本。",
           "errorTags": [
             "spread.max-loss-guaranteed"
           ]
         }
       ],
       "explanation": {
-        "summary": "提前指派把期权组合变成股票加long Put。",
+        "summary": "提前指派把期权组合变成股票加Buy Put。",
         "rule": "指派后以真实持仓重算，而非沿用原组合标签。",
         "whyItMatters": "股票资金需求可能先于到期出现。"
       },
@@ -529,7 +529,7 @@
         },
         {
           "id": "b",
-          "text": "收盘低于$500，所以short Call必然失效",
+          "text": "收盘低于$500，所以Sell Call必然失效",
           "correct": false,
           "feedback": "忽略盘后穿越与行权指示窗口，可能漏掉100股交付义务。",
           "errorTags": [
@@ -572,7 +572,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "暂时是裸short Call，理论上涨风险无上限且有100股交付义务",
+          "text": "暂时是裸Sell Call，理论上涨风险无上限且有100股交付义务",
           "correct": true,
           "feedback": "正确。未成交保护腿意味着$10宽度尚未建立。"
         },
@@ -580,7 +580,7 @@
           "id": "b",
           "text": "仍自动保持$10宽最大亏损",
           "correct": false,
-          "feedback": "只有订单意图没有long $510 Call持仓，无法限制short Call上涨损失。",
+          "feedback": "只有订单意图没有long $510 Call持仓，无法限制Sell Call上涨损失。",
           "errorTags": [
             "spread.one-leg-safe",
             "spread.max-loss-guaranteed"
@@ -588,9 +588,9 @@
         },
         {
           "id": "c",
-          "text": "风险等于已收short Call权利金，因为未成交腿不会计入组合",
+          "text": "风险等于已收Sell Call权利金，因为未成交腿不会计入组合",
           "correct": false,
-          "feedback": "Short $500 Call的收益限于权利金，但QQQ上涨损失理论无上限；未成交long腿无法提供封顶。",
+          "feedback": "Sell $500 Call的收益限于权利金，但QQQ上涨损失理论无上限；未成交long腿无法提供封顶。",
           "errorTags": [
             "spread.max-loss-guaranteed"
           ]
@@ -677,9 +677,9 @@
         },
         {
           "id": "b",
-          "text": "因为任何short Put都不可能被指派",
+          "text": "因为任何Sell Put都不可能被指派",
           "correct": false,
-          "feedback": "short Put无论提前还是到期都可能产生按strike买100股的义务。",
+          "feedback": "Sell Put无论提前还是到期都可能产生按strike买100股的义务。",
           "errorTags": [
             "spread.early-vs-expiry"
           ]
@@ -688,7 +688,7 @@
           "id": "c",
           "text": "不准确之处只是Bull Put使用Put，因此应称提前行权而非指派",
           "correct": false,
-          "feedback": "买方做的是行权，short Put持有人收到的是指派；原句核心错误仍是把“提前”放在到期时。",
+          "feedback": "买方做的是行权，Sell Put持有人收到的是指派；原句核心错误仍是把“提前”放在到期时。",
           "errorTags": [
             "spread.early-vs-expiry"
           ]

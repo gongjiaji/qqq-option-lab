@@ -100,7 +100,7 @@
         }
       ],
       "explanation": {
-        "summary": "Long Call 的核心是买入股票的权利，而不是买入义务。",
+        "summary": "Buy Call 的核心是买入股票的权利，而不是买入义务。",
         "rule": "一张标准 QQQ Call 的买方通常有权按行权价买入 100 股；卖方被指派时承担卖出义务。",
         "whyItMatters": "把权利当义务会误判买方的到期选择和可能产生的股票仓位。"
       },
@@ -125,33 +125,33 @@
       "choices": [
         {
           "id": "a",
-          "text": "Long Put",
+          "text": "Buy Put",
           "correct": true,
-          "feedback": "正确。买入开仓建立 Long，所买的是 Put，因此头寸是 Long Put。"
+          "feedback": "正确。买入开仓建立 Buy，所买的是 Put，因此头寸是 Buy Put。"
         },
         {
           "id": "b",
-          "text": "Short Put",
+          "text": "Sell Put",
           "correct": false,
-          "feedback": "“买入开仓”建立多头而不是空头；Short Put 要由卖出开仓（STO）建立。",
+          "feedback": "“买入开仓”建立多头而不是空头；Sell Put 要由卖出开仓（STO）建立。",
           "errorTags": [
             "position.long-short"
           ]
         },
         {
           "id": "c",
-          "text": "Long Call",
+          "text": "Buy Call",
           "correct": false,
-          "feedback": "Long 判断对了，但题目明确买的是 Put，不是 Call；类型与多空方向要分别识别。",
+          "feedback": "Buy 判断对了，但题目明确买的是 Put，不是 Call；类型与多空方向要分别识别。",
           "errorTags": [
             "position.long-short"
           ]
         }
       ],
       "explanation": {
-        "summary": "头寸名称同时包含交易方向 Long/Short 和合约类型 Call/Put。",
-        "rule": "Buy to Open 建立 Long；Sell to Open 建立 Short。题目中的合约类型仍需单独核对。",
-        "whyItMatters": "把 Long Put 看成 Short Put 会把有限的权利金风险误判成卖方的接股义务。"
+        "summary": "头寸名称同时包含交易方向 Buy/Sell 和合约类型 Call/Put。",
+        "rule": "Buy to Open 建立 Buy；Sell to Open 建立 Sell。题目中的合约类型仍需单独核对。",
+        "whyItMatters": "把 Buy Put 看成 Sell Put 会把有限的权利金风险误判成卖方的接股义务。"
       },
       "remediation": {
         "variantGroup": "ch01-positions",
@@ -164,7 +164,7 @@
       "type": "concept",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "已有 Long Call，要在到期前结束它，通常使用哪个动作？",
+      "prompt": "已有 Buy Call，要在到期前结束它，通常使用哪个动作？",
       "concepts": [
         "position.open-close"
       ],
@@ -176,13 +176,13 @@
           "id": "a",
           "text": "卖出平仓（STC）",
           "correct": true,
-          "feedback": "正确。已有 Long Call 时，卖出平仓（STC）用相反的 closing order 结束该头寸。"
+          "feedback": "正确。已有 Buy Call 时，卖出平仓（STC）用相反的 closing order 结束该头寸。"
         },
         {
           "id": "b",
           "text": "卖出开仓（STO）",
           "correct": false,
-          "feedback": "STO 是卖出开仓，会建立新的 Short Call；它不是关闭已有 Long Call 的订单动作。",
+          "feedback": "STO 是卖出开仓，会建立新的 Sell Call；它不是关闭已有 Buy Call 的订单动作。",
           "errorTags": [
             "position.opening-closing"
           ]
@@ -191,7 +191,7 @@
           "id": "c",
           "text": "买入开仓（BTO）",
           "correct": false,
-          "feedback": "BTO 会增加 Long Call 数量，而不是结束现有多头；关闭 Long 需要 STC。",
+          "feedback": "BTO 会增加 Buy Call 数量，而不是结束现有多头；关闭 Buy 需要 STC。",
           "errorTags": [
             "position.opening-closing"
           ]
@@ -199,7 +199,7 @@
       ],
       "explanation": {
         "summary": "“卖出”可能是平掉多头，也可能是建立空头，必须连同 Open/Close 判断。",
-        "rule": "Long option 通常用 Sell to Close 关闭；Short option 通常用 Buy to Close 关闭。",
+        "rule": "买方期权 通常用 Sell to Close 关闭；卖方期权 通常用 Buy to Close 关闭。",
         "whyItMatters": "把 STC 误下成 STO 可能把原本想结束的风险变成新的卖方义务。"
       },
       "remediation": {
@@ -369,7 +369,7 @@
       "type": "calculation",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "Long Put 行权 ${contracts} 张，对股票数量的影响是什么？",
+      "prompt": "Buy Put 行权 ${contracts} 张，对股票数量的影响是什么？",
       "concepts": [
         "rights-obligations.buyer-seller"
       ],
@@ -400,13 +400,13 @@
           "id": "a",
           "text": "卖出 ${shares} 股",
           "correct": true,
-          "feedback": "正确。Long Put 行权是按行权价卖出 QQQ；${contracts} 张通常对应卖出 ${shares} 股。"
+          "feedback": "正确。Buy Put 行权是按行权价卖出 QQQ；${contracts} 张通常对应卖出 ${shares} 股。"
         },
         {
           "id": "b",
           "text": "买入 ${shares} 股",
           "correct": false,
-          "feedback": "Put 买方拥有卖出股票的权利；买入股票是 Short Put 被指派后的方向。",
+          "feedback": "Put 买方拥有卖出股票的权利；买入股票是 Sell Put 被指派后的方向。",
           "errorTags": [
             "rights-obligations.put-delivery"
           ]
@@ -422,8 +422,8 @@
         }
       ],
       "explanation": {
-        "summary": "Long Put 行权会按执行价卖出股票，股票数量按每张 100 股计算。",
-        "rule": "Long Put 行权股票变化 = −100 × contracts 股。",
+        "summary": "Buy Put 行权会按执行价卖出股票，股票数量按每张 100 股计算。",
+        "rule": "Buy Put 行权股票变化 = −100 × contracts 股。",
         "whyItMatters": "没有相应股票时，行权 Put 可能形成空头股票或触发券商限制，不能只看期权本身。"
       },
       "remediation": {
@@ -500,7 +500,7 @@
           "id": "a",
           "text": "必须按合约履约，并按券商规则处理资金与股票",
           "correct": true,
-          "feedback": "正确。Short Call 收取权利金的同时承担履约义务；一旦被指派，就要按合约和券商流程处理股票交付。"
+          "feedback": "正确。Sell Call 收取权利金的同时承担履约义务；一旦被指派，就要按合约和券商流程处理股票交付。"
         },
         {
           "id": "b",
@@ -523,7 +523,7 @@
       ],
       "explanation": {
         "summary": "卖方收到指派后必须履行合约，是否愿意履约不再是可选项。",
-        "rule": "Short Call 被指派通常意味着按 strike 卖出 100 股/张，并按券商规则满足股票与资金要求。",
+        "rule": "Sell Call 被指派通常意味着按 strike 卖出 100 股/张，并按券商规则满足股票与资金要求。",
         "whyItMatters": "误以为可以拒绝指派，会让账户意外出现缺股、空头股票、保证金或强平风险。"
       },
       "remediation": {
@@ -537,7 +537,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "scenario-decision",
-      "prompt": "Long Put 还有外在价值，且你只想结束风险敞口。通常优先考虑？",
+      "prompt": "Buy Put 还有外在价值，且你只想结束风险敞口。通常优先考虑？",
       "concepts": [
         "position.open-close"
       ],
@@ -550,7 +550,7 @@
           "id": "a",
           "text": "卖出平仓，保留合约市场价值",
           "correct": true,
-          "feedback": "正确。只想结束 Long Put 且合约仍有外在价值时，卖出平仓通常能把内在与外在价值一起变现。"
+          "feedback": "正确。只想结束 Buy Put 且合约仍有外在价值时，卖出平仓通常能把内在与外在价值一起变现。"
         },
         {
           "id": "b",
@@ -572,7 +572,7 @@
         }
       ],
       "explanation": {
-        "summary": "结束 Long Put 不等于必须行权；有外在价值时应先比较市场平仓价值。",
+        "summary": "结束 Buy Put 不等于必须行权；有外在价值时应先比较市场平仓价值。",
         "rule": "只想退出期权风险时通常考虑 Sell to Close；行权会产生股票交割，并可能放弃外在价值。",
         "whyItMatters": "错误地提前行权可能少收外在价值，还可能产生并不想要的股票仓位。"
       },
@@ -637,7 +637,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "scenario-decision",
-      "prompt": "Short Put 被指派 1 张，通常产生什么股票义务？",
+      "prompt": "Sell Put 被指派 1 张，通常产生什么股票义务？",
       "concepts": [
         "exercise-assignment.lifecycle"
       ],
@@ -650,13 +650,13 @@
           "id": "a",
           "text": "按行权价买入 100 股 QQQ",
           "correct": true,
-          "feedback": "正确。Short Put 被指派后，卖方通常必须按 strike 买入 100 股 QQQ。"
+          "feedback": "正确。Sell Put 被指派后，卖方通常必须按 strike 买入 100 股 QQQ。"
         },
         {
           "id": "b",
           "text": "按行权价卖出 100 股 QQQ",
           "correct": false,
-          "feedback": "卖出股票是 Long Put 行权的方向；Short Put 被指派承担的是按行权价买入股票的义务。",
+          "feedback": "卖出股票是 Buy Put 行权的方向；Sell Put 被指派承担的是按行权价买入股票的义务。",
           "errorTags": [
             "rights-obligations.put-delivery"
           ]
@@ -672,8 +672,8 @@
         }
       ],
       "explanation": {
-        "summary": "Short Put 的指派结果是按 strike 接收股票，而不是交付股票或退还权利金。",
-        "rule": "一张标准 Short Put 被指派通常产生 +100 股 QQQ，并支付 strike × 100 的买股现金。",
+        "summary": "Sell Put 的指派结果是按 strike 接收股票，而不是交付股票或退还权利金。",
+        "rule": "一张标准 Sell Put 被指派通常产生 +100 股 QQQ，并支付 strike × 100 的买股现金。",
         "whyItMatters": "忽略 100 股接货义务会严重低估现金占用和 QQQ 下跌后的持股风险。"
       },
       "remediation": {
@@ -748,13 +748,13 @@
       "choices": [
         {
           "id": "a",
-          "text": "可能是 STC 关闭 Long Call，也可能是 STO 建立 Short Call",
+          "text": "可能是 STC 关闭 Buy Call，也可能是 STO 建立 Sell Call",
           "correct": true,
-          "feedback": "正确。“卖出”必须结合 Close 或 Open：STC 减少 Long Call，STO 才建立 Short Call。"
+          "feedback": "正确。“卖出”必须结合 Close 或 Open：STC 减少 Buy Call，STO 才建立 Sell Call。"
         },
         {
           "id": "b",
-          "text": "卖出永远代表 Short Call",
+          "text": "卖出永远代表 Sell Call",
           "correct": false,
           "feedback": "卖出可能是 Sell to Close，而非必然建立空头；缺少 Open/Close 就无法判断持仓变化。",
           "errorTags": [
@@ -773,7 +773,7 @@
       ],
       "explanation": {
         "summary": "买/卖描述订单方向，Open/Close 才说明是在建立还是减少头寸。",
-        "rule": "Sell to Close 关闭 Long；Sell to Open 建立 Short，二者的后续义务完全不同。",
+        "rule": "Sell to Close 关闭 Buy；Sell to Open 建立 Sell，二者的后续义务完全不同。",
         "whyItMatters": "把所有卖出都当成开空，会误读交易记录，也可能在下单时意外增加卖方风险。"
       },
       "remediation": {
@@ -837,7 +837,7 @@
       "type": "misconception",
       "difficulty": "L3",
       "format": "scenario-decision",
-      "prompt": "Short Call 临近到期且接近行权价。哪项计划最完整？",
+      "prompt": "Sell Call 临近到期且接近行权价。哪项计划最完整？",
       "concepts": [
         "exercise-assignment.lifecycle"
       ],
@@ -850,7 +850,7 @@
           "id": "a",
           "text": "比较主动平仓、可能指派与失效，并提前确认股票和资金后果",
           "correct": true,
-          "feedback": "正确。接近 strike 时结果不确定，Short Call 应同时计划主动平仓、可能指派和最终失效三条路径。"
+          "feedback": "正确。接近 strike 时结果不确定，Sell Call 应同时计划主动平仓、可能指派和最终失效三条路径。"
         },
         {
           "id": "b",
@@ -872,7 +872,7 @@
         }
       ],
       "explanation": {
-        "summary": "Short Call 接近 strike 时不能只押注失效，必须为多种生命周期结果做准备。",
+        "summary": "Sell Call 接近 strike 时不能只押注失效，必须为多种生命周期结果做准备。",
         "rule": "卖方可在到期前主动 Buy to Close；若继续持有，则要准备提前指派、到期指派或失效。",
         "whyItMatters": "没有到期计划可能让一张 Call 突然转化为 100 股交付义务和隔夜股票风险。"
       },

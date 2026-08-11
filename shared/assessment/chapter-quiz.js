@@ -2,7 +2,7 @@ import { findRemediation, gradeAnswer, selectQuestions } from "./quiz-engine.js"
 import { conceptEvidence, evaluateMastery } from "./mastery-engine.js";
 import { createStorage } from "./storage.js";
 
-export async function mountChapterQuiz({ chapterId, bankUrl = "quiz.json", taxonomyUrl = "../../data/taxonomy/misconceptions.json", initialCount = 8, masteryCount = 4 }) {
+export async function mountChapterQuiz({ chapterId, bankUrl = "quiz.json?v=20260811-2", taxonomyUrl = "../../data/taxonomy/misconceptions.json?v=20260811-2", initialCount = 8, masteryCount = 4 }) {
   const storage = createStorage();
   const seedKey = `qqq-option-lab.ch${chapterId}.seed`;
   const sessionSeed = Number(localStorage.getItem(seedKey)) || 20260811 + Number(chapterId);

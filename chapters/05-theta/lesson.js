@@ -1,5 +1,5 @@
 import { MODEL_DECLARATION, priceFromDays } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { CONTRACT_MULTIPLIER } from "../../shared/lifecycle/lifecycle-engine.js";
 
 const byId = (id) => document.getElementById(id), signedMoney = (value) => `${value > 0 ? "+" : value < 0 ? "−" : ""}$${Math.abs(value).toFixed(2)}`;

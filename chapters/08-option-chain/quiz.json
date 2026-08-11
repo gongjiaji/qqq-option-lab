@@ -164,7 +164,7 @@
       "type": "concept",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "已有Short Call，要关闭义务应使用什么？",
+      "prompt": "已有Sell Call，要关闭义务应使用什么？",
       "concepts": [
         "orders.four-actions"
       ],
@@ -176,7 +176,7 @@
           "id": "a",
           "text": "BTC 买入平仓",
           "correct": true,
-          "feedback": "正确。买回现有Short Call后，空头合约义务结束。"
+          "feedback": "正确。买回现有Sell Call后，空头合约义务结束。"
         },
         {
           "id": "b",
@@ -189,9 +189,9 @@
         },
         {
           "id": "c",
-          "text": "用STC，因为任何卖出订单都能关闭Short Call",
+          "text": "用STC，因为任何卖出订单都能关闭Sell Call",
           "correct": false,
-          "feedback": "Short Call是卖出开仓形成，关闭必须买回即BTC；STC用于关闭long仓位。",
+          "feedback": "Sell Call是卖出开仓形成，关闭必须买回即BTC；STC用于关闭long仓位。",
           "errorTags": [
             "orders.open-close"
           ]

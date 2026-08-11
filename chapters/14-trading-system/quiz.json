@@ -216,7 +216,7 @@
       "type": "calculation",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "组合最多可能有3张short Put被指派，strike均约$500。最大股票与现金义务？",
+      "prompt": "组合最多可能有3张Sell Put被指派，strike均约$500。最大股票与现金义务？",
       "concepts": [
         "portfolio.assignment-capital",
         "capital-margin.portfolio"
@@ -364,7 +364,7 @@
       "type": "calculation",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "Long Call成本$10；到期payoff图在QQQ $505显示−$500，但当前Bid已$12。一张当前可成交盈亏约？",
+      "prompt": "Buy Call成本$10；到期payoff图在QQQ $505显示−$500，但当前Bid已$12。一张当前可成交盈亏约？",
       "concepts": [
         "capstone.decision-quality"
       ],
@@ -713,7 +713,7 @@
       "type": "misconception",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "“FOMC后QQQ上涨，所以Long Call必然赚钱。”错在哪？",
+      "prompt": "“FOMC后QQQ上涨，所以Buy Call必然赚钱。”错在哪？",
       "concepts": [
         "portfolio.greeks",
         "capstone.decision-quality"
@@ -732,7 +732,7 @@
           "id": "b",
           "text": "错在Call只会从下跌赚钱",
           "correct": false,
-          "feedback": "Long Call通常受益上涨，但不足以保证净盈利。",
+          "feedback": "Buy Call通常受益上涨，但不足以保证净盈利。",
           "errorTags": [
             "delta.sign"
           ]

@@ -1,5 +1,5 @@
 import { priceFromDays } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 
 const byId = (id) => document.getElementById(id), money = (value) => `${value < 0 ? "−" : ""}$${Math.abs(value).toFixed(2)}`;
 function update() {

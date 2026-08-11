@@ -9,8 +9,8 @@ const seedKey = "qqq-option-lab.ch01.seed";
 const sessionSeed = Number(localStorage.getItem(seedKey)) || 20260811;
 localStorage.setItem(seedKey, String(sessionSeed));
 const [bank, misconceptionTaxonomy] = await Promise.all([
-  fetch("quiz.json").then((response) => { if (!response.ok) throw new Error("题库加载失败"); return response.json(); }),
-  fetch("../../data/taxonomy/misconceptions.json").then((response) => { if (!response.ok) throw new Error("误区标签加载失败"); return response.json(); })
+  fetch("quiz.json?v=20260811-2").then((response) => { if (!response.ok) throw new Error("题库加载失败"); return response.json(); }),
+  fetch("../../data/taxonomy/misconceptions.json?v=20260811-2").then((response) => { if (!response.ok) throw new Error("误区标签加载失败"); return response.json(); })
 ]);
 const criticalErrorTags = new Set(misconceptionTaxonomy.tags.filter((tag) => tag.risk === "critical").map((tag) => tag.id));
 let session = null;

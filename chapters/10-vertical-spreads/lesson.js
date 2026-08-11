@@ -1,5 +1,5 @@
 import { priceFromDays, MODEL_DECLARATION } from "../../shared/pricing/black-scholes.js";
-import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js";
+import { mountChapterQuiz } from "../../shared/assessment/chapter-quiz.js?v=20260811-2";
 import { CONTRACT_MULTIPLIER } from "../../shared/lifecycle/lifecycle-engine.js";
 const $=id=>document.getElementById(id), money=n=>`$${Math.abs(n).toFixed(0)}`;
 function legs(kind,low,high){return {"bull-call":[["call",low,1],["call",high,-1]],"bear-put":[["put",high,1],["put",low,-1]],"bull-put":[["put",high,-1],["put",low,1]],"bear-call":[["call",low,-1],["call",high,1]]}[kind]}
@@ -8,5 +8,5 @@ function update(){const kind=$("strategy").value,spot=+$("spot").value,low=+$("l
  const be=kind==="bull-call"?low+net:kind==="bear-put"?high-net:kind==="bull-put"?high+net:low-net;
  $("metrics").innerHTML=`<strong>${isDebit?"净 Debit":"净 Credit"} ${money(net*100)} · 开平仓费用 ${money(cost)}</strong><p>最大收益约 ${money(maxProfit)}；最大亏损约 ${money(maxLoss)}；到期 breakeven 约 $${be.toFixed(2)}。卖腿若被指派，名义股票义务为 ${CONTRACT_MULTIPLIER} 股。</p>`;
  const points=[low-10,low,(low+high)/2,high,high+10].map(s=>{const intrinsic=ls.reduce((v,[t,k,sign])=>v+sign*Math.max(0,t==="call"?s-k:k-s),0)*100;return `<article><span>QQQ $${s}</span><strong>${intrinsic-net*100-cost>=0?"+":"−"}${money(intrinsic-net*100-cost)}</strong></article>`}).join("");$("payoff-chart").innerHTML=points;$("model-note").textContent=MODEL_DECLARATION+" 报价为理论中间值；成交价、价差和指派资金占用可能不同。"}
-const events={early:["到期前提前指派","Short leg 的100股义务先出现，long leg仍在。不要机械提前行权保护腿并放弃外在价值；先核对股票/现金、借贷和除息影响，再用股票与long leg或组合订单恢复计划风险。"],pin:["Pin risk","收盘接近short strike时，是否行权不能仅靠收盘价确定。提交放弃/行权指示与券商截止时间也会影响结果；主动平仓可消除这类不确定性。"],after:["盘后穿越strike","到期日收盘后的QQQ变化仍可能改变持有人行权决定。你可能周末后才看到100股仓位；不能把收盘时OTM当成必然失效。"],"one-leg":["单腿成交","未成交腿使组合暂时变成裸 long/short option；short leg尤其可能产生100股义务和超出计划的保证金。优先使用组合限价并确认两腿状态。"],close:["提前平仓","在流动性尚可时用组合限价关闭两腿，确认订单均成交；这是初学者避开pin、盘后穿越与到期资金缺口的默认流程。"]};
+const events={early:["到期前提前指派","Sell leg 的100股义务先出现，long leg仍在。不要机械提前行权保护腿并放弃外在价值；先核对股票/现金、借贷和除息影响，再用股票与long leg或组合订单恢复计划风险。"],pin:["Pin risk","收盘接近short strike时，是否行权不能仅靠收盘价确定。提交放弃/行权指示与券商截止时间也会影响结果；主动平仓可消除这类不确定性。"],after:["盘后穿越strike","到期日收盘后的QQQ变化仍可能改变持有人行权决定。你可能周末后才看到100股仓位；不能把收盘时OTM当成必然失效。"],"one-leg":["单腿成交","未成交腿使组合暂时变成裸 long/short option；short leg尤其可能产生100股义务和超出计划的保证金。优先使用组合限价并确认两腿状态。"],close:["提前平仓","在流动性尚可时用组合限价关闭两腿，确认订单均成交；这是初学者避开pin、盘后穿越与到期资金缺口的默认流程。"]};
 document.querySelectorAll("[data-event]").forEach(b=>b.onclick=()=>{const [h,p]=events[b.dataset.event];$("event-result").innerHTML=`<strong>${h}</strong><p>${p}</p>`});$("spread-form").addEventListener("input",update);update();await mountChapterQuiz({chapterId:"10"});

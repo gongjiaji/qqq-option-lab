@@ -74,7 +74,7 @@
     },
     {
       "id":"ch03-misconception-itm-exercise","type":"misconception","difficulty":"L2","format":"single-choice","prompt":"“Call 已经实值并且赚钱，所以立即行权一定最佳。”最关键的反例是什么？","concepts":["exercise-assignment.exercise-economics"],"misconceptionsTested":["exercise-assignment.exercise-economics","value.deep-itm-extrinsic"],
-      "choices":[{"id":"a","text":"Call 的可成交价格可能高于内在价值，Sell to Close 能保留剩余外在价值","correct":true,"feedback":"正确。盈利与实值都不消除外在价值；若 Bid 高于内在，行权会放弃差额。"},{"id":"b","text":"实值 Call 永远不能行权","correct":false,"feedback":"QQQ 美式 Call 通常可以提前行权；问题是是否经济合理，不是是否允许。","errorTags":["exercise-assignment.early-exercise"]},{"id":"c","text":"只有亏损期权才能 Sell to Close","correct":false,"feedback":"盈利或亏损的 Long option 都可在有市场时卖出平仓。","errorTags":["exercise.close-vs-exercise"]}],
+      "choices":[{"id":"a","text":"Call 的可成交价格可能高于内在价值，Sell to Close 能保留剩余外在价值","correct":true,"feedback":"正确。盈利与实值都不消除外在价值；若 Bid 高于内在，行权会放弃差额。"},{"id":"b","text":"实值 Call 永远不能行权","correct":false,"feedback":"QQQ 美式 Call 通常可以提前行权；问题是是否经济合理，不是是否允许。","errorTags":["exercise-assignment.early-exercise"]},{"id":"c","text":"只有亏损期权才能 Sell to Close","correct":false,"feedback":"盈利或亏损的 买方期权 都可在有市场时卖出平仓。","errorTags":["exercise.close-vs-exercise"]}],
       "explanation":{"summary":"最佳动作取决于卖出与行权的净结果，不由“盈利”标签决定。","rule":"先比较 Bid、内在价值和全部现金流，再考虑提前行权。","whyItMatters":"一张合约每放弃 $1 外在价值就是约 $100。"},"remediation":{"variantGroup":"ch03-exercise-myths","lessonAnchor":"exercise-economics","requiredVariantCorrect":true}
     },
     {

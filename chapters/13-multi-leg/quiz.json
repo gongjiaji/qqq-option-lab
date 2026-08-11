@@ -217,7 +217,7 @@
       "type": "calculation",
       "difficulty": "L1",
       "format": "single-choice",
-      "prompt": "Long Straddle总debit $24；到期QQQ从$500涨到$518，忽略费用，组合每股盈亏？",
+      "prompt": "Buy Straddle总debit $24；到期QQQ从$500涨到$518，忽略费用，组合每股盈亏？",
       "concepts": [
         "multi-leg.straddle-move"
       ],
@@ -333,7 +333,7 @@
           "id": "b",
           "text": "始终−25股，因为组合订单锁定初始Delta",
           "correct": false,
-          "feedback": "未成交其他腿不会锁定风险，short Call Delta会变化。",
+          "feedback": "未成交其他腿不会锁定风险，Sell Call Delta会变化。",
           "errorTags": [
             "multi-leg.partial-fill-safe"
           ]
@@ -364,7 +364,7 @@
       "type": "calculation",
       "difficulty": "L3",
       "format": "single-choice",
-      "prompt": "近月到期切片：short Put价值$0，远月long Put价值$12；初始Calendar debit $7，忽略费用，每张盈亏？",
+      "prompt": "近月到期切片：Sell Put价值$0，远月Buy Put价值$12；初始Calendar debit $7，忽略费用，每张盈亏？",
       "concepts": [
         "calendar.date-slices"
       ],
@@ -413,7 +413,7 @@
       "type": "decision",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "Long Straddle亏损，但实际移动/IV假设未改变，备选调整会增加$900 debit且没有新优势。最佳决策？",
+      "prompt": "Buy Straddle亏损，但实际移动/IV假设未改变，备选调整会增加$900 debit且没有新优势。最佳决策？",
       "concepts": [
         "adjustment.new-risk"
       ],
@@ -492,7 +492,7 @@
           "id": "c",
           "text": "一定是Calendar，因为Butterfly只有V形",
           "correct": false,
-          "feedback": "Long Butterfly共同到期通常也有中心峰，而非V形。",
+          "feedback": "Buy Butterfly共同到期通常也有中心峰，而非V形。",
           "errorTags": [
             "multi-leg.legs-no-net"
           ]
@@ -578,7 +578,7 @@
           "id": "a",
           "text": "核对−100股与long LEAPS，比较卖出LEAPS/股票处理，避免机械行权丢$900外在价值",
           "correct": true,
-          "feedback": "正确。指派后它是short股票加long Call，不是自动完成的Covered Call。"
+          "feedback": "正确。指派后它是short股票加Buy Call，不是自动完成的Covered Call。"
         },
         {
           "id": "b",
@@ -615,7 +615,7 @@
       "type": "misconception",
       "difficulty": "L2",
       "format": "single-choice",
-      "prompt": "“看到V形盈亏图就能确定是Long Straddle。”错在哪？",
+      "prompt": "“看到V形盈亏图就能确定是Buy Straddle。”错在哪？",
       "concepts": [
         "multi-leg.payoff-to-legs"
       ],
@@ -634,7 +634,7 @@
           "id": "b",
           "text": "错在Straddle的图一定是倒V形",
           "correct": false,
-          "feedback": "Long Straddle共同到期通常是正V形；问题是形状不足以唯一识别。",
+          "feedback": "Buy Straddle共同到期通常是正V形；问题是形状不足以唯一识别。",
           "errorTags": [
             "multi-leg.legs-no-net"
           ]
@@ -683,7 +683,7 @@
           "id": "b",
           "text": "只错在Straddle只能从上涨赚钱",
           "correct": false,
-          "feedback": "Long Put提供下跌凸性，问题是成本与重定价。",
+          "feedback": "Buy Put提供下跌凸性，问题是成本与重定价。",
           "errorTags": [
             "straddle.any-move-profit"
           ]
